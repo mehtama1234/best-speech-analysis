@@ -300,6 +300,7 @@ def landing(kit):
       </section>
       <h2 class="landing-subhead">Stories and closings are the jobs found in the most speeches</h2>
       {k.chart('jobs', 'Speeches containing each job', f"Stories in {STORY}, closings in {CLOSING}, of {N_REV}.", "A job is what a part of a speech does for the listener, such as opening, explaining or asking.", "Found by one reading of each transcript; not yet checked by others.")}
+      {k.chart('pairs', 'Jobs found together', f"Story and closing appear together in {SC_PAIR} speeches.", "Darker bars are pairs that include a story.", "Being in the same speech does not show one move causes the other.")}
       <section class="landing-problems no-swipe" aria-labelledby="method-title">
         <h2 class="landing-subhead" id="method-title">How a speech becomes a lesson: video, transcript, a full reading, a job, a lesson</h2>
         <figure class="course-fig"><div class="loop-wide" data-art="flow:method"></div><div class="loop-tall" data-art="flowTall:method"></div><figcaption>{FLOWS['method'][0]}</figcaption></figure>

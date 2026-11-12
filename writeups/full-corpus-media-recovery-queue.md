@@ -4,13 +4,15 @@ Status: **recovery routing; not media validation**.
 
 This queue identifies fixed-corpus videos without local raw A/V and preserves prior download outcomes. It does not prove availability, identity, alignment, delivery meaning or effectiveness, and it does not authorize bypassing access, licensing or platform restrictions.
 
-Queued missing/derived items: **41**.
+Queued missing/derived items: **395**.
 
 | Priority | Media state | Existing video status | Items |
 |---|---|---|---:|
+| `feature_backed_next_candidate` | `derived_features_only` | `downloaded` | 341 |
 | `feature_backed_next_candidate` | `derived_features_only` | `failed:1` | 5 |
+| `fixed_corpus_transcript_only` | `transcript_only_no_local_media` | `downloaded` | 3 |
 | `fixed_corpus_transcript_only` | `transcript_only_no_local_media` | `failed:1` | 35 |
-| `fixed_corpus_transcript_only` | `video_only` | `downloaded` | 1 |
+| `lesson_delivery_sample` | `derived_features_only` | `downloaded` | 11 |
 
 ## Operating rule
 
