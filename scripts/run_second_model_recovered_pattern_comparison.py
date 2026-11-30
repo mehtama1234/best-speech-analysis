@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = Path("/home/mehta/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951")
+MODEL = (Path.home() / ".cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951")
 PACKET = ROOT / "research/recovered-pattern-priority-review.json"
 KEY = ROOT / "research/recovered-pattern-priority-review-key.json"
 OUT = ROOT / "research/second-model-recovered-pattern-comparison.json"

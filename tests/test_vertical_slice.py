@@ -50,6 +50,10 @@ class VerticalSliceTests(unittest.TestCase):
         self.assertTrue(all(c["representative_occurrence_count"] == 5 for c in report["clusters"]))
 
     def test_vertical_slice_02_drafts_validate(self):
+        registry = ROOT / "research/segment-registry.jsonl"
+        with registry.open(encoding="utf-8") as fh:
+            if fh.readline().startswith("version https://git-lfs.github.com/spec/v1"):
+                self.skipTest("research/segment-registry.jsonl is an unhydrated Git LFS pointer; run `git lfs pull`")
         from scripts.validate_vertical_slice_02_drafts import main
         main()
 
@@ -125,21 +129,30 @@ class VerticalSliceTests(unittest.TestCase):
 
     def test_validation_audit_preserves_unvalidated_boundary(self):
         from scripts.audit_vertical_slice import main
-        main()
-        report = json.loads(
-            (ROOT / "research/vertical-slice-01-validation-audit.json").read_text()
-        )
-        self.assertEqual(report["status"], "not_ready_for_promotion")
-        self.assertEqual(report["packets_ready_for_promotion"], 0)
-        self.assertEqual(report["learner_protocol_status"], "protocol_drafted_not_run")
-        self.assertEqual(report["official_source_checks"]["check_count"], 9)
-        self.assertEqual(report["official_source_checks"]["event_context_corroborated"], 3)
-        self.assertEqual(report["official_source_checks"]["exact_upload_event_verified"], 0)
-        self.assertEqual(len(report["packets"]), 5)
-        for packet in report["packets"]:
-            self.assertFalse(packet["ready_for_promotion"])
-            gates = {issue["gate"] for issue in packet["issues"]}
-            self.assertIn("independent_review", gates)
+        tracked = [
+            ROOT / "research/vertical-slice-01-validation-audit.json",
+            ROOT / "writeups/vertical-slice-01-validation-audit.md",
+        ]
+        backups = {p: p.read_bytes() for p in tracked if p.exists()}
+        try:
+            main()
+            report = json.loads(
+                (ROOT / "research/vertical-slice-01-validation-audit.json").read_text()
+            )
+            self.assertEqual(report["status"], "not_ready_for_promotion")
+            self.assertEqual(report["packets_ready_for_promotion"], 0)
+            self.assertEqual(report["learner_protocol_status"], "protocol_drafted_not_run")
+            self.assertEqual(report["official_source_checks"]["check_count"], 9)
+            self.assertEqual(report["official_source_checks"]["event_context_corroborated"], 3)
+            self.assertEqual(report["official_source_checks"]["exact_upload_event_verified"], 0)
+            self.assertEqual(len(report["packets"]), 5)
+            for packet in report["packets"]:
+                self.assertFalse(packet["ready_for_promotion"])
+                gates = {issue["gate"] for issue in packet["issues"]}
+                self.assertIn("independent_review", gates)
+        finally:
+            for p, data in backups.items():
+                p.write_bytes(data)
 
     def test_learner_check_instrument_is_runnable_and_bounded(self):
         from scripts.build_vertical_slice_learner_check import build
@@ -209,15 +222,24 @@ class VerticalSliceTests(unittest.TestCase):
 
     def test_media_audit_keeps_feature_files_separate_from_raw_media(self):
         from scripts.audit_vertical_slice_media import main
-        report = main()
-        self.assertEqual(report["status"], "raw_media_audit_complete_manual_alignment_pending")
-        self.assertGreater(report["unique_video_ids"], 0)
-        self.assertEqual(report["packet_item_occurrences"], 50)
-        self.assertEqual(report["unique_video_ids"], 16)
-        self.assertLessEqual(
-            report["unique_ids_with_raw_media"], report["unique_video_ids"]
-        )
-        self.assertIn("feature_files", report["occurrences"][0])
+        tracked = [
+            ROOT / "research/vertical-slice-01-media-audit.json",
+            ROOT / "writeups/vertical-slice-01-media-audit.md",
+        ]
+        backups = {p: p.read_bytes() for p in tracked if p.exists()}
+        try:
+            report = main()
+            self.assertEqual(report["status"], "raw_media_audit_complete_manual_alignment_pending")
+            self.assertGreater(report["unique_video_ids"], 0)
+            self.assertEqual(report["packet_item_occurrences"], 50)
+            self.assertEqual(report["unique_video_ids"], 16)
+            self.assertLessEqual(
+                report["unique_ids_with_raw_media"], report["unique_video_ids"]
+            )
+            self.assertIn("feature_files", report["occurrences"][0])
+        finally:
+            for p, data in backups.items():
+                p.write_bytes(data)
 
     def test_independent_review_workbook_is_blank_and_complete(self):
         from scripts.build_vertical_slice_review_workbook import build

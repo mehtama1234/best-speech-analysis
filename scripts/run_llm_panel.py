@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKETS = ROOT / "research/llm-panel-vertical-slice-packets.json"
 OUT = ROOT / "research/llm-panel-vertical-slice-results.json"
 MODELS = {
-    "qwen-0.5b": "/home/mehta/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
-    "smollm-360m": next(iter(Path("/home/mehta/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots").glob("*"))),
+    "qwen-0.5b": str(Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775"),
+    "smollm-360m": next(iter((Path.home() / ".cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots").glob("*"))),
 }
 RUBRICS = {
     "source_context": "Does the supplied context support the stated claim? Flag overreach or ambiguity.",
