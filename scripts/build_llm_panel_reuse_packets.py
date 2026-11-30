@@ -4,10 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLAS = Path("/home/mehta/git-repo/speaking-humor-and-communication-concepts-research")
+ATLAS = Path(
+    os.environ.get(
+        "SPEAKING_ATLAS_REPO",
+        str(ROOT.parent / "speaking-humor-and-communication-concepts-research"),
+    )
+)
 PLAYBOOK = ROOT / "research/presentation-pattern-playbook.json"
 CROSSWALK = ROOT / "research/wave-2-unified-candidate-crosswalk.json"
 EXPANSION_SOURCES = {

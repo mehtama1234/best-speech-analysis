@@ -1,0 +1,32 @@
+name: Validate Best Speech Analysis
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run core read-only validators
+        run: |
+          python3 scripts/validate_end_to_end_status.py
+          python3 scripts/validate_external_review_launch_manifest.py
+          python3 scripts/validate_shared_evidence_model.py
+          python3 scripts/validate_native_client_contracts.py
+          python3 scripts/validate_autonomous_claim_boundaries.py
+          python3 scripts/validate_autonomous_media_recovery.py
+      - name: Run isolated media and vertical-slice tests
+        run: |
+          python3 -m unittest \
+            tests/test_full_corpus_media_coverage.py \
+            tests/test_full_corpus_media_recovery_queue.py \
+            tests/test_vertical_slice.py
+          git diff --exit-code

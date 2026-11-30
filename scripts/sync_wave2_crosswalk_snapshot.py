@@ -4,10 +4,17 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/wave-2-unified-candidate-crosswalk.json")
+ATLAS_REPO = Path(
+    os.environ.get(
+        "SPEAKING_ATLAS_REPO",
+        str(ROOT.parent / "speaking-humor-and-communication-concepts-research"),
+    )
+)
+SOURCE = ATLAS_REPO / "analysis/wave-2-unified-candidate-crosswalk.json"
 OUTPUT = ROOT / "research/wave-2-unified-candidate-crosswalk.json"
 
 
@@ -17,7 +24,7 @@ def main() -> int:
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     snapshot = dict(data)
     snapshot["local_snapshot"] = {
-        "source_path": str(SOURCE),
+        "source_path": "../speaking-humor-and-communication-concepts-research/analysis/wave-2-unified-candidate-crosswalk.json",
         "status": "bounded_snapshot_not_independently_validated",
         "claim_boundary": "This is a local navigation snapshot of the broad-repository wave-2 crosswalk. It does not promote candidates into the fixed corpus or establish independent review, recurrence, learner outcomes, listener outcomes or effectiveness.",
     }
