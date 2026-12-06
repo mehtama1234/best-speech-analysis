@@ -22,10 +22,11 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
     studio_data = {
-        "schema_version": "1.9",
+        "schema_version": "2.0",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
+            "evidence_search_excerpts": 335,
             "promoted_jobs": 0,
         },
         "communication_jobs": [

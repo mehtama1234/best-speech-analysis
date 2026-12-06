@@ -85,9 +85,9 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
         errors.append(f"missing Repo 1 studio-data.json: {studio_data_path}")
     else:
         studio = _load_json(studio_data_path)
-        if studio.get("schema_version") != "1.9":
+        if studio.get("schema_version") != "2.0":
             errors.append(
-                f"Repo 1 studio-data.json expected schema_version '1.9', found {studio.get('schema_version')!r}"
+                f"Repo 1 studio-data.json expected schema_version '2.0', found {studio.get('schema_version')!r}"
             )
         counts = studio.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
@@ -97,6 +97,10 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
         if counts.get("speaker_archetypes") != 8:
             errors.append(
                 f"Repo 1 studio-data.json expected speaker_archetypes == 8, found {counts.get('speaker_archetypes')}"
+            )
+        if (counts.get("evidence_search_excerpts") or 0) < 300:
+            errors.append(
+                f"Repo 1 studio-data.json expected evidence_search_excerpts >= 300, found {counts.get('evidence_search_excerpts')}"
             )
         if counts.get("promoted_jobs") != 0:
             errors.append(
@@ -223,8 +227,9 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 1.9, "
-            ">=100 primary transcripts, 8 provisional speaker archetypes, and onboarding funnel links verified across both repos"
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.0, "
+            ">=100 primary transcripts, >=300 evidence search excerpts, 8 provisional speaker archetypes, "
+            "and onboarding funnel links verified across both repos"
         )
     return 0
 
