@@ -23,10 +23,12 @@ jobs:
           python3 scripts/validate_native_client_contracts.py
           python3 scripts/validate_autonomous_claim_boundaries.py
           python3 scripts/validate_autonomous_media_recovery.py
+          python3 scripts/validate_cross_repo_contracts.py
       - name: Run isolated media and vertical-slice tests
         run: |
           python3 -m unittest \
             tests/test_full_corpus_media_coverage.py \
             tests/test_full_corpus_media_recovery_queue.py \
-            tests/test_vertical_slice.py
+            tests/test_vertical_slice.py \
+            tests/test_cross_repo_contracts.py
           git diff --exit-code
