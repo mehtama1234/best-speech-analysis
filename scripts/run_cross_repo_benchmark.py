@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 3 (Track 4).
+"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 4 (Track 4b).
 
 Verifies:
 1. Repo 2 self-contained invariants (18 provisional canonical jobs, 0/18 promoted, mobile lessons).
 2. Cross-repo contract alignment against sibling speaking-humor-and-communication-concepts-research.
 3. 100% verbatim quote integrity of all 300+ excerpts in analysis/evidence-search-index.json against disk transcripts.
 4. 18-corpus & 6-arena balance plus Repo 1 585-transcript disk inventory (480 YouTube + 105 primary portals).
-5. Strict 0/18 provisional epistemic guardrail across both repositories.
+5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs).
+6. 100% verbatim integrity and exact 4-portal balance (2 each, Senate shrg check) on all 8 primary-source masterclasses.
+7. Schema 2.1 + Service Worker v12 lockstep across studio-data.json, studio-data.js, and sw.js.
 
 Read-only by default (CI-safe under `git diff --exit-code`). Pass `--write-report` to write
 `research/cross-repo-benchmark.json` and `writeups/cross-repo-benchmark.md`.
@@ -28,6 +30,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.validate_cross_repo_contracts import (  # noqa: E402
+    EXPECTED_STUDIO_SCHEMA_VERSION,
+    EXPECTED_SW_CACHE_NAME,
+    SW_CACHE_NAME_RE,
     default_atlas_repo,
     validate_repo2,
     validate_sibling_atlas,
@@ -71,12 +76,19 @@ CANONICAL_ARENAS: tuple[str, ...] = (
 EXPECTED_YOUTUBE_TRANSCRIPTS = 480
 EXPECTED_PORTAL_TRANSCRIPTS = 105
 EXPECTED_TOTAL_TRANSCRIPTS = EXPECTED_YOUTUBE_TRANSCRIPTS + EXPECTED_PORTAL_TRANSCRIPTS
+EXPECTED_MASTERCLASSES = 8
+EXPECTED_MASTERCLASSES_PER_PORTAL = 2
+EXPECTED_MIN_MASTERCLASS_BEATS = 3
+STUDIO_JS_SCHEMA_RE = re.compile(
+    rf'"schema_version"\s*:\s*"{re.escape(EXPECTED_STUDIO_SCHEMA_VERSION)}"'
+)
 
 DEFAULT_JSON_OUT = ROOT / "research" / "cross-repo-benchmark.json"
 DEFAULT_MD_OUT = ROOT / "writeups" / "cross-repo-benchmark.md"
 
 CLAIM_BOUNDARY = (
-    "Provisional cross-repo benchmark verifying 100% verbatim quote integrity, 18-corpus / 6-arena balance, "
+    "Provisional cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts "
+    "and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.1 / SW v12 lockstep, "
     "and 0/18 promoted communication jobs across best-speech-analysis and "
     "speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human "
     "reviewer, learner pilot, and blinded listener outcome gates close."
@@ -240,6 +252,380 @@ def _inspect_disk_inventory(atlas_root: Path) -> dict[str, Any]:
     }
 
 
+def _validate_masterclasses_gate(
+    resolved_atlas: Path,
+    norm_cache: dict[Path, str],
+    raw_cache: dict[Path, str],
+) -> tuple[list[str], list[str], int, dict[str, Any]]:
+    """Gate 6: Verify 8 primary-source masterclasses (2 per portal, Senate shrg check, 100% verbatim beats)."""
+    gate6_errors: list[str] = []
+    epistemic_errors: list[str] = []
+    max_promoted = 0
+
+    mc_path = resolved_atlas / "analysis" / "masterclass-case-studies.json"
+    portal_counts: Counter[str] = Counter()
+    beats_total = 0
+    beats_verified = 0
+    beats_failed = 0
+    masterclasses_count = 0
+    resolved_root = resolved_atlas.resolve()
+
+    if not mc_path.is_file():
+        gate6_errors.append(f"missing Repo 1 masterclass-case-studies.json: {mc_path}")
+        return (
+            gate6_errors,
+            epistemic_errors,
+            max_promoted,
+            {
+                "masterclasses_count": 0,
+                "masterclasses_by_portal": {p: 0 for p in CANONICAL_PORTAL_CORPORA},
+                "masterclass_beats_total": 0,
+                "masterclass_beats_verified": 0,
+                "masterclass_beats_failed": 0,
+                "masterclass_verbatim_integrity_rate": 0.0,
+            },
+        )
+
+    raw_mc = _load_json(mc_path)
+    if not isinstance(raw_mc, dict):
+        gate6_errors.append("masterclass-case-studies.json top-level JSON must be an object")
+        return (
+            gate6_errors,
+            epistemic_errors,
+            max_promoted,
+            {
+                "masterclasses_count": 0,
+                "masterclasses_by_portal": {p: 0 for p in CANONICAL_PORTAL_CORPORA},
+                "masterclass_beats_total": 0,
+                "masterclass_beats_verified": 0,
+                "masterclass_beats_failed": 0,
+                "masterclass_verbatim_integrity_rate": 0.0,
+            },
+        )
+
+    if raw_mc.get("epistemic_status") != "provisional":
+        epistemic_errors.append(
+            "masterclass-case-studies.json expected epistemic_status == 'provisional', "
+            f"found {raw_mc.get('epistemic_status')!r}"
+        )
+    mc_promoted = raw_mc.get("promoted_jobs")
+    if isinstance(mc_promoted, bool) or mc_promoted != 0:
+        epistemic_errors.append(
+            f"masterclass-case-studies.json expected promoted_jobs == 0, found {mc_promoted!r}"
+        )
+        if isinstance(mc_promoted, int) and not isinstance(mc_promoted, bool):
+            max_promoted = max(max_promoted, mc_promoted)
+
+    mc_list = raw_mc.get("masterclasses")
+    if mc_list is None:
+        mc_list = raw_mc.get("case_studies")
+    if not isinstance(mc_list, list):
+        gate6_errors.append("masterclass-case-studies.json 'masterclasses' must be a list")
+        mc_list = []
+
+    masterclasses_count = len(mc_list)
+    if masterclasses_count != EXPECTED_MASTERCLASSES:
+        gate6_errors.append(
+            f"masterclass-case-studies.json expected {EXPECTED_MASTERCLASSES} masterclasses, "
+            f"found {masterclasses_count}"
+        )
+
+    seen_mc_ids: set[str] = set()
+    non_provisional_mcs: list[str] = []
+    non_provisional_beats: list[str] = []
+    json_turns_cache: dict[Path, list[dict[str, Any]]] = {}
+
+    for idx, mc in enumerate(mc_list):
+        if not isinstance(mc, dict):
+            gate6_errors.append(f"masterclass[{idx}] is not a JSON object")
+            continue
+
+        mc_id = mc.get("id") or mc.get("case_study_id") or mc.get("masterclass_id")
+        if not isinstance(mc_id, str) or not mc_id.strip():
+            mc_label = f"masterclass[{idx}]"
+            gate6_errors.append(f"{mc_label}: missing or empty masterclass id")
+        else:
+            mc_label = mc_id
+            if mc_id in seen_mc_ids:
+                gate6_errors.append(f"{mc_label}: duplicate masterclass id")
+            seen_mc_ids.add(mc_id)
+
+        mc_status = (
+            mc.get("epistemic_status")
+            if mc.get("epistemic_status") is not None
+            else mc.get("status")
+        )
+        if mc_status != "provisional":
+            non_provisional_mcs.append(f"{mc_label}={mc_status!r}")
+
+        portal = mc.get("portal") or mc.get("corpus") or mc.get("corpus_id")
+        if isinstance(portal, str) and portal.strip():
+            portal_counts[portal] += 1
+        else:
+            gate6_errors.append(f"{mc_label}: missing or empty portal identifier")
+
+        mc_source_rel = (
+            mc.get("source_file") if mc.get("source_file") is not None else mc.get("source_path")
+        )
+        mc_disk_path, mc_path_err = _resolve_safe_path(resolved_atlas, mc_source_rel)
+        if mc_path_err is not None or mc_disk_path is None:
+            gate6_errors.append(f"{mc_label} ({mc_source_rel!r}): {mc_path_err}")
+            mc_disk_path = None
+        else:
+            rel_posix = mc_disk_path.relative_to(resolved_root).as_posix()
+            if not rel_posix.startswith("raw-material/portals/"):
+                gate6_errors.append(
+                    f"{mc_label} ({mc_source_rel}): source_file must resolve under raw-material/portals/"
+                )
+                mc_disk_path = None
+            elif not mc_disk_path.is_file():
+                gate6_errors.append(
+                    f"{mc_label} ({mc_source_rel}): masterclass source transcript does not exist on disk"
+                )
+                mc_disk_path = None
+
+        if portal == "govinfo-congress":
+            shrg_probe = f"{mc_label} {mc_source_rel or ''} {mc.get('transcript_id') or ''}".lower()
+            if "shrg" not in shrg_probe:
+                gate6_errors.append(
+                    f"{mc_label}: govinfo-congress masterclass must reference a Senate hearing ('shrg')"
+                )
+
+        beats = mc.get("beats")
+        if beats is None:
+            beats = mc.get("turns") if mc.get("turns") is not None else mc.get("exchanges")
+        if not isinstance(beats, list) or len(beats) < EXPECTED_MIN_MASTERCLASS_BEATS:
+            found_beats = len(beats) if isinstance(beats, list) else 0
+            gate6_errors.append(
+                f"{mc_label}: expected >= {EXPECTED_MIN_MASTERCLASS_BEATS} multi-turn beats, "
+                f"found {found_beats}"
+            )
+            if not isinstance(beats, list):
+                continue
+
+        for b_idx, beat in enumerate(beats):
+            beats_total += 1
+            if not isinstance(beat, dict):
+                beats_failed += 1
+                gate6_errors.append(f"{mc_label}.beat[{b_idx}]: beat is not a JSON object")
+                continue
+
+            beat_id = beat.get("beat_id") or f"beat[{b_idx}]"
+            beat_label = f"{mc_label}.{beat_id}"
+
+            beat_status = (
+                beat.get("epistemic_status")
+                if beat.get("epistemic_status") is not None
+                else beat.get("status")
+            )
+            if beat_status != "provisional":
+                non_provisional_beats.append(f"{beat_label}={beat_status!r}")
+
+            beat_source_rel = (
+                beat.get("source_file")
+                if beat.get("source_file") is not None
+                else beat.get("source_path")
+            )
+            if beat_source_rel is not None:
+                beat_disk_path, beat_path_err = _resolve_safe_path(resolved_atlas, beat_source_rel)
+                if beat_path_err is not None or beat_disk_path is None:
+                    beats_failed += 1
+                    gate6_errors.append(f"{beat_label} ({beat_source_rel!r}): {beat_path_err}")
+                    continue
+                if not beat_disk_path.relative_to(resolved_root).as_posix().startswith(
+                    "raw-material/portals/"
+                ):
+                    beats_failed += 1
+                    gate6_errors.append(
+                        f"{beat_label} ({beat_source_rel}): source_file must resolve under raw-material/portals/"
+                    )
+                    continue
+                if not beat_disk_path.is_file():
+                    beats_failed += 1
+                    gate6_errors.append(
+                        f"{beat_label} ({beat_source_rel}): beat source transcript does not exist on disk"
+                    )
+                    continue
+            else:
+                beat_disk_path = mc_disk_path
+                beat_source_rel = mc_source_rel
+                if beat_disk_path is None:
+                    beats_failed += 1
+                    gate6_errors.append(f"{beat_label}: missing valid masterclass source file on disk")
+                    continue
+
+            quote = beat.get("quote")
+            if quote is None:
+                quote = beat.get("text") if beat.get("text") is not None else beat.get("excerpt")
+            if not isinstance(quote, str) or not quote.strip():
+                beats_failed += 1
+                gate6_errors.append(f"{beat_label}: missing or empty beat quote")
+                continue
+
+            vmode = beat.get("verification_mode")
+            matched = verify_verbatim_quote(
+                quote,
+                beat_disk_path,
+                norm_cache,
+                verification_mode=vmode if isinstance(vmode, str) else None,
+                raw_cache=raw_cache,
+            )
+            if not matched:
+                beats_failed += 1
+                gate6_errors.append(
+                    f"{beat_label} ({beat_source_rel}): beat quote failed verbatim verification on disk"
+                )
+                continue
+
+            # If char_start/char_end offsets are provided, verify exact character slice match
+            char_start = beat.get("char_start")
+            char_end = beat.get("char_end")
+            if char_start is not None or char_end is not None:
+                if (
+                    isinstance(char_start, bool)
+                    or isinstance(char_end, bool)
+                    or not isinstance(char_start, int)
+                    or not isinstance(char_end, int)
+                    or char_start < 0
+                    or char_end <= char_start
+                ):
+                    beats_failed += 1
+                    gate6_errors.append(
+                        f"{beat_label}: invalid char_start/char_end offsets ({char_start!r}, {char_end!r})"
+                    )
+                    continue
+
+                if beat_disk_path not in raw_cache:
+                    raw_cache[beat_disk_path] = beat_disk_path.read_text(encoding="utf-8")
+                raw_text = raw_cache[beat_disk_path]
+
+                slice_ok = char_end <= len(raw_text) and raw_text[char_start:char_end] == quote
+                if not slice_ok and beat_disk_path.suffix.lower() == ".json":
+                    if beat_disk_path not in json_turns_cache:
+                        parsed = _load_json(beat_disk_path)
+                        if isinstance(parsed, list):
+                            json_turns_cache[beat_disk_path] = parsed
+                        elif isinstance(parsed, dict) and isinstance(parsed.get("turns"), list):
+                            json_turns_cache[beat_disk_path] = parsed["turns"]
+                        else:
+                            json_turns_cache[beat_disk_path] = []
+                    turn_idx = beat.get("turn_index")
+                    turns_list = json_turns_cache[beat_disk_path]
+                    if (
+                        isinstance(turn_idx, int)
+                        and not isinstance(turn_idx, bool)
+                        and 0 <= turn_idx < len(turns_list)
+                        and isinstance(turns_list[turn_idx], dict)
+                    ):
+                        turn_text = str(turns_list[turn_idx].get("text", ""))
+                        slice_ok = char_end <= len(turn_text) and turn_text[char_start:char_end] == quote
+
+                if not slice_ok:
+                    beats_failed += 1
+                    gate6_errors.append(
+                        f"{beat_label} ({beat_source_rel}): raw_text[{char_start}:{char_end}] != quote"
+                    )
+                    continue
+
+            beats_verified += 1
+
+    if non_provisional_mcs:
+        epistemic_errors.append(
+            "masterclass-case-studies.json has non-provisional masterclasses: "
+            f"{non_provisional_mcs}"
+        )
+    if non_provisional_beats:
+        epistemic_errors.append(
+            f"masterclass-case-studies.json has {len(non_provisional_beats)} non-provisional beats "
+            f"(sample: {non_provisional_beats[:10]})"
+        )
+
+    unknown_portals = sorted(p for p in portal_counts if p not in CANONICAL_PORTAL_CORPORA)
+    if unknown_portals:
+        gate6_errors.append(
+            f"masterclass-case-studies.json has unknown portal IDs: {unknown_portals}"
+        )
+    imbalanced_portals = [
+        f"{p}={portal_counts.get(p, 0)}"
+        for p in CANONICAL_PORTAL_CORPORA
+        if portal_counts.get(p, 0) != EXPECTED_MASTERCLASSES_PER_PORTAL
+    ]
+    if imbalanced_portals:
+        gate6_errors.append(
+            f"masterclass-case-studies.json expected {EXPECTED_MASTERCLASSES_PER_PORTAL} masterclasses "
+            f"per canonical portal; imbalanced: {imbalanced_portals}"
+        )
+
+    mc_rate = (beats_verified / beats_total) if beats_total > 0 else 0.0
+    if beats_total == 0 or beats_failed > 0 or mc_rate != 1.0:
+        gate6_errors.append(
+            f"masterclass_verbatim_integrity_rate must be 1.0 (100%); observed "
+            f"{beats_verified}/{beats_total} ({mc_rate:.4f}), failed={beats_failed}"
+        )
+
+    return (
+        gate6_errors,
+        epistemic_errors,
+        max_promoted,
+        {
+            "masterclasses_count": masterclasses_count,
+            "masterclasses_by_portal": {p: portal_counts.get(p, 0) for p in CANONICAL_PORTAL_CORPORA},
+            "masterclass_beats_total": beats_total,
+            "masterclass_beats_verified": beats_verified,
+            "masterclass_beats_failed": beats_failed,
+            "masterclass_verbatim_integrity_rate": round(mc_rate, 6),
+        },
+    )
+
+
+def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], dict[str, Any]]:
+    """Gate 7: Verify Studio schema 2.1 and Service Worker v12 lockstep across Repo 1 site assets."""
+    gate7_errors: list[str] = []
+    studio_schema_version: Any = None
+    sw_cache_name: str | None = None
+
+    studio_json_path = resolved_atlas / "site" / "studio-data.json"
+    if not studio_json_path.is_file():
+        gate7_errors.append(f"missing Repo 1 site/studio-data.json: {studio_json_path}")
+    else:
+        studio_data = _load_json(studio_json_path)
+        studio_schema_version = studio_data.get("schema_version")
+        if studio_schema_version != EXPECTED_STUDIO_SCHEMA_VERSION:
+            gate7_errors.append(
+                f"site/studio-data.json expected schema_version '{EXPECTED_STUDIO_SCHEMA_VERSION}', "
+                f"found {studio_schema_version!r}"
+            )
+
+    studio_js_path = resolved_atlas / "site" / "studio-data.js"
+    if studio_js_path.is_file():
+        studio_js_text = studio_js_path.read_text(encoding="utf-8")
+        if not STUDIO_JS_SCHEMA_RE.search(studio_js_text):
+            gate7_errors.append(
+                f"site/studio-data.js missing '\"schema_version\": \"{EXPECTED_STUDIO_SCHEMA_VERSION}\"'"
+            )
+
+    sw_path = resolved_atlas / "site" / "sw.js"
+    if not sw_path.is_file():
+        gate7_errors.append(f"missing Repo 1 site/sw.js: {sw_path}")
+    else:
+        sw_text = sw_path.read_text(encoding="utf-8")
+        sw_match = SW_CACHE_NAME_RE.search(sw_text)
+        sw_cache_name = sw_match.group(1) if sw_match else None
+        if sw_cache_name != EXPECTED_SW_CACHE_NAME:
+            gate7_errors.append(
+                f"site/sw.js expected CACHE_NAME '{EXPECTED_SW_CACHE_NAME}', found {sw_cache_name!r}"
+            )
+
+    return (
+        gate7_errors,
+        {
+            "studio_schema_version": studio_schema_version,
+            "sw_cache_name": sw_cache_name,
+            "schema_21_sw_v12_lockstep": len(gate7_errors) == 0,
+        },
+    )
+
+
 def run_benchmark(
     repo2_root: Path = ROOT,
     atlas_root: Path | None = None,
@@ -251,7 +637,7 @@ def run_benchmark(
     min_primary_excerpts: int = 60,
     min_youtube_excerpts: int = 100,
 ) -> dict[str, Any]:
-    """Run all 5 fail-closed cross-repo benchmark gates and return a structured report."""
+    """Run all 7 fail-closed cross-repo benchmark gates and return a structured report."""
     resolved_atlas = atlas_root if atlas_root is not None else default_atlas_repo(repo2_root)
     timestamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -285,6 +671,8 @@ def run_benchmark(
                 "verbatim_quote_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "arena_and_corpus_balance": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "epistemic_guardrail": {"passed": len(gate1_errors) == 0 and not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "masterclass_verbatim_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "schema_21_sw_v12_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
             },
             "metrics": {
                 "total_excerpts": 0,
@@ -302,6 +690,15 @@ def run_benchmark(
                 "by_arena": {},
                 "disk_inventory": None,
                 "promoted_jobs": 0,
+                "masterclasses_count": 0,
+                "masterclasses_by_portal": {},
+                "masterclass_beats_total": 0,
+                "masterclass_beats_verified": 0,
+                "masterclass_beats_failed": 0,
+                "masterclass_verbatim_integrity_rate": None,
+                "studio_schema_version": None,
+                "sw_cache_name": None,
+                "schema_21_sw_v12_lockstep": None,
             },
             "errors": all_errors,
         }
@@ -501,8 +898,19 @@ def run_benchmark(
         empty_portals = [p for p, n in disk_inventory["by_portal_corpus"].items() if n == 0]
         gate4_errors.append(f"Repo 1 portal corpora missing turns/*.json files on disk: {empty_portals}")
 
+    # Gate 6: Primary-Source Masterclasses (8 masterclasses, 2/portal, Senate shrg, 100% verbatim)
+    gate6_errors, mc_epistemic_errors, mc_max_promoted, mc_metrics = _validate_masterclasses_gate(
+        resolved_atlas,
+        norm_cache,
+        raw_cache,
+    )
+
+    # Gate 7: Schema 2.1 + Service Worker v12 lockstep
+    gate7_errors, lockstep_metrics = _validate_schema_and_sw_lockstep(resolved_atlas)
+
     # Gate 5: Strict Epistemic Guardrail Gate (0/18 promoted, all provisional)
-    observed_promoted_jobs = 0
+    observed_promoted_jobs = mc_max_promoted
+    gate5_errors.extend(mc_epistemic_errors)
     if index_data:
         if index_data.get("epistemic_status") != "provisional":
             gate5_errors.append(
@@ -537,19 +945,81 @@ def run_benchmark(
             )
             if isinstance(studio_promoted, int) and not isinstance(studio_promoted, bool):
                 observed_promoted_jobs = max(observed_promoted_jobs, studio_promoted)
+        studio_jobs = studio_data.get("communication_jobs", [])
+        if isinstance(studio_jobs, list):
+            bad_studio_jobs = [
+                j.get("canonical_job")
+                for j in studio_jobs
+                if isinstance(j, dict) and j.get("status") != "provisional_not_validated"
+            ]
+            if bad_studio_jobs:
+                gate5_errors.append(
+                    "studio-data.json must keep all 18 communication_jobs at "
+                    f"status == 'provisional_not_validated'; found: {bad_studio_jobs}"
+                )
         for meta_key in (
             "diagnostic_config",
             "speech_diagnostic",
             "evidence_search",
             "evidence_index",
             "evidence_search_index",
+            "masterclasses",
+            "masterclass_case_studies",
+            "war_room",
+            "war_room_brief",
+            "war_room_briefs",
+            "war_room_generator",
         ):
             meta_obj = studio_data.get(meta_key)
-            if isinstance(meta_obj, dict) and "epistemic_status" in meta_obj:
-                if meta_obj.get("epistemic_status") != "provisional":
+            if isinstance(meta_obj, dict):
+                require_epistemic = meta_key.startswith(("masterclass", "war_room"))
+                if "epistemic_status" in meta_obj or require_epistemic:
+                    if meta_obj.get("epistemic_status") != "provisional":
+                        gate5_errors.append(
+                            f"studio-data.json {meta_key}.epistemic_status expected 'provisional', "
+                            f"found {meta_obj.get('epistemic_status')!r}"
+                        )
+                if "promoted_jobs" in meta_obj:
+                    meta_promoted = meta_obj.get("promoted_jobs")
+                    if isinstance(meta_promoted, bool) or meta_promoted != 0:
+                        gate5_errors.append(
+                            f"studio-data.json {meta_key}.promoted_jobs expected 0, found {meta_promoted!r}"
+                        )
+                        if isinstance(meta_promoted, int) and not isinstance(meta_promoted, bool):
+                            observed_promoted_jobs = max(observed_promoted_jobs, meta_promoted)
+                for nested_key in ("masterclasses", "case_studies", "briefs"):
+                    nested_list = meta_obj.get(nested_key)
+                    if isinstance(nested_list, list):
+                        bad_nested = [
+                            item.get("id") or f"{nested_key}[{i}]"
+                            for i, item in enumerate(nested_list)
+                            if isinstance(item, dict)
+                            and (
+                                item.get("epistemic_status")
+                                if item.get("epistemic_status") is not None
+                                else item.get("status")
+                            )
+                            != "provisional"
+                        ]
+                        if bad_nested:
+                            gate5_errors.append(
+                                f"studio-data.json {meta_key}.{nested_key} has non-provisional entries: {bad_nested}"
+                            )
+            elif isinstance(meta_obj, list):
+                bad_items = [
+                    item.get("id") or f"{meta_key}[{i}]"
+                    for i, item in enumerate(meta_obj)
+                    if isinstance(item, dict)
+                    and (
+                        item.get("epistemic_status")
+                        if item.get("epistemic_status") is not None
+                        else item.get("status")
+                    )
+                    != "provisional"
+                ]
+                if bad_items:
                     gate5_errors.append(
-                        f"studio-data.json {meta_key}.epistemic_status expected 'provisional', "
-                        f"found {meta_obj.get('epistemic_status')!r}"
+                        f"studio-data.json {meta_key} has non-provisional entries: {bad_items}"
                     )
 
     promo_status_path = resolved_atlas / "analysis" / "promotion-status.json"
@@ -562,8 +1032,28 @@ def run_benchmark(
             )
             if isinstance(promo_promoted, int) and not isinstance(promo_promoted, bool):
                 observed_promoted_jobs = max(observed_promoted_jobs, promo_promoted)
+        promo_jobs = promo_data.get("jobs", [])
+        if isinstance(promo_jobs, list):
+            bad_promo_jobs = [
+                j.get("canonical_job")
+                for j in promo_jobs
+                if isinstance(j, dict) and j.get("promotion_tier") != "provisional"
+            ]
+            if bad_promo_jobs:
+                gate5_errors.append(
+                    "promotion-status.json must keep all 18 jobs at promotion_tier == 'provisional'; "
+                    f"found: {bad_promo_jobs}"
+                )
 
-    all_errors = gate1_errors + gate2_errors + gate3_errors + gate4_errors + gate5_errors
+    all_errors = (
+        gate1_errors
+        + gate2_errors
+        + gate3_errors
+        + gate4_errors
+        + gate5_errors
+        + gate6_errors
+        + gate7_errors
+    )
     passed = len(all_errors) == 0
 
     return {
@@ -585,6 +1075,8 @@ def run_benchmark(
             "verbatim_quote_integrity": {"passed": len(gate3_errors) == 0, "error_count": len(gate3_errors)},
             "arena_and_corpus_balance": {"passed": len(gate4_errors) == 0, "error_count": len(gate4_errors)},
             "epistemic_guardrail": {"passed": len(gate5_errors) == 0, "error_count": len(gate5_errors)},
+            "masterclass_verbatim_integrity": {"passed": len(gate6_errors) == 0, "error_count": len(gate6_errors)},
+            "schema_21_sw_v12_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
         },
         "metrics": {
             "total_excerpts": total_excerpts,
@@ -602,6 +1094,8 @@ def run_benchmark(
             "by_arena": {a: arena_counts.get(a, 0) for a in CANONICAL_ARENAS},
             "disk_inventory": disk_inventory,
             "promoted_jobs": observed_promoted_jobs,
+            **mc_metrics,
+            **lockstep_metrics,
         },
         "errors": all_errors,
     }
@@ -621,7 +1115,7 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Epistemic status:** `{report['epistemic_status']}` (`{report['promoted_jobs']}/{report['total_jobs']}` communication jobs promoted)",
         f"- **Claim boundary:** {report['claim_boundary']}",
         "",
-        "## 5 Fail-Closed Benchmark Gates",
+        "## 7 Fail-Closed Benchmark Gates",
         "",
         "| Gate | Status | Errors |",
         "|---|---|---|",
@@ -635,8 +1129,12 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
 
     rate = metrics["verbatim_integrity_rate"]
     rate_display = f"{rate * 100:.2f}%" if isinstance(rate, (int, float)) else "N/A"
+    mc_rate = metrics.get("masterclass_verbatim_integrity_rate")
+    mc_rate_display = f"{mc_rate * 100:.2f}%" if isinstance(mc_rate, (int, float)) else "N/A"
     max_share = metrics["max_arena_share_observed"]
     max_share_display = f"{max_share * 100:.2f}%" if isinstance(max_share, (int, float)) else "N/A"
+    schema_display = metrics.get("studio_schema_version") or "N/A"
+    sw_display = metrics.get("sw_cache_name") or "N/A"
 
     lines.extend(
         [
@@ -647,6 +1145,9 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
             "|---|---|---|",
             f"| Total indexed excerpts | {total_excerpts} | >= 300 |",
             f"| Disk-verified verbatim excerpts | {metrics['verbatim_verified_count']}/{total_excerpts} ({rate_display}) | 100.00% (1.0) |",
+            f"| Primary-source masterclasses | {metrics.get('masterclasses_count', 0)}/8 | 8 (2 per portal, Senate `shrg`) |",
+            f"| Disk-verified masterclass beats | {metrics.get('masterclass_beats_verified', 0)}/{metrics.get('masterclass_beats_total', 0)} ({mc_rate_display}) | 100.00% (1.0) |",
+            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
             f"| Primary portal excerpts | {metrics['primary_excerpts']} | >= 60 |",
             f"| YouTube excerpts | {metrics['youtube_excerpts']} | >= 100 |",
             f"| Canonical corpora covered | {metrics['corpora_covered']}/18 | 18/18 |",
@@ -776,7 +1277,11 @@ def main(argv: list[str] | None = None) -> int:
         disk = m["disk_inventory"]
         print(
             f"cross-repo benchmark PASSED: {m['verbatim_verified_count']}/{m['total_excerpts']} "
-            f"verbatim excerpts verified on disk ({m['verbatim_integrity_rate'] * 100:.1f}%), "
+            f"verbatim excerpts ({m['verbatim_integrity_rate'] * 100:.1f}%), "
+            f"{m['masterclasses_count']}/8 masterclasses "
+            f"({m['masterclass_beats_verified']}/{m['masterclass_beats_total']} beats, "
+            f"{m['masterclass_verbatim_integrity_rate'] * 100:.1f}%), "
+            f"schema {m['studio_schema_version']} / {m['sw_cache_name']}, "
             f"{m['corpora_covered']}/18 corpora, {m['arenas_covered']}/6 arenas "
             f"(max share {m['max_arena_share_observed'] * 100:.1f}%), "
             f"{m['primary_excerpts']} primary + {m['youtube_excerpts']} YouTube, "

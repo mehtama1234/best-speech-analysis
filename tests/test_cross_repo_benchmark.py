@@ -68,25 +68,42 @@ SYNTHETIC_EXCERPT_PLAN: list[tuple[str, str, str, int]] = [
 
 
 def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
-    """Create a complete synthetic Repo 1 fixture with 585 disk transcripts and 300 verbatim excerpts."""
+    """Create a complete synthetic Repo 1 fixture with 585 disk transcripts, 300 excerpts, and 8 masterclasses."""
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
-    # 1. Studio data (schema 2.0, 0/18 promoted)
+    # 1. Studio data (schema 2.1, 0/18 promoted, provisional war-room & masterclass metadata)
     studio_data = {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
+            "masterclasses": 8,
+            "masterclass_case_studies": 8,
             "evidence_search_excerpts": 300,
             "promoted_jobs": 0,
+        },
+        "war_room_briefs": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+            "claim_boundary": "Provisional synthetic war-room brief fixture.",
+        },
+        "masterclass_case_studies": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
         },
         "communication_jobs": [
             {"canonical_job": jid, "status": "provisional_not_validated"}
             for jid in job_ids
         ],
     }
-    (target / "site" / "studio-data.json").write_text(json.dumps(studio_data), encoding="utf-8")
+    studio_json_text = json.dumps(studio_data)
+    (target / "site" / "studio-data.json").write_text(studio_json_text, encoding="utf-8")
+    (target / "site" / "studio-data.js").write_text(
+        f"window.STUDIO_DATA = {studio_json_text};\n", encoding="utf-8"
+    )
 
     # 2. Promotion status & speaker archetypes
     promo_status = {
@@ -107,7 +124,7 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(archetypes), encoding="utf-8"
     )
 
-    # 3. Onboarding funnel HTML pages
+    # 3. Onboarding funnel HTML pages & Service Worker v12
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
         encoding="utf-8",
@@ -118,6 +135,10 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
+        encoding="utf-8",
+    )
+    (target / "site" / "sw.js").write_text(
+        'const CACHE_NAME = "speaking-practice-studio-v12";\n',
         encoding="utf-8",
     )
 
@@ -142,9 +163,10 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             else:
                 fpath.write_text(f"Transcript placeholder {i} for {corpus}.\n", encoding="utf-8")
 
-    # 5. Create 105 portal turns/*.json (+ clean/*.txt for primary exact_literal) across 4 portals
+    # 5. Create 105 portal turns/*.json (+ clean/*.txt for primary exact_literal & masterclasses) across 4 portals
     portal_txt_rel: dict[str, str] = {}
     portal_json_rel: dict[str, str] = {}
+    masterclasses_list: list[dict] = []
     for portal in CANONICAL_PORTAL_CORPORA:
         turns_dir = target / "raw-material" / "portals" / portal / "turns"
         clean_dir = target / "raw-material" / "portals" / portal / "clean"
@@ -152,23 +174,78 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         clean_dir.mkdir(parents=True, exist_ok=True)
         count = PORTAL_DISK_COUNTS[portal]
         for i in range(count):
-            tpath = turns_dir / f"{portal}-{i:03d}.json"
+            stem = f"chrg-118shrg{i:05d}" if portal == "govinfo-congress" else f"{portal}-{i:03d}"
+            tpath = turns_dir / f"{stem}.json"
             if i == 0:
                 quote_json = f"Counsel, the statutory text in {portal} requires a clear boundary before we weigh policy."
                 tpath.write_text(
                     json.dumps([{"turn_index": 0, "speaker": "Speaker", "text": quote_json}]),
                     encoding="utf-8",
                 )
-                portal_json_rel[portal] = f"raw-material/portals/{portal}/turns/{portal}-{i:03d}.json"
-
-                quote_txt = f"We need to separate the direct factual record in {portal} from speculation before deciding."
-                cpath = clean_dir / f"{portal}-{i:03d}.txt"
-                cpath.write_text(f"Speaker: {quote_txt}\n", encoding="utf-8")
-                portal_txt_rel[portal] = f"raw-material/portals/{portal}/clean/{portal}-{i:03d}.txt"
+                portal_json_rel[portal] = f"raw-material/portals/{portal}/turns/{stem}.json"
             else:
                 tpath.write_text("[]", encoding="utf-8")
 
-    # 6. Build 300 verbatim excerpts balanced across 18 corpora & 6 arenas
+            if i in (0, 1):
+                beat_quotes = [
+                    f"We need to separate the direct factual record in {portal} from speculation before deciding.",
+                    f"When the premise shifts in {portal} case {i}, name the constraint first and answer the core question.",
+                    f"The closing distinction in {portal} case {i} anchors the listener on verifiable evidence.",
+                ]
+                raw_lines = [
+                    f"Speaker A: {beat_quotes[0]}",
+                    f"Speaker B: {beat_quotes[1]}",
+                    f"Speaker A: {beat_quotes[2]}",
+                ]
+                raw_text = "\n".join(raw_lines) + "\n"
+                cpath = clean_dir / f"{stem}.txt"
+                cpath.write_text(raw_text, encoding="utf-8")
+                rel_clean = f"raw-material/portals/{portal}/clean/{stem}.txt"
+                if i == 0:
+                    portal_txt_rel[portal] = rel_clean
+
+                beats = []
+                for b_idx, b_quote in enumerate(beat_quotes):
+                    char_start = raw_text.index(b_quote)
+                    char_end = char_start + len(b_quote)
+                    beats.append(
+                        {
+                            "beat_id": f"{stem}-b{b_idx + 1}",
+                            "beat_number": b_idx + 1,
+                            "turn_index": b_idx,
+                            "speaker": "Speaker A" if b_idx % 2 == 0 else "Speaker B",
+                            "char_start": char_start,
+                            "char_end": char_end,
+                            "verification_mode": "exact_literal",
+                            "disk_verified": True,
+                            "quote": b_quote,
+                            "epistemic_status": "provisional",
+                        }
+                    )
+                masterclasses_list.append(
+                    {
+                        "id": stem,
+                        "portal": portal,
+                        "source_file": rel_clean,
+                        "epistemic_status": "provisional",
+                        "beats": beats,
+                    }
+                )
+
+    # 6. Write analysis/masterclass-case-studies.json (8 masterclasses, 2 per portal, 24 verbatim beats)
+    masterclasses_payload = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "claim_boundary": "Provisional synthetic masterclass fixture; 0/18 jobs promoted.",
+        "masterclasses": masterclasses_list,
+    }
+    (target / "analysis" / "masterclass-case-studies.json").write_text(
+        json.dumps(masterclasses_payload), encoding="utf-8"
+    )
+
+    # 7. Build 300 verbatim excerpts balanced across 18 corpora & 6 arenas
     excerpts = []
     idx_num = 1
     for corpus, arena, source_type, count in SYNTHETIC_EXCERPT_PLAN:
@@ -232,11 +309,20 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["passed"], f"Unexpected benchmark errors: {report['errors']}")
             self.assertEqual(report["errors"], [])
             self.assertFalse(report["skipped_sibling"])
+            self.assertEqual(len(report["gates"]), 7)
+            for gate_name, gate_val in report["gates"].items():
+                self.assertTrue(gate_val["passed"], f"Gate {gate_name} failed")
             self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
             self.assertEqual(report["metrics"]["verbatim_failed_count"], 0)
             self.assertEqual(report["metrics"]["corpora_covered"], 18)
             self.assertEqual(report["metrics"]["arenas_covered"], 6)
             self.assertEqual(report["metrics"]["promoted_jobs"], 0)
+            self.assertEqual(report["metrics"]["masterclasses_count"], 8)
+            self.assertEqual(report["metrics"]["masterclass_beats_total"], 24)
+            self.assertEqual(report["metrics"]["masterclass_beats_verified"], 24)
+            self.assertEqual(report["metrics"]["masterclass_beats_failed"], 0)
+            self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
+            self.assertTrue(report["metrics"]["schema_21_sw_v12_lockstep"])
 
             # Verify --write-report writes valid JSON & MD to TemporaryDirectory
             json_out = Path(tmp) / "out" / "benchmark.json"
@@ -259,8 +345,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             written = json.loads(json_out.read_text(encoding="utf-8"))
             self.assertTrue(written["passed"])
             self.assertEqual(written["metrics"]["verbatim_integrity_rate"], 1.0)
+            self.assertEqual(written["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
             md_text = md_out.read_text(encoding="utf-8")
             self.assertIn("Cross-Repo Benchmark", md_text)
+            self.assertIn("7 Fail-Closed Benchmark Gates", md_text)
             self.assertIn("100.00%", md_text)
 
     def test_tampered_quote_fails_closed(self):
@@ -388,11 +476,165 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(any("promoted_jobs == 0" in err for err in report["errors"]))
             self.assertTrue(any("non-provisional excerpts" in err for err in report["errors"]))
 
+    def test_tampered_masterclass_quote_fails_closed(self):
+        # Case A: Tampered beat quote fails verbatim disk verification
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            mc_data["masterclasses"][0]["beats"][1]["quote"] = (
+                "This fabricated masterclass beat quote does not appear in the transcript."
+            )
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["masterclass_verbatim_integrity"]["passed"])
+            self.assertEqual(report["metrics"]["masterclass_beats_failed"], 1)
+            self.assertLess(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
+            self.assertTrue(
+                any("failed verbatim verification" in err for err in report["errors"]),
+                f"Expected verbatim failure error, got: {report['errors']}",
+            )
+
+        # Case B: Valid quote text but tampered char_start/char_end slice fails closed
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            mc_data["masterclasses"][0]["beats"][0]["char_start"] += 1
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["masterclass_verbatim_integrity"]["passed"])
+            self.assertEqual(report["metrics"]["masterclass_beats_failed"], 1)
+            self.assertTrue(
+                any("!= quote" in err for err in report["errors"]),
+                f"Expected char slice mismatch error, got: {report['errors']}",
+            )
+
+    def test_masterclass_portal_imbalance_fails_closed(self):
+        # Case A: Portal imbalance (3 in oyez-scotus, 1 in cpd-debates)
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            for mc in mc_data["masterclasses"]:
+                if mc["portal"] == "cpd-debates":
+                    mc["portal"] = "oyez-scotus"
+                    break
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["masterclass_verbatim_integrity"]["passed"])
+            self.assertTrue(
+                any("imbalanced" in err for err in report["errors"]),
+                f"Expected portal imbalance error, got: {report['errors']}",
+            )
+
+        # Case B: govinfo-congress masterclass without Senate 'shrg' identifier
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            for mc in mc_data["masterclasses"]:
+                if mc["portal"] == "govinfo-congress":
+                    # Copy clean file to a non-shrg House hearing name
+                    old_clean = fake_atlas / mc["source_file"]
+                    new_rel = "raw-material/portals/govinfo-congress/clean/chrg-118hhrg99999.txt"
+                    (fake_atlas / new_rel).write_text(
+                        old_clean.read_text(encoding="utf-8"), encoding="utf-8"
+                    )
+                    mc["id"] = "chrg-118hhrg99999"
+                    mc["source_file"] = new_rel
+                    break
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["masterclass_verbatim_integrity"]["passed"])
+            self.assertTrue(
+                any("shrg" in err for err in report["errors"]),
+                f"Expected Senate shrg error, got: {report['errors']}",
+            )
+
+    def test_schema_21_and_sw_v12_drift_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["schema_version"] = "2.0"
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            (fake_atlas / "site" / "studio-data.js").write_text(
+                'window.STUDIO_DATA = {"schema_version": "2.0"};\n', encoding="utf-8"
+            )
+            (fake_atlas / "site" / "sw.js").write_text(
+                'const CACHE_NAME = "speaking-practice-studio-v11";\n', encoding="utf-8"
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["schema_21_sw_v12_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_21_sw_v12_lockstep"])
+            self.assertTrue(any("schema_version '2.1'" in err for err in report["errors"]))
+            self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v12" in err for err in report["errors"]))
+
+    def test_war_room_or_masterclass_epistemic_drift_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["war_room_briefs"]["epistemic_status"] = "validated"
+            studio["war_room_briefs"]["promoted_jobs"] = 1
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            mc_data["promoted_jobs"] = 2
+            mc_data["masterclasses"][0]["beats"][0]["epistemic_status"] = "validated"
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertEqual(report["promoted_jobs"], 2)
+            self.assertTrue(
+                any("war_room_briefs.epistemic_status" in err for err in report["errors"]),
+                f"Expected war_room_briefs epistemic error, got: {report['errors']}",
+            )
+            self.assertTrue(
+                any("war_room_briefs.promoted_jobs" in err for err in report["errors"]),
+                f"Expected war_room_briefs promoted_jobs error, got: {report['errors']}",
+            )
+            self.assertTrue(
+                any("non-provisional beats" in err for err in report["errors"]),
+                f"Expected non-provisional beats error, got: {report['errors']}",
+            )
+
     def test_solo_ci_skip_and_require_sibling_flag(self):
         missing_path = ROOT / "__nonexistent_sibling_atlas_repo__"
         report_skip = run_benchmark(ROOT, missing_path, require_sibling=False)
         self.assertTrue(report_skip["passed"])
         self.assertTrue(report_skip["skipped_sibling"])
+        self.assertEqual(len(report_skip["gates"]), 7)
+        self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_21_sw_v12_lockstep"]["skipped"])
 
         report_req = run_benchmark(ROOT, missing_path, require_sibling=True)
         self.assertFalse(report_req["passed"])
@@ -436,6 +678,9 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["errors"], [], f"Live benchmark errors: {report['errors']}")
         self.assertTrue(report["passed"])
         self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
+        self.assertEqual(report["metrics"]["masterclasses_count"], 8)
+        self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
+        self.assertTrue(report["metrics"]["schema_21_sw_v12_lockstep"])
         self.assertEqual(report["metrics"]["corpora_covered"], 18)
         self.assertEqual(report["metrics"]["arenas_covered"], len(CANONICAL_ARENAS))
         self.assertEqual(report["metrics"]["promoted_jobs"], 0)
