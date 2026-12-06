@@ -72,9 +72,9 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
-    # 1. Studio data (schema 2.1, 0/18 promoted, provisional war-room & masterclass metadata)
+    # 1. Studio data (schema 2.2, 0/18 promoted, provisional Campaign 4 & 5 metadata)
     studio_data = {
-        "schema_version": "2.1",
+        "schema_version": "2.2",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -94,6 +94,21 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "promoted_jobs": 0,
             "total_jobs": 18,
         },
+        "prosody_timing_atlas": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "red_team_coach": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "mastery_tracker": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
         "communication_jobs": [
             {"canonical_job": jid, "status": "provisional_not_validated"}
             for jid in job_ids
@@ -105,7 +120,7 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         f"window.STUDIO_DATA = {studio_json_text};\n", encoding="utf-8"
     )
 
-    # 2. Promotion status & speaker archetypes
+    # 2. Promotion status, speaker archetypes, and prosody timing atlas
     promo_status = {
         "summary": {"total_jobs": 18, "promoted_jobs": 0},
         "jobs": [{"canonical_job": jid, "promotion_tier": "provisional"} for jid in job_ids],
@@ -124,21 +139,91 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(archetypes), encoding="utf-8"
     )
 
-    # 3. Onboarding funnel HTML pages & Service Worker v12
+    prosody_atlas = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "claim_boundary": "Provisional synthetic prosody timing atlas fixture; 0/18 jobs promoted.",
+        "totals": {
+            "oyez_transcripts": 25,
+            "youtube_transcripts": 480,
+            "timestamped_transcripts": 505,
+            "arenas_covered": 4,
+        },
+        "untimed_portals": [
+            {"portal": "govinfo-congress", "arena_id": "congressional_hearing", "timestamped": False},
+            {"portal": "cpd-debates", "arena_id": "formal_debate", "timestamped": False},
+            {"portal": "millercenter-speeches", "arena_id": "motivational_keynote", "timestamped": False},
+        ],
+        "arena_target_bands": [
+            {
+                "arena_id": "courtroom_cross_exam",
+                "wpm_band": {"p25": 156.4, "p50": 186.0, "p75": 214.9},
+                "turn_duration_sec_band": {"p25": 1.17, "p50": 5.88, "p75": 19.87},
+                "pause_rate_per_min_band": None,
+                "pause_duration_sec_band": None,
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "motivational_keynote",
+                "wpm_band": {"p25": 123.2, "p50": 147.7, "p75": 170.1},
+                "pause_rate_per_min_band": {"p25": 2.07, "p50": 4.29, "p75": 8.71},
+                "pause_duration_sec_band": {"p25": 1.04, "p50": 1.28, "p75": 1.76},
+                "turn_duration_sec_band": None,
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "executive_qa",
+                "wpm_band": {"p25": 176.6, "p50": 186.3, "p75": 198.3},
+                "pause_rate_per_min_band": {"p25": 1.2, "p50": 6.03, "p75": 9.79},
+                "pause_duration_sec_band": {"p25": 1.04, "p50": 1.28, "p75": 1.68},
+                "turn_duration_sec_band": None,
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "standup_storytelling",
+                "wpm_band": {"p25": 115.4, "p50": 134.9, "p75": 158.8},
+                "pause_rate_per_min_band": {"p25": 9.42, "p50": 11.67, "p75": 13.53},
+                "pause_duration_sec_band": {"p25": 1.24, "p50": 1.84, "p75": 2.88},
+                "turn_duration_sec_band": None,
+                "epistemic_status": "provisional",
+            },
+        ],
+    }
+    (target / "analysis" / "prosody-timing-atlas.json").write_text(
+        json.dumps(prosody_atlas), encoding="utf-8"
+    )
+    (target / "analysis" / "prosody-timing-atlas.md").write_text(
+        "# Prosody & Turn-Timing Atlas (Provisional)\n\n"
+        "See `analysis/transcript-backed-concrete-speaking-approaches.md` for canonical move definitions.\n",
+        encoding="utf-8",
+    )
+
+    # 3. Onboarding funnel HTML pages, Studio modules & Service Worker v13
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>',
+        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
+        '<script src="./red-team-coach.js"></script>'
+        '<script src="./mastery-tracker.js"></script>',
         encoding="utf-8",
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
         encoding="utf-8",
     )
+    (target / "site" / "red-team-coach.js").write_text(
+        "window.RedTeamCoach = {};\n", encoding="utf-8"
+    )
+    (target / "site" / "mastery-tracker.js").write_text(
+        "window.MasteryTracker = {};\n", encoding="utf-8"
+    )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v12";\n',
+        'const CACHE_NAME = "speaking-practice-studio-v13";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
         encoding="utf-8",
     )
 
@@ -309,7 +394,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["passed"], f"Unexpected benchmark errors: {report['errors']}")
             self.assertEqual(report["errors"], [])
             self.assertFalse(report["skipped_sibling"])
-            self.assertEqual(len(report["gates"]), 7)
+            self.assertEqual(len(report["gates"]), 8)
             for gate_name, gate_val in report["gates"].items():
                 self.assertTrue(gate_val["passed"], f"Gate {gate_name} failed")
             self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
@@ -322,7 +407,11 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(report["metrics"]["masterclass_beats_verified"], 24)
             self.assertEqual(report["metrics"]["masterclass_beats_failed"], 0)
             self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
-            self.assertTrue(report["metrics"]["schema_21_sw_v12_lockstep"])
+            self.assertTrue(report["metrics"]["schema_22_sw_v13_lockstep"])
+            self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
+            self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
+            self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
+            self.assertTrue(report["metrics"]["prosody_atlas_md_valid"])
 
             # Verify --write-report writes valid JSON & MD to TemporaryDirectory
             json_out = Path(tmp) / "out" / "benchmark.json"
@@ -348,7 +437,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(written["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
             md_text = md_out.read_text(encoding="utf-8")
             self.assertIn("Cross-Repo Benchmark", md_text)
-            self.assertIn("7 Fail-Closed Benchmark Gates", md_text)
+            self.assertIn("8 Fail-Closed Benchmark Gates", md_text)
             self.assertIn("100.00%", md_text)
 
     def test_tampered_quote_fails_closed(self):
@@ -568,30 +657,104 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 f"Expected Senate shrg error, got: {report['errors']}",
             )
 
-    def test_schema_21_and_sw_v12_drift_fails_closed(self):
+    def test_schema_22_and_sw_v13_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.0"
+            studio["schema_version"] = "2.1"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "studio-data.js").write_text(
-                'window.STUDIO_DATA = {"schema_version": "2.0"};\n', encoding="utf-8"
+                'window.STUDIO_DATA = {"schema_version": "2.1"};\n', encoding="utf-8"
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v11";\n', encoding="utf-8"
+                'const CACHE_NAME = "speaking-practice-studio-v12";\n'
+                'const PRECACHE_URLS = ["./studio.html"];\n',
+                encoding="utf-8",
+            )
+            (fake_atlas / "site" / "mastery-tracker.js").unlink()
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["schema_22_sw_v13_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_22_sw_v13_lockstep"])
+            self.assertTrue(any("schema_version '2.2'" in err for err in report["errors"]))
+            self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v13" in err for err in report["errors"]))
+            self.assertTrue(any("mastery-tracker.js" in err for err in report["errors"]))
+            self.assertTrue(any("PRECACHE_URLS missing Studio module" in err for err in report["errors"]))
+
+    def test_prosody_timing_atlas_gate8_failures_fail_closed(self):
+        # Case A: Missing prosody-timing-atlas.json and prosody-timing-atlas.md
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "prosody-timing-atlas.json").unlink()
+            (fake_atlas / "analysis" / "prosody-timing-atlas.md").unlink()
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["prosody_timing_atlas"]["passed"])
+            self.assertFalse(report["metrics"]["prosody_atlas_md_valid"])
+            self.assertTrue(any("prosody-timing-atlas.json" in err for err in report["errors"]))
+            self.assertTrue(any("prosody-timing-atlas.md" in err for err in report["errors"]))
+
+        # Case B: Non-provisional prosody atlas, promoted_jobs=1, missing arena, forbidden score keys, bad md ref
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            prosody_path = fake_atlas / "analysis" / "prosody-timing-atlas.json"
+            prosody = json.loads(prosody_path.read_text(encoding="utf-8"))
+            prosody["epistemic_status"] = "validated"
+            prosody["promoted_jobs"] = 1
+            prosody["arena_target_bands"] = prosody["arena_target_bands"][:-1]
+            prosody["arena_target_bands"][0]["confidence_score"] = 0.91
+            prosody["arena_target_bands"][1]["charisma_score"] = 95
+            prosody_path.write_text(json.dumps(prosody), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "prosody-timing-atlas.md").write_text(
+                "# Prosody Atlas without required canonical reference\n",
+                encoding="utf-8",
             )
 
             report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
             self.assertFalse(report["passed"])
-            self.assertFalse(report["gates"]["schema_21_sw_v12_lockstep"]["passed"])
-            self.assertFalse(report["metrics"]["schema_21_sw_v12_lockstep"])
-            self.assertTrue(any("schema_version '2.1'" in err for err in report["errors"]))
-            self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
-            self.assertTrue(any("speaking-practice-studio-v12" in err for err in report["errors"]))
+            self.assertFalse(report["gates"]["prosody_timing_atlas"]["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertEqual(report["metrics"]["prosody_arenas_covered"], 3)
+            self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 2)
+            self.assertFalse(report["metrics"]["prosody_atlas_md_valid"])
+            self.assertTrue(any("standup_storytelling" in err for err in report["errors"]))
+            self.assertTrue(any("confidence_score" in err and "charisma_score" in err for err in report["errors"]))
+            self.assertTrue(
+                any("transcript-backed-concrete-speaking-approaches.md" in err for err in report["errors"])
+            )
+
+    def test_campaign5_studio_blocks_epistemic_drift_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["prosody_timing_atlas"]["epistemic_status"] = "validated"
+            studio["red_team_coach"]["promoted_jobs"] = 1
+            studio["mastery_tracker"]["promoted_jobs"] = False
+            studio_json_text = json.dumps(studio)
+            studio_path.write_text(studio_json_text, encoding="utf-8")
+            (fake_atlas / "site" / "studio-data.js").write_text(
+                f"window.STUDIO_DATA = {studio_json_text};\n", encoding="utf-8"
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertTrue(any("prosody_timing_atlas.epistemic_status" in err for err in report["errors"]))
+            self.assertTrue(any("red_team_coach.promoted_jobs" in err for err in report["errors"]))
+            self.assertTrue(any("mastery_tracker.promoted_jobs" in err for err in report["errors"]))
 
     def test_war_room_or_masterclass_epistemic_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -632,9 +795,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report_skip = run_benchmark(ROOT, missing_path, require_sibling=False)
         self.assertTrue(report_skip["passed"])
         self.assertTrue(report_skip["skipped_sibling"])
-        self.assertEqual(len(report_skip["gates"]), 7)
+        self.assertEqual(len(report_skip["gates"]), 8)
         self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
-        self.assertTrue(report_skip["gates"]["schema_21_sw_v12_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_22_sw_v13_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["prosody_timing_atlas"]["skipped"])
 
         report_req = run_benchmark(ROOT, missing_path, require_sibling=True)
         self.assertFalse(report_req["passed"])
@@ -677,10 +841,15 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report = run_benchmark(ROOT, atlas_root, require_sibling=True)
         self.assertEqual(report["errors"], [], f"Live benchmark errors: {report['errors']}")
         self.assertTrue(report["passed"])
+        self.assertEqual(len(report["gates"]), 8)
         self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
         self.assertEqual(report["metrics"]["masterclasses_count"], 8)
         self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
-        self.assertTrue(report["metrics"]["schema_21_sw_v12_lockstep"])
+        self.assertTrue(report["metrics"]["schema_22_sw_v13_lockstep"])
+        self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
+        self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
+        self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
+        self.assertTrue(report["metrics"]["prosody_atlas_md_valid"])
         self.assertEqual(report["metrics"]["corpora_covered"], 18)
         self.assertEqual(report["metrics"]["arenas_covered"], len(CANONICAL_ARENAS))
         self.assertEqual(report["metrics"]["promoted_jobs"], 0)
