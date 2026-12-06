@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T10:20:13+00:00",
+  "epistemic_status": "provisional",
+  "promoted_jobs": 0,
+  "total_jobs": 18,
+  "claim_boundary": "Provisional cross-repo benchmark verifying 100% verbatim quote integrity, 18-corpus / 6-arena balance, and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.",
+  "status": "passed",
+  "passed": true,
+  "skipped_sibling": false,
+  "require_sibling": true,
+  "repo2_root": "/home/antigravity/mehtama1234/best-speech-analysis",
+  "atlas_root": "/home/antigravity/mehtama1234/speaking-humor-and-communication-concepts-research",
+  "gates": {
+    "repo2_self_contained": {
+      "passed": true,
+      "error_count": 0
+    },
+    "cross_repo_contracts": {
+      "passed": true,
+      "error_count": 0
+    },
+    "verbatim_quote_integrity": {
+      "passed": true,
+      "error_count": 0
+    },
+    "arena_and_corpus_balance": {
+      "passed": true,
+      "error_count": 0
+    },
+    "epistemic_guardrail": {
+      "passed": true,
+      "error_count": 0
+    }
+  },
+  "metrics": {
+    "total_excerpts": 335,
+    "verbatim_verified_count": 335,
+    "verbatim_failed_count": 0,
+    "verbatim_integrity_rate": 1.0,
+    "corpora_covered": 18,
+    "missing_corpora": [],
+    "arenas_covered": 6,
+    "missing_arenas": [],
+    "max_arena_share_observed": 0.322388,
+    "primary_excerpts": 130,
+    "youtube_excerpts": 205,
+    "by_corpus": {
+      "oyez-scotus": 35,
+      "govinfo-congress": 35,
+      "millercenter-speeches": 30,
+      "cpd-debates": 30,
+      "alexander-lyon-wave-1": 15,
+      "ali-siddiq-wave-2": 20,
+      "andrew-tarvin-wave-1": 12,
+      "chad-littlefield-wave-1": 15,
+      "charisma-on-command-wave-1": 15,
+      "dry-bar-comedy-wave-2-starter": 15,
+      "jefferson-fisher-wave-1": 18,
+      "matthew-dicks-wave-1": 12,
+      "stand-up-studios-wave-3-starter": 3,
+      "ted-wave-2-starter": 20,
+      "think-fast-talk-smart-wave-1": 15,
+      "toastmasters-wave-1": 15,
+      "ultraspeaking-wave-1": 15,
+      "vinh-giang-wave-1": 15
+    },
+    "by_arena": {
+      "courtroom_cross_exam": 35,
+      "congressional_hearing": 35,
+      "formal_debate": 30,
+      "motivational_keynote": 65,
+      "executive_qa": 108,
+      "standup_storytelling": 62
+    },
+    "disk_inventory": {
+      "youtube_corpora_expected": 14,
+      "youtube_corpora_present": 14,
+      "youtube_transcripts": 480,
+      "youtube_transcripts_expected": 480,
+      "portal_corpora_expected": 4,
+      "portal_corpora_present": 4,
+      "portal_transcripts": 105,
+      "portal_transcripts_expected": 105,
+      "total_transcripts": 585,
+      "total_transcripts_expected": 585,
+      "by_youtube_corpus": {
+        "alexander-lyon-wave-1": 23,
+        "ali-siddiq-wave-2": 202,
+        "andrew-tarvin-wave-1": 20,
+        "chad-littlefield-wave-1": 32,
+        "charisma-on-command-wave-1": 16,
+        "dry-bar-comedy-wave-2-starter": 37,
+        "jefferson-fisher-wave-1": 20,
+        "matthew-dicks-wave-1": 14,
+        "stand-up-studios-wave-3-starter": 1,
+        "ted-wave-2-starter": 38,
+        "think-fast-talk-smart-wave-1": 17,
+        "toastmasters-wave-1": 20,
+        "ultraspeaking-wave-1": 20,
+        "vinh-giang-wave-1": 20
+      },
+      "by_portal_corpus": {
+        "oyez-scotus": 25,
+        "govinfo-congress": 30,
+        "millercenter-speeches": 30,
+        "cpd-debates": 20
+      }
+    },
+    "promoted_jobs": 0
+  },
+  "errors": []
+}

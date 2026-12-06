@@ -1,0 +1,72 @@
+# Cross-Repo Benchmark & Validation Readiness Report
+
+- **Generated at (UTC):** `2026-12-06T10:20:13+00:00`
+- **Overall status:** `passed` (`passed=True`)
+- **Epistemic status:** `provisional` (`0/18` communication jobs promoted)
+- **Claim boundary:** Provisional cross-repo benchmark verifying 100% verbatim quote integrity, 18-corpus / 6-arena balance, and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.
+
+## 5 Fail-Closed Benchmark Gates
+
+| Gate | Status | Errors |
+|---|---|---|
+| `repo2_self_contained` | PASS | 0 |
+| `cross_repo_contracts` | PASS | 0 |
+| `verbatim_quote_integrity` | PASS | 0 |
+| `arena_and_corpus_balance` | PASS | 0 |
+| `epistemic_guardrail` | PASS | 0 |
+
+## Key Metrics
+
+| Metric | Observed | Threshold / Target |
+|---|---|---|
+| Total indexed excerpts | 335 | >= 300 |
+| Disk-verified verbatim excerpts | 335/335 (100.00%) | 100.00% (1.0) |
+| Primary portal excerpts | 130 | >= 60 |
+| YouTube excerpts | 205 | >= 100 |
+| Canonical corpora covered | 18/18 | 18/18 |
+| Canonical arenas covered | 6/6 | 6/6 (each >= 10) |
+| Maximum single-arena share | 32.24% | <= 50.00% |
+| Repo 1 disk inventory | 585 (480 YouTube + 105 primary) | 585 (480 + 105) |
+| Promoted communication jobs | 0/18 | 0/18 (strict provisional) |
+
+## Arena Distribution
+
+| Arena | Excerpts | Share |
+|---|---|---|
+| `courtroom_cross_exam` | 35 | 10.45% |
+| `congressional_hearing` | 35 | 10.45% |
+| `formal_debate` | 30 | 8.96% |
+| `motivational_keynote` | 65 | 19.40% |
+| `executive_qa` | 108 | 32.24% |
+| `standup_storytelling` | 62 | 18.51% |
+
+## Corpus Distribution (18 Canonical Corpora)
+
+| Corpus | Excerpts |
+|---|---|
+| `oyez-scotus` | 35 |
+| `govinfo-congress` | 35 |
+| `millercenter-speeches` | 30 |
+| `cpd-debates` | 30 |
+| `alexander-lyon-wave-1` | 15 |
+| `ali-siddiq-wave-2` | 20 |
+| `andrew-tarvin-wave-1` | 12 |
+| `chad-littlefield-wave-1` | 15 |
+| `charisma-on-command-wave-1` | 15 |
+| `dry-bar-comedy-wave-2-starter` | 15 |
+| `jefferson-fisher-wave-1` | 18 |
+| `matthew-dicks-wave-1` | 12 |
+| `stand-up-studios-wave-3-starter` | 3 |
+| `ted-wave-2-starter` | 20 |
+| `think-fast-talk-smart-wave-1` | 15 |
+| `toastmasters-wave-1` | 15 |
+| `ultraspeaking-wave-1` | 15 |
+| `vinh-giang-wave-1` | 15 |
+
+## Verification Commands
+
+```bash
+python3 scripts/run_cross_repo_benchmark.py --require-sibling
+SPEAKING_ATLAS_REPO=/nonexistent python3 scripts/run_cross_repo_benchmark.py
+python3 scripts/validate_cross_repo_contracts.py
+```
