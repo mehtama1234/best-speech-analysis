@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Campaign 4 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
+"""Validate Campaign 5 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
 
 from __future__ import annotations
 
@@ -7,11 +7,35 @@ import json
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_STUDIO_SCHEMA_VERSION = "2.1"
-EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v12"
+EXPECTED_STUDIO_SCHEMA_VERSION = "2.2"
+EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v13"
+REQUIRED_STUDIO_MODULES: tuple[str, ...] = (
+    "red-team-coach.js",
+    "mastery-tracker.js",
+)
+REQUIRED_TIMESTAMPED_ARENAS: tuple[str, ...] = (
+    "courtroom_cross_exam",
+    "motivational_keynote",
+    "executive_qa",
+    "standup_storytelling",
+)
+FORBIDDEN_ACOUSTIC_SCORE_KEYS: tuple[str, ...] = (
+    "confidence_score",
+    "charisma_score",
+    "persuasion_score",
+    "authority_score",
+    "warmth_score",
+)
+EXPECTED_MIN_OYEZ_TRANSCRIPTS = 25
+EXPECTED_MIN_YOUTUBE_TRANSCRIPTS = 480
+EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS = 505
+
 SW_CACHE_NAME_RE = re.compile(r'CACHE_NAME\s*=\s*["\']([^"\']+)["\']')
+SW_PRECACHE_BLOCK_RE = re.compile(r"PRECACHE_URLS\s*=\s*\[(.*?)\]", re.DOTALL)
+SW_STRING_LITERAL_RE = re.compile(r'["\']([^"\']+)["\']')
 
 
 def default_atlas_repo(repo2_root: Path = ROOT) -> Path:
@@ -23,8 +47,33 @@ def default_atlas_repo(repo2_root: Path = ROOT) -> Path:
     )
 
 
-def _load_json(path: Path) -> dict:
+def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def extract_sw_precache_urls(sw_text: str) -> set[str] | None:
+    """Extract string literals from PRECACHE_URLS in site/sw.js, or None if missing."""
+    match = SW_PRECACHE_BLOCK_RE.search(sw_text)
+    if not match:
+        return None
+    return set(SW_STRING_LITERAL_RE.findall(match.group(1)))
+
+
+def find_forbidden_acoustic_keys(obj: Any, prefix: str = "") -> list[str]:
+    """Recursively scan JSON-like structures for forbidden pseudo-acoustic score keys."""
+    found: list[str] = []
+    forbidden = set(FORBIDDEN_ACOUSTIC_SCORE_KEYS)
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            key_str = str(key)
+            path = f"{prefix}.{key_str}" if prefix else key_str
+            if key_str.lower() in forbidden:
+                found.append(path)
+            found.extend(find_forbidden_acoustic_keys(value, path))
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            found.extend(find_forbidden_acoustic_keys(item, f"{prefix}[{idx}]"))
+    return found
 
 
 def validate_repo2(repo2_root: Path = ROOT) -> tuple[list[str], set[str]]:
@@ -249,14 +298,25 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
         (atlas_root / "site" / "studio.html", ("index.html", "pilot-kit.html")),
         (atlas_root / "site" / "pilot-kit.html", ("index.html", "studio.html")),
     ]
+    studio_html_text: str | None = None
     for page_path, required_hrefs in funnel_pages:
         if not page_path.is_file():
             errors.append(f"missing Repo 1 onboarding funnel page: {page_path}")
         else:
             html_text = page_path.read_text(encoding="utf-8")
+            if page_path.name == "studio.html":
+                studio_html_text = html_text
             for href in required_hrefs:
                 if href not in html_text:
                     errors.append(f"Repo 1 onboarding link '{href}' missing in {page_path.name}")
+
+    # Validate Campaign 5 Studio modules on disk and referenced in site/studio.html
+    for module_name in REQUIRED_STUDIO_MODULES:
+        module_path = atlas_root / "site" / module_name
+        if not module_path.is_file():
+            errors.append(f"missing Repo 1 Studio module on disk: {module_path}")
+        if studio_html_text is not None and module_name not in studio_html_text:
+            errors.append(f"Repo 1 Studio module '{module_name}' not referenced in site/studio.html")
 
     if not sw_path.is_file():
         errors.append(f"missing Repo 1 service worker: {sw_path}")
@@ -268,6 +328,109 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             errors.append(
                 f"Repo 1 site/sw.js expected CACHE_NAME '{EXPECTED_SW_CACHE_NAME}', found {sw_cache_name!r}"
             )
+        precache_urls = extract_sw_precache_urls(sw_text)
+        if precache_urls is None:
+            errors.append("Repo 1 site/sw.js missing PRECACHE_URLS array")
+        else:
+            for module_name in REQUIRED_STUDIO_MODULES:
+                if f"./{module_name}" not in precache_urls and module_name not in precache_urls:
+                    errors.append(
+                        f"Repo 1 site/sw.js PRECACHE_URLS missing Studio module './{module_name}'"
+                    )
+
+    # Validate Campaign 5 analysis/prosody-timing-atlas.json
+    prosody_path = atlas_root / "analysis" / "prosody-timing-atlas.json"
+    if not prosody_path.is_file():
+        errors.append(f"missing Repo 1 prosody-timing-atlas.json: {prosody_path}")
+    else:
+        try:
+            prosody = _load_json(prosody_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Repo 1 prosody-timing-atlas.json invalid JSON: {exc}")
+            prosody = None
+
+        if prosody is not None and not isinstance(prosody, dict):
+            errors.append("Repo 1 prosody-timing-atlas.json top-level JSON must be an object")
+        elif isinstance(prosody, dict):
+            if prosody.get("epistemic_status") != "provisional":
+                errors.append(
+                    "Repo 1 prosody-timing-atlas.json expected epistemic_status == 'provisional', "
+                    f"found {prosody.get('epistemic_status')!r}"
+                )
+            p_promoted = prosody.get("promoted_jobs")
+            if isinstance(p_promoted, bool) or p_promoted != 0:
+                errors.append(
+                    f"Repo 1 prosody-timing-atlas.json expected promoted_jobs == 0, found {p_promoted!r}"
+                )
+            p_total_jobs = prosody.get("total_jobs")
+            if isinstance(p_total_jobs, bool) or p_total_jobs != 18:
+                errors.append(
+                    f"Repo 1 prosody-timing-atlas.json expected total_jobs == 18, found {p_total_jobs!r}"
+                )
+
+            p_totals = prosody.get("totals")
+            if not isinstance(p_totals, dict):
+                errors.append("Repo 1 prosody-timing-atlas.json missing 'totals' object")
+            else:
+                oyez_n = p_totals.get("oyez_transcripts")
+                if isinstance(oyez_n, bool) or not isinstance(oyez_n, int) or oyez_n < EXPECTED_MIN_OYEZ_TRANSCRIPTS:
+                    errors.append(
+                        f"Repo 1 prosody-timing-atlas.json expected totals.oyez_transcripts >= "
+                        f"{EXPECTED_MIN_OYEZ_TRANSCRIPTS}, found {oyez_n!r}"
+                    )
+                yt_n = p_totals.get("youtube_transcripts")
+                if isinstance(yt_n, bool) or not isinstance(yt_n, int) or yt_n < EXPECTED_MIN_YOUTUBE_TRANSCRIPTS:
+                    errors.append(
+                        f"Repo 1 prosody-timing-atlas.json expected totals.youtube_transcripts >= "
+                        f"{EXPECTED_MIN_YOUTUBE_TRANSCRIPTS}, found {yt_n!r}"
+                    )
+                ts_n = p_totals.get("timestamped_transcripts")
+                if isinstance(ts_n, bool) or not isinstance(ts_n, int) or ts_n < EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS:
+                    errors.append(
+                        f"Repo 1 prosody-timing-atlas.json expected totals.timestamped_transcripts >= "
+                        f"{EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS}, found {ts_n!r}"
+                    )
+
+            bands = prosody.get("arena_target_bands")
+            if not isinstance(bands, list):
+                errors.append("Repo 1 prosody-timing-atlas.json expected 'arena_target_bands' list")
+            else:
+                seen_arenas: set[str] = set()
+                non_prov_arenas: list[str] = []
+                for idx, band in enumerate(bands):
+                    if not isinstance(band, dict):
+                        errors.append(
+                            f"Repo 1 prosody-timing-atlas.json arena_target_bands[{idx}] must be an object"
+                        )
+                        continue
+                    aid = band.get("arena_id")
+                    if isinstance(aid, str) and aid:
+                        seen_arenas.add(aid)
+                    status = (
+                        band.get("epistemic_status")
+                        if band.get("epistemic_status") is not None
+                        else band.get("status")
+                    )
+                    if status != "provisional":
+                        non_prov_arenas.append(f"{aid or f'index_{idx}'}={status!r}")
+                missing_ts_arenas = [a for a in REQUIRED_TIMESTAMPED_ARENAS if a not in seen_arenas]
+                if missing_ts_arenas:
+                    errors.append(
+                        "Repo 1 prosody-timing-atlas.json arena_target_bands missing required "
+                        f"timestamped arenas: {missing_ts_arenas}"
+                    )
+                if non_prov_arenas:
+                    errors.append(
+                        "Repo 1 prosody-timing-atlas.json arena_target_bands must keep all arenas "
+                        f"provisional; found non-provisional: {non_prov_arenas}"
+                    )
+
+            forbidden_hits = find_forbidden_acoustic_keys(prosody)
+            if forbidden_hits:
+                errors.append(
+                    "Repo 1 prosody-timing-atlas.json contains forbidden pseudo-acoustic score keys: "
+                    f"{forbidden_hits}"
+                )
 
     return errors
 
@@ -302,7 +465,9 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.1, SW v12, "
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.2, SW v13, "
+            "Studio modules (red-team-coach.js, mastery-tracker.js), prosody-timing-atlas.json "
+            "(>=505 timestamped transcripts, 4 provisional arenas, zero fake score keys), "
             ">=100 primary transcripts, >=300 evidence search excerpts, 8 provisional speaker archetypes, "
             "8 provisional masterclasses, and onboarding funnel links verified across both repos"
         )

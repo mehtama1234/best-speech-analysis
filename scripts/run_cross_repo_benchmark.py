@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 4 (Track 4b).
+"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 5 (Track 4b).
 
-Verifies:
+Verifies 8 fail-closed gates:
 1. Repo 2 self-contained invariants (18 provisional canonical jobs, 0/18 promoted, mobile lessons).
 2. Cross-repo contract alignment against sibling speaking-humor-and-communication-concepts-research.
 3. 100% verbatim quote integrity of all 300+ excerpts in analysis/evidence-search-index.json against disk transcripts.
 4. 18-corpus & 6-arena balance plus Repo 1 585-transcript disk inventory (480 YouTube + 105 primary portals).
-5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs).
+5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker).
 6. 100% verbatim integrity and exact 4-portal balance (2 each, Senate shrg check) on all 8 primary-source masterclasses.
-7. Schema 2.1 + Service Worker v12 lockstep across studio-data.json, studio-data.js, and sw.js.
+7. Schema 2.2 + Service Worker v13 lockstep across studio-data.json, studio-data.js, sw.js (including precache), and Studio modules (red-team-coach.js, mastery-tracker.js).
+8. Prosody & Turn-Timing Atlas integrity (analysis/prosody-timing-atlas.{json,md}: provisional, 0/18 promoted, 25 Oyez + 480 YouTube = 505 timestamped, 4 timestamped canonical arenas with numeric bands, explicit untimed_portals, zero forbidden fake score keys).
 
 Read-only by default (CI-safe under `git diff --exit-code`). Pass `--write-report` to write
 `research/cross-repo-benchmark.json` and `writeups/cross-repo-benchmark.md`.
@@ -30,10 +31,17 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.validate_cross_repo_contracts import (  # noqa: E402
+    EXPECTED_MIN_OYEZ_TRANSCRIPTS,
+    EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS,
+    EXPECTED_MIN_YOUTUBE_TRANSCRIPTS,
     EXPECTED_STUDIO_SCHEMA_VERSION,
     EXPECTED_SW_CACHE_NAME,
+    REQUIRED_STUDIO_MODULES,
+    REQUIRED_TIMESTAMPED_ARENAS,
     SW_CACHE_NAME_RE,
     default_atlas_repo,
+    extract_sw_precache_urls,
+    find_forbidden_acoustic_keys,
     validate_repo2,
     validate_sibling_atlas,
 )
@@ -62,6 +70,12 @@ CANONICAL_PORTAL_CORPORA: tuple[str, ...] = (
     "cpd-debates",
 )
 
+EXPECTED_UNTIMED_PORTALS: tuple[str, ...] = (
+    "govinfo-congress",
+    "cpd-debates",
+    "millercenter-speeches",
+)
+
 CANONICAL_CORPORA: tuple[str, ...] = CANONICAL_PORTAL_CORPORA + CANONICAL_YOUTUBE_CORPORA
 
 CANONICAL_ARENAS: tuple[str, ...] = (
@@ -88,8 +102,9 @@ DEFAULT_MD_OUT = ROOT / "writeups" / "cross-repo-benchmark.md"
 
 CLAIM_BOUNDARY = (
     "Provisional cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts "
-    "and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.1 / SW v12 lockstep, "
-    "and 0/18 promoted communication jobs across best-speech-analysis and "
+    "and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.2 / SW v13 + Studio modules "
+    "lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake "
+    "confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and "
     "speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human "
     "reviewer, learner pilot, and blinded listener outcome gates close."
 )
@@ -579,10 +594,11 @@ def _validate_masterclasses_gate(
 
 
 def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], dict[str, Any]]:
-    """Gate 7: Verify Studio schema 2.1 and Service Worker v12 lockstep across Repo 1 site assets."""
+    """Gate 7: Verify Studio schema 2.2, SW v13 (+ precache), and Studio modules lockstep."""
     gate7_errors: list[str] = []
     studio_schema_version: Any = None
     sw_cache_name: str | None = None
+    studio_modules_present: list[str] = []
 
     studio_json_path = resolved_atlas / "site" / "studio-data.json"
     if not studio_json_path.is_file():
@@ -597,12 +613,21 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             )
 
     studio_js_path = resolved_atlas / "site" / "studio-data.js"
-    if studio_js_path.is_file():
+    if not studio_js_path.is_file():
+        gate7_errors.append(f"missing Repo 1 site/studio-data.js: {studio_js_path}")
+    else:
         studio_js_text = studio_js_path.read_text(encoding="utf-8")
         if not STUDIO_JS_SCHEMA_RE.search(studio_js_text):
             gate7_errors.append(
                 f"site/studio-data.js missing '\"schema_version\": \"{EXPECTED_STUDIO_SCHEMA_VERSION}\"'"
             )
+
+    for module_name in REQUIRED_STUDIO_MODULES:
+        module_path = resolved_atlas / "site" / module_name
+        if module_path.is_file():
+            studio_modules_present.append(module_name)
+        else:
+            gate7_errors.append(f"missing Repo 1 Studio module on disk: {module_path}")
 
     sw_path = resolved_atlas / "site" / "sw.js"
     if not sw_path.is_file():
@@ -615,13 +640,303 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             gate7_errors.append(
                 f"site/sw.js expected CACHE_NAME '{EXPECTED_SW_CACHE_NAME}', found {sw_cache_name!r}"
             )
+        precache_urls = extract_sw_precache_urls(sw_text)
+        if precache_urls is None:
+            gate7_errors.append("site/sw.js missing PRECACHE_URLS array")
+        else:
+            for module_name in REQUIRED_STUDIO_MODULES:
+                if f"./{module_name}" not in precache_urls and module_name not in precache_urls:
+                    gate7_errors.append(
+                        f"site/sw.js PRECACHE_URLS missing Studio module './{module_name}'"
+                    )
 
     return (
         gate7_errors,
         {
             "studio_schema_version": studio_schema_version,
             "sw_cache_name": sw_cache_name,
-            "schema_21_sw_v12_lockstep": len(gate7_errors) == 0,
+            "studio_modules_present": studio_modules_present,
+            "schema_22_sw_v13_lockstep": len(gate7_errors) == 0,
+        },
+    )
+
+
+def _validate_numeric_band(
+    band_obj: Any,
+    label: str,
+    *,
+    allow_zero_min: bool = False,
+) -> str | None:
+    """Validate that a percentile band dict contains numeric p25 <= p50 <= p75."""
+    if not isinstance(band_obj, dict):
+        return f"{label}: expected numeric percentile band object, found {type(band_obj).__name__}"
+    vals: list[float] = []
+    for key in ("p25", "p50", "p75"):
+        val = band_obj.get(key)
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            return f"{label}: expected numeric '{key}', found {val!r}"
+        vals.append(float(val))
+    p25, p50, p75 = vals
+    if allow_zero_min:
+        if p25 < 0:
+            return f"{label}: expected p25 >= 0, found {p25}"
+    else:
+        if p25 <= 0:
+            return f"{label}: expected p25 > 0, found {p25}"
+    if not (p25 <= p50 <= p75):
+        return f"{label}: expected monotonic p25 <= p50 <= p75, found ({p25}, {p50}, {p75})"
+    return None
+
+
+def _validate_prosody_timing_atlas_gate(
+    resolved_atlas: Path,
+) -> tuple[list[str], list[str], int, dict[str, Any]]:
+    """Gate 8: Verify analysis/prosody-timing-atlas.{json,md} integrity, bands, untimed portals, and acoustic boundary."""
+    gate8_errors: list[str] = []
+    epistemic_errors: list[str] = []
+    max_promoted = 0
+
+    prosody_json_path = resolved_atlas / "analysis" / "prosody-timing-atlas.json"
+    prosody_md_path = resolved_atlas / "analysis" / "prosody-timing-atlas.md"
+
+    oyez_count = 0
+    youtube_count = 0
+    timestamped_count = 0
+    arenas_covered = 0
+    untimed_portals_count = 0
+    forbidden_hits: list[str] = []
+    md_valid = False
+
+    if not prosody_md_path.is_file():
+        gate8_errors.append(f"missing Repo 1 prosody-timing-atlas.md: {prosody_md_path}")
+    else:
+        md_text = prosody_md_path.read_text(encoding="utf-8")
+        if "transcript-backed-concrete-speaking-approaches.md" not in md_text:
+            gate8_errors.append(
+                "analysis/prosody-timing-atlas.md must reference "
+                "'transcript-backed-concrete-speaking-approaches.md'"
+            )
+        else:
+            md_valid = True
+
+    if not prosody_json_path.is_file():
+        gate8_errors.append(f"missing Repo 1 prosody-timing-atlas.json: {prosody_json_path}")
+        return (
+            gate8_errors,
+            epistemic_errors,
+            max_promoted,
+            {
+                "prosody_oyez_transcripts": oyez_count,
+                "prosody_youtube_transcripts": youtube_count,
+                "prosody_timestamped_transcripts": timestamped_count,
+                "prosody_arenas_covered": arenas_covered,
+                "prosody_untimed_portals_count": untimed_portals_count,
+                "prosody_forbidden_score_keys_found": 0,
+                "prosody_atlas_md_valid": md_valid,
+            },
+        )
+
+    raw_prosody = _load_json(prosody_json_path)
+    if not isinstance(raw_prosody, dict):
+        gate8_errors.append("prosody-timing-atlas.json top-level JSON must be an object")
+        return (
+            gate8_errors,
+            epistemic_errors,
+            max_promoted,
+            {
+                "prosody_oyez_transcripts": oyez_count,
+                "prosody_youtube_transcripts": youtube_count,
+                "prosody_timestamped_transcripts": timestamped_count,
+                "prosody_arenas_covered": arenas_covered,
+                "prosody_untimed_portals_count": untimed_portals_count,
+                "prosody_forbidden_score_keys_found": 0,
+                "prosody_atlas_md_valid": md_valid,
+            },
+        )
+
+    if raw_prosody.get("epistemic_status") != "provisional":
+        err = (
+            "prosody-timing-atlas.json expected epistemic_status == 'provisional', "
+            f"found {raw_prosody.get('epistemic_status')!r}"
+        )
+        gate8_errors.append(err)
+        epistemic_errors.append(err)
+
+    p_promoted = raw_prosody.get("promoted_jobs")
+    if isinstance(p_promoted, bool) or p_promoted != 0:
+        err = f"prosody-timing-atlas.json expected promoted_jobs == 0, found {p_promoted!r}"
+        gate8_errors.append(err)
+        epistemic_errors.append(err)
+        if isinstance(p_promoted, int) and not isinstance(p_promoted, bool):
+            max_promoted = max(max_promoted, p_promoted)
+
+    p_total_jobs = raw_prosody.get("total_jobs")
+    if isinstance(p_total_jobs, bool) or p_total_jobs != 18:
+        gate8_errors.append(
+            f"prosody-timing-atlas.json expected total_jobs == 18, found {p_total_jobs!r}"
+        )
+
+    totals = raw_prosody.get("totals")
+    if not isinstance(totals, dict):
+        gate8_errors.append("prosody-timing-atlas.json missing 'totals' object")
+    else:
+        raw_oyez = totals.get("oyez_transcripts")
+        raw_yt = totals.get("youtube_transcripts")
+        raw_ts = totals.get("timestamped_transcripts")
+        if isinstance(raw_oyez, bool) or not isinstance(raw_oyez, int) or raw_oyez < EXPECTED_MIN_OYEZ_TRANSCRIPTS:
+            gate8_errors.append(
+                f"prosody-timing-atlas.json expected totals.oyez_transcripts >= "
+                f"{EXPECTED_MIN_OYEZ_TRANSCRIPTS}, found {raw_oyez!r}"
+            )
+        else:
+            oyez_count = raw_oyez
+
+        if isinstance(raw_yt, bool) or not isinstance(raw_yt, int) or raw_yt < EXPECTED_MIN_YOUTUBE_TRANSCRIPTS:
+            gate8_errors.append(
+                f"prosody-timing-atlas.json expected totals.youtube_transcripts >= "
+                f"{EXPECTED_MIN_YOUTUBE_TRANSCRIPTS}, found {raw_yt!r}"
+            )
+        else:
+            youtube_count = raw_yt
+
+        if isinstance(raw_ts, bool) or not isinstance(raw_ts, int) or raw_ts < EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS:
+            gate8_errors.append(
+                f"prosody-timing-atlas.json expected totals.timestamped_transcripts >= "
+                f"{EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS}, found {raw_ts!r}"
+            )
+        else:
+            timestamped_count = raw_ts
+
+        if (
+            not isinstance(raw_oyez, bool)
+            and isinstance(raw_oyez, int)
+            and not isinstance(raw_yt, bool)
+            and isinstance(raw_yt, int)
+            and not isinstance(raw_ts, bool)
+            and isinstance(raw_ts, int)
+            and raw_oyez + raw_yt != raw_ts
+        ):
+            gate8_errors.append(
+                f"prosody-timing-atlas.json totals mismatch: oyez ({raw_oyez}) + youtube ({raw_yt}) "
+                f"!= timestamped ({raw_ts})"
+            )
+
+    bands = raw_prosody.get("arena_target_bands")
+    if not isinstance(bands, list):
+        gate8_errors.append("prosody-timing-atlas.json expected 'arena_target_bands' list")
+    else:
+        seen_arenas: dict[str, dict[str, Any]] = {}
+        non_prov_arenas: list[str] = []
+        for idx, band in enumerate(bands):
+            if not isinstance(band, dict):
+                gate8_errors.append(f"prosody-timing-atlas.json arena_target_bands[{idx}] is not an object")
+                continue
+            aid = band.get("arena_id")
+            if not isinstance(aid, str) or not aid.strip():
+                gate8_errors.append(f"prosody-timing-atlas.json arena_target_bands[{idx}] missing arena_id")
+                continue
+            seen_arenas[aid] = band
+            status = (
+                band.get("epistemic_status")
+                if band.get("epistemic_status") is not None
+                else band.get("status")
+            )
+            if status != "provisional":
+                non_prov_arenas.append(f"{aid}={status!r}")
+
+            wpm_err = _validate_numeric_band(band.get("wpm_band"), f"prosody.{aid}.wpm_band")
+            if wpm_err:
+                gate8_errors.append(wpm_err)
+
+            if aid == "courtroom_cross_exam":
+                turn_err = _validate_numeric_band(
+                    band.get("turn_duration_sec_band"),
+                    f"prosody.{aid}.turn_duration_sec_band",
+                )
+                if turn_err:
+                    gate8_errors.append(turn_err)
+            elif aid in REQUIRED_TIMESTAMPED_ARENAS:
+                pr_err = _validate_numeric_band(
+                    band.get("pause_rate_per_min_band"),
+                    f"prosody.{aid}.pause_rate_per_min_band",
+                    allow_zero_min=True,
+                )
+                if pr_err:
+                    gate8_errors.append(pr_err)
+                pd_err = _validate_numeric_band(
+                    band.get("pause_duration_sec_band"),
+                    f"prosody.{aid}.pause_duration_sec_band",
+                )
+                if pd_err:
+                    gate8_errors.append(pd_err)
+
+        covered = [a for a in REQUIRED_TIMESTAMPED_ARENAS if a in seen_arenas]
+        arenas_covered = len(covered)
+        missing_arenas = [a for a in REQUIRED_TIMESTAMPED_ARENAS if a not in seen_arenas]
+        if missing_arenas:
+            gate8_errors.append(
+                f"prosody-timing-atlas.json arena_target_bands missing required timestamped arenas: {missing_arenas}"
+            )
+        if non_prov_arenas:
+            err = (
+                "prosody-timing-atlas.json arena_target_bands has non-provisional entries: "
+                f"{non_prov_arenas}"
+            )
+            gate8_errors.append(err)
+            epistemic_errors.append(err)
+
+    untimed = raw_prosody.get("untimed_portals")
+    seen_untimed: set[str] = set()
+    if isinstance(untimed, list) and untimed:
+        untimed_portals_count = len(untimed)
+        for idx, entry in enumerate(untimed):
+            if not isinstance(entry, dict):
+                gate8_errors.append(f"prosody-timing-atlas.json untimed_portals[{idx}] must be an object")
+                continue
+            portal_name = entry.get("portal")
+            if isinstance(portal_name, str) and portal_name:
+                seen_untimed.add(portal_name)
+            if entry.get("timestamped") is not False:
+                gate8_errors.append(
+                    f"prosody-timing-atlas.json untimed_portals[{idx}] ({portal_name!r}) "
+                    f"expected timestamped == false, found {entry.get('timestamped')!r}"
+                )
+    elif isinstance(untimed, dict) and untimed:
+        untimed_portals_count = len(untimed)
+        for portal_name, entry in untimed.items():
+            seen_untimed.add(str(portal_name))
+            if isinstance(entry, dict) and entry.get("timestamped") is not False:
+                gate8_errors.append(
+                    f"prosody-timing-atlas.json untimed_portals[{portal_name!r}] "
+                    f"expected timestamped == false, found {entry.get('timestamped')!r}"
+                )
+    else:
+        gate8_errors.append("prosody-timing-atlas.json missing non-empty 'untimed_portals'")
+
+    missing_untimed = [p for p in EXPECTED_UNTIMED_PORTALS if p not in seen_untimed]
+    if missing_untimed:
+        gate8_errors.append(
+            f"prosody-timing-atlas.json untimed_portals missing expected portals: {missing_untimed}"
+        )
+
+    forbidden_hits = find_forbidden_acoustic_keys(raw_prosody)
+    if forbidden_hits:
+        gate8_errors.append(
+            f"prosody-timing-atlas.json contains forbidden pseudo-acoustic score keys: {forbidden_hits}"
+        )
+
+    return (
+        gate8_errors,
+        epistemic_errors,
+        max_promoted,
+        {
+            "prosody_oyez_transcripts": oyez_count,
+            "prosody_youtube_transcripts": youtube_count,
+            "prosody_timestamped_transcripts": timestamped_count,
+            "prosody_arenas_covered": arenas_covered,
+            "prosody_untimed_portals_count": untimed_portals_count,
+            "prosody_forbidden_score_keys_found": len(forbidden_hits),
+            "prosody_atlas_md_valid": md_valid,
         },
     )
 
@@ -637,7 +952,7 @@ def run_benchmark(
     min_primary_excerpts: int = 60,
     min_youtube_excerpts: int = 100,
 ) -> dict[str, Any]:
-    """Run all 7 fail-closed cross-repo benchmark gates and return a structured report."""
+    """Run all 8 fail-closed cross-repo benchmark gates and return a structured report."""
     resolved_atlas = atlas_root if atlas_root is not None else default_atlas_repo(repo2_root)
     timestamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -672,7 +987,8 @@ def run_benchmark(
                 "arena_and_corpus_balance": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "epistemic_guardrail": {"passed": len(gate1_errors) == 0 and not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "masterclass_verbatim_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
-                "schema_21_sw_v12_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "schema_22_sw_v13_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "prosody_timing_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
             },
             "metrics": {
                 "total_excerpts": 0,
@@ -698,7 +1014,15 @@ def run_benchmark(
                 "masterclass_verbatim_integrity_rate": None,
                 "studio_schema_version": None,
                 "sw_cache_name": None,
-                "schema_21_sw_v12_lockstep": None,
+                "studio_modules_present": [],
+                "schema_22_sw_v13_lockstep": None,
+                "prosody_oyez_transcripts": 0,
+                "prosody_youtube_transcripts": 0,
+                "prosody_timestamped_transcripts": 0,
+                "prosody_arenas_covered": 0,
+                "prosody_untimed_portals_count": 0,
+                "prosody_forbidden_score_keys_found": 0,
+                "prosody_atlas_md_valid": None,
             },
             "errors": all_errors,
         }
@@ -905,12 +1229,21 @@ def run_benchmark(
         raw_cache,
     )
 
-    # Gate 7: Schema 2.1 + Service Worker v12 lockstep
+    # Gate 7: Schema 2.2 + Service Worker v13 + Studio modules lockstep
     gate7_errors, lockstep_metrics = _validate_schema_and_sw_lockstep(resolved_atlas)
 
+    # Gate 8: Prosody & Turn-Timing Atlas (analysis/prosody-timing-atlas.{json,md})
+    (
+        gate8_errors,
+        prosody_epistemic_errors,
+        prosody_max_promoted,
+        prosody_metrics,
+    ) = _validate_prosody_timing_atlas_gate(resolved_atlas)
+
     # Gate 5: Strict Epistemic Guardrail Gate (0/18 promoted, all provisional)
-    observed_promoted_jobs = mc_max_promoted
+    observed_promoted_jobs = max(mc_max_promoted, prosody_max_promoted)
     gate5_errors.extend(mc_epistemic_errors)
+    gate5_errors.extend(prosody_epistemic_errors)
     if index_data:
         if index_data.get("epistemic_status") != "provisional":
             gate5_errors.append(
@@ -957,6 +1290,31 @@ def run_benchmark(
                     "studio-data.json must keep all 18 communication_jobs at "
                     f"status == 'provisional_not_validated'; found: {bad_studio_jobs}"
                 )
+        campaign5_required_blocks = (
+            "prosody_timing_atlas",
+            "red_team_coach",
+            "mastery_tracker",
+        )
+        for c5_key in campaign5_required_blocks:
+            c5_obj = studio_data.get(c5_key)
+            if not isinstance(c5_obj, dict):
+                gate5_errors.append(
+                    f"studio-data.json missing required Campaign 5 provisional block '{c5_key}'"
+                )
+            else:
+                if c5_obj.get("epistemic_status") != "provisional":
+                    gate5_errors.append(
+                        f"studio-data.json {c5_key}.epistemic_status expected 'provisional', "
+                        f"found {c5_obj.get('epistemic_status')!r}"
+                    )
+                c5_promoted = c5_obj.get("promoted_jobs")
+                if isinstance(c5_promoted, bool) or c5_promoted != 0:
+                    gate5_errors.append(
+                        f"studio-data.json {c5_key}.promoted_jobs expected 0, found {c5_promoted!r}"
+                    )
+                    if isinstance(c5_promoted, int) and not isinstance(c5_promoted, bool):
+                        observed_promoted_jobs = max(observed_promoted_jobs, c5_promoted)
+
         for meta_key in (
             "diagnostic_config",
             "speech_diagnostic",
@@ -1045,14 +1403,17 @@ def run_benchmark(
                     f"found: {bad_promo_jobs}"
                 )
 
-    all_errors = (
-        gate1_errors
-        + gate2_errors
-        + gate3_errors
-        + gate4_errors
-        + gate5_errors
-        + gate6_errors
-        + gate7_errors
+    all_errors = list(
+        dict.fromkeys(
+            gate1_errors
+            + gate2_errors
+            + gate3_errors
+            + gate4_errors
+            + gate5_errors
+            + gate6_errors
+            + gate7_errors
+            + gate8_errors
+        )
     )
     passed = len(all_errors) == 0
 
@@ -1076,7 +1437,8 @@ def run_benchmark(
             "arena_and_corpus_balance": {"passed": len(gate4_errors) == 0, "error_count": len(gate4_errors)},
             "epistemic_guardrail": {"passed": len(gate5_errors) == 0, "error_count": len(gate5_errors)},
             "masterclass_verbatim_integrity": {"passed": len(gate6_errors) == 0, "error_count": len(gate6_errors)},
-            "schema_21_sw_v12_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
+            "schema_22_sw_v13_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
+            "prosody_timing_atlas": {"passed": len(gate8_errors) == 0, "error_count": len(gate8_errors)},
         },
         "metrics": {
             "total_excerpts": total_excerpts,
@@ -1096,6 +1458,7 @@ def run_benchmark(
             "promoted_jobs": observed_promoted_jobs,
             **mc_metrics,
             **lockstep_metrics,
+            **prosody_metrics,
         },
         "errors": all_errors,
     }
@@ -1115,7 +1478,7 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Epistemic status:** `{report['epistemic_status']}` (`{report['promoted_jobs']}/{report['total_jobs']}` communication jobs promoted)",
         f"- **Claim boundary:** {report['claim_boundary']}",
         "",
-        "## 7 Fail-Closed Benchmark Gates",
+        "## 8 Fail-Closed Benchmark Gates",
         "",
         "| Gate | Status | Errors |",
         "|---|---|---|",
@@ -1135,6 +1498,13 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
     max_share_display = f"{max_share * 100:.2f}%" if isinstance(max_share, (int, float)) else "N/A"
     schema_display = metrics.get("studio_schema_version") or "N/A"
     sw_display = metrics.get("sw_cache_name") or "N/A"
+    studio_mods = metrics.get("studio_modules_present") or []
+    studio_mods_display = ", ".join(f"`{m}`" for m in studio_mods) if studio_mods else "N/A"
+    prosody_ts = metrics.get("prosody_timestamped_transcripts", 0)
+    prosody_oyez = metrics.get("prosody_oyez_transcripts", 0)
+    prosody_yt = metrics.get("prosody_youtube_transcripts", 0)
+    prosody_arenas = metrics.get("prosody_arenas_covered", 0)
+    prosody_forbidden = metrics.get("prosody_forbidden_score_keys_found", 0)
 
     lines.extend(
         [
@@ -1147,7 +1517,8 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
             f"| Disk-verified verbatim excerpts | {metrics['verbatim_verified_count']}/{total_excerpts} ({rate_display}) | 100.00% (1.0) |",
             f"| Primary-source masterclasses | {metrics.get('masterclasses_count', 0)}/8 | 8 (2 per portal, Senate `shrg`) |",
             f"| Disk-verified masterclass beats | {metrics.get('masterclass_beats_verified', 0)}/{metrics.get('masterclass_beats_total', 0)} ({mc_rate_display}) | 100.00% (1.0) |",
-            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
+            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` ({studio_mods_display}) | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
+            f"| Prosody & turn-timing atlas | {prosody_ts} ({prosody_oyez} Oyez + {prosody_yt} YouTube), {prosody_arenas}/4 arenas, {prosody_forbidden} fake score keys | >= 505 (25 + 480), 4/4 arenas, 0 fake keys |",
             f"| Primary portal excerpts | {metrics['primary_excerpts']} | >= 60 |",
             f"| YouTube excerpts | {metrics['youtube_excerpts']} | >= 100 |",
             f"| Canonical corpora covered | {metrics['corpora_covered']}/18 | 18/18 |",
@@ -1276,12 +1647,15 @@ def main(argv: list[str] | None = None) -> int:
         m = report["metrics"]
         disk = m["disk_inventory"]
         print(
-            f"cross-repo benchmark PASSED: {m['verbatim_verified_count']}/{m['total_excerpts']} "
+            f"cross-repo benchmark PASSED (8/8 gates): {m['verbatim_verified_count']}/{m['total_excerpts']} "
             f"verbatim excerpts ({m['verbatim_integrity_rate'] * 100:.1f}%), "
             f"{m['masterclasses_count']}/8 masterclasses "
             f"({m['masterclass_beats_verified']}/{m['masterclass_beats_total']} beats, "
             f"{m['masterclass_verbatim_integrity_rate'] * 100:.1f}%), "
             f"schema {m['studio_schema_version']} / {m['sw_cache_name']}, "
+            f"prosody atlas {m['prosody_timestamped_transcripts']} timestamped "
+            f"({m['prosody_oyez_transcripts']} Oyez + {m['prosody_youtube_transcripts']} YouTube, "
+            f"{m['prosody_arenas_covered']}/4 arenas), "
             f"{m['corpora_covered']}/18 corpora, {m['arenas_covered']}/6 arenas "
             f"(max share {m['max_arena_share_observed'] * 100:.1f}%), "
             f"{m['primary_excerpts']} primary + {m['youtube_excerpts']} YouTube, "

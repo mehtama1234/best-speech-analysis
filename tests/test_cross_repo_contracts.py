@@ -17,12 +17,12 @@ from scripts.validate_cross_repo_contracts import (  # noqa: E402
 
 
 def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
-    """Create a minimal valid Repo 1 fixture directory for isolated mutation tests."""
+    """Create a minimal valid Repo 1 Campaign 5 fixture directory for isolated mutation tests."""
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
     studio_data = {
-        "schema_version": "2.1",
+        "schema_version": "2.2",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -30,6 +30,21 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
             "masterclass_case_studies": 8,
             "evidence_search_excerpts": 335,
             "promoted_jobs": 0,
+        },
+        "prosody_timing_atlas": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "red_team_coach": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "mastery_tracker": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
         },
         "communication_jobs": [
             {"canonical_job": jid, "status": "provisional_not_validated"}
@@ -76,20 +91,75 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(masterclasses), encoding="utf-8"
     )
 
+    prosody_atlas = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {
+            "oyez_transcripts": 25,
+            "youtube_transcripts": 480,
+            "timestamped_transcripts": 505,
+        },
+        "arena_target_bands": [
+            {
+                "arena_id": "courtroom_cross_exam",
+                "wpm_band": {"p25": 156.4, "p50": 186.0, "p75": 214.9},
+                "turn_duration_sec_band": {"p25": 1.17, "p50": 5.88, "p75": 19.87},
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "motivational_keynote",
+                "wpm_band": {"p25": 123.2, "p50": 147.7, "p75": 170.1},
+                "pause_rate_per_min_band": {"p25": 2.07, "p50": 4.29, "p75": 8.71},
+                "pause_duration_sec_band": {"p25": 1.04, "p50": 1.28, "p75": 1.76},
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "executive_qa",
+                "wpm_band": {"p25": 176.6, "p50": 186.3, "p75": 198.3},
+                "pause_rate_per_min_band": {"p25": 1.2, "p50": 6.03, "p75": 9.79},
+                "pause_duration_sec_band": {"p25": 1.04, "p50": 1.28, "p75": 1.68},
+                "epistemic_status": "provisional",
+            },
+            {
+                "arena_id": "standup_storytelling",
+                "wpm_band": {"p25": 115.4, "p50": 134.9, "p75": 158.8},
+                "pause_rate_per_min_band": {"p25": 9.42, "p50": 11.67, "p75": 13.53},
+                "pause_duration_sec_band": {"p25": 1.24, "p50": 1.84, "p75": 2.88},
+                "epistemic_status": "provisional",
+            },
+        ],
+    }
+    (target / "analysis" / "prosody-timing-atlas.json").write_text(
+        json.dumps(prosody_atlas), encoding="utf-8"
+    )
+
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>',
+        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
+        '<script src="./red-team-coach.js"></script>'
+        '<script src="./mastery-tracker.js"></script>',
         encoding="utf-8",
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
         encoding="utf-8",
     )
+    (target / "site" / "red-team-coach.js").write_text(
+        "window.RedTeamCoach = {};\n",
+        encoding="utf-8",
+    )
+    (target / "site" / "mastery-tracker.js").write_text(
+        "window.MasteryTracker = {};\n",
+        encoding="utf-8",
+    )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v12";\n',
+        'const CACHE_NAME = "speaking-practice-studio-v13";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
         encoding="utf-8",
     )
 
@@ -168,30 +238,113 @@ class CrossRepoContractsTests(unittest.TestCase):
                 f"Expected canonical_job mismatch failure, got: {errors}",
             )
 
-    def test_schema_20_or_sw_v11_drift_fails(self):
+    def test_schema_21_or_sw_v12_drift_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_minimal_valid_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.0"
+            studio["schema_version"] = "2.1"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v11";\n',
+                'const CACHE_NAME = "speaking-practice-studio-v12";\n'
+                'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
                 encoding="utf-8",
             )
 
             errors, skipped = validate_contracts(ROOT, fake_atlas)
             self.assertFalse(skipped)
             self.assertTrue(
-                any("schema_version '2.1'" in e for e in errors),
-                f"Expected schema_version 2.1 failure, got: {errors}",
+                any("schema_version '2.2'" in e for e in errors),
+                f"Expected schema_version 2.2 failure, got: {errors}",
             )
             self.assertTrue(
-                any("speaking-practice-studio-v12" in e for e in errors),
-                f"Expected SW v12 failure, got: {errors}",
+                any("speaking-practice-studio-v13" in e for e in errors),
+                f"Expected SW v13 failure, got: {errors}",
+            )
+
+    def test_missing_studio_modules_and_precache_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            (fake_atlas / "site" / "red-team-coach.js").unlink()
+            (fake_atlas / "site" / "studio.html").write_text(
+                '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
+                '<script src="./red-team-coach.js"></script>',
+                encoding="utf-8",
+            )
+            (fake_atlas / "site" / "sw.js").write_text(
+                'const CACHE_NAME = "speaking-practice-studio-v13";\n'
+                'const PRECACHE_URLS = ["./studio.html"];\n',
+                encoding="utf-8",
+            )
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("missing Repo 1 Studio module on disk" in e and "red-team-coach.js" in e for e in errors),
+                f"Expected missing red-team-coach.js on disk, got: {errors}",
+            )
+            self.assertTrue(
+                any("mastery-tracker.js" in e and "studio.html" in e for e in errors),
+                f"Expected missing mastery-tracker.js in studio.html, got: {errors}",
+            )
+            self.assertTrue(
+                any("PRECACHE_URLS missing Studio module './red-team-coach.js'" in e for e in errors),
+                f"Expected missing precache entry for red-team-coach.js, got: {errors}",
+            )
+            self.assertTrue(
+                any("PRECACHE_URLS missing Studio module './mastery-tracker.js'" in e for e in errors),
+                f"Expected missing precache entry for mastery-tracker.js, got: {errors}",
+            )
+
+    def test_prosody_atlas_missing_or_non_provisional_fails(self):
+        # Case A: Missing prosody-timing-atlas.json
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "prosody-timing-atlas.json").unlink()
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("missing Repo 1 prosody-timing-atlas.json" in e for e in errors),
+                f"Expected missing prosody atlas error, got: {errors}",
+            )
+
+        # Case B: Non-provisional, bool promoted_jobs, missing arena, and forbidden fake score key
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+            prosody_path = fake_atlas / "analysis" / "prosody-timing-atlas.json"
+            prosody = json.loads(prosody_path.read_text(encoding="utf-8"))
+            prosody["epistemic_status"] = "validated"
+            prosody["promoted_jobs"] = False
+            prosody["arena_target_bands"] = prosody["arena_target_bands"][:-1]
+            prosody["arena_target_bands"][0]["confidence_score"] = 0.92
+            prosody["arena_target_bands"][1]["charisma_score"] = 88
+            prosody_path.write_text(json.dumps(prosody), encoding="utf-8")
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("prosody-timing-atlas.json expected epistemic_status == 'provisional'" in e for e in errors),
+                f"Expected non-provisional prosody error, got: {errors}",
+            )
+            self.assertTrue(
+                any("prosody-timing-atlas.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected bool promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("standup_storytelling" in e for e in errors),
+                f"Expected missing timestamped arena error, got: {errors}",
+            )
+            self.assertTrue(
+                any("forbidden pseudo-acoustic score keys" in e and "confidence_score" in e and "charisma_score" in e for e in errors),
+                f"Expected forbidden score keys error, got: {errors}",
             )
 
     def test_masterclass_contract_drift_fails(self):
