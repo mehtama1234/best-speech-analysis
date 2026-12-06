@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Validate Campaign 2 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
+"""Validate Campaign 4 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_STUDIO_SCHEMA_VERSION = "2.1"
+EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v12"
+SW_CACHE_NAME_RE = re.compile(r'CACHE_NAME\s*=\s*["\']([^"\']+)["\']')
 
 
 def default_atlas_repo(repo2_root: Path = ROOT) -> Path:
@@ -79,15 +83,18 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
     studio_data_path = atlas_root / "site" / "studio-data.json"
     promo_status_path = atlas_root / "analysis" / "promotion-status.json"
     archetypes_path = atlas_root / "analysis" / "speaker-archetypes.json"
+    masterclasses_path = atlas_root / "analysis" / "masterclass-case-studies.json"
+    sw_path = atlas_root / "site" / "sw.js"
 
     studio_job_ids: set[str] = set()
     if not studio_data_path.is_file():
         errors.append(f"missing Repo 1 studio-data.json: {studio_data_path}")
     else:
         studio = _load_json(studio_data_path)
-        if studio.get("schema_version") != "2.0":
+        if studio.get("schema_version") != EXPECTED_STUDIO_SCHEMA_VERSION:
             errors.append(
-                f"Repo 1 studio-data.json expected schema_version '2.0', found {studio.get('schema_version')!r}"
+                f"Repo 1 studio-data.json expected schema_version '{EXPECTED_STUDIO_SCHEMA_VERSION}', "
+                f"found {studio.get('schema_version')!r}"
             )
         counts = studio.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
@@ -98,6 +105,23 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             errors.append(
                 f"Repo 1 studio-data.json expected speaker_archetypes == 8, found {counts.get('speaker_archetypes')}"
             )
+        has_mc = "masterclasses" in counts
+        has_mc_cs = "masterclass_case_studies" in counts
+        if not has_mc and not has_mc_cs:
+            errors.append(
+                "Repo 1 studio-data.json expected counts.masterclasses == 8 "
+                "(or counts.masterclass_case_studies == 8), found neither key"
+            )
+        else:
+            if has_mc and counts.get("masterclasses") != 8:
+                errors.append(
+                    f"Repo 1 studio-data.json expected counts.masterclasses == 8, found {counts.get('masterclasses')!r}"
+                )
+            if has_mc_cs and counts.get("masterclass_case_studies") != 8:
+                errors.append(
+                    f"Repo 1 studio-data.json expected counts.masterclass_case_studies == 8, "
+                    f"found {counts.get('masterclass_case_studies')!r}"
+                )
         if (counts.get("evidence_search_excerpts") or 0) < 300:
             errors.append(
                 f"Repo 1 studio-data.json expected evidence_search_excerpts >= 300, found {counts.get('evidence_search_excerpts')}"
@@ -180,6 +204,46 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                 "Repo 1 speaker-archetypes.json must keep all 8 archetypes at status == 'provisional'"
             )
 
+    if not masterclasses_path.is_file():
+        errors.append(f"missing Repo 1 masterclass-case-studies.json: {masterclasses_path}")
+    else:
+        mc_data = _load_json(masterclasses_path)
+        if mc_data.get("epistemic_status") != "provisional":
+            errors.append(
+                "Repo 1 masterclass-case-studies.json expected epistemic_status == 'provisional', "
+                f"found {mc_data.get('epistemic_status')!r}"
+            )
+        mc_promoted = mc_data.get("promoted_jobs")
+        if isinstance(mc_promoted, bool) or mc_promoted != 0:
+            errors.append(
+                f"Repo 1 masterclass-case-studies.json expected promoted_jobs == 0, found {mc_promoted!r}"
+            )
+        mc_list = mc_data.get("masterclasses")
+        if mc_list is None:
+            mc_list = mc_data.get("case_studies")
+        if not isinstance(mc_list, list) or len(mc_list) != 8:
+            found_len = len(mc_list) if isinstance(mc_list, list) else type(mc_list).__name__
+            errors.append(
+                f"Repo 1 masterclass-case-studies.json expected 8 masterclasses, found {found_len}"
+            )
+        else:
+            non_prov_mc = [
+                mc.get("id") or mc.get("case_study_id") or f"index_{idx}"
+                for idx, mc in enumerate(mc_list)
+                if not isinstance(mc, dict)
+                or (
+                    mc.get("epistemic_status")
+                    if mc.get("epistemic_status") is not None
+                    else mc.get("status")
+                )
+                != "provisional"
+            ]
+            if non_prov_mc:
+                errors.append(
+                    "Repo 1 masterclass-case-studies.json must keep all 8 masterclasses explicitly "
+                    f"provisional; found non-provisional: {non_prov_mc}"
+                )
+
     funnel_pages = [
         (atlas_root / "site" / "index.html", ("studio.html", "pilot-kit.html", "speaking-practice.html")),
         (atlas_root / "site" / "studio.html", ("index.html", "pilot-kit.html")),
@@ -193,6 +257,17 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             for href in required_hrefs:
                 if href not in html_text:
                     errors.append(f"Repo 1 onboarding link '{href}' missing in {page_path.name}")
+
+    if not sw_path.is_file():
+        errors.append(f"missing Repo 1 service worker: {sw_path}")
+    else:
+        sw_text = sw_path.read_text(encoding="utf-8")
+        sw_match = SW_CACHE_NAME_RE.search(sw_text)
+        sw_cache_name = sw_match.group(1) if sw_match else None
+        if sw_cache_name != EXPECTED_SW_CACHE_NAME:
+            errors.append(
+                f"Repo 1 site/sw.js expected CACHE_NAME '{EXPECTED_SW_CACHE_NAME}', found {sw_cache_name!r}"
+            )
 
     return errors
 
@@ -227,9 +302,9 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.0, "
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.1, SW v12, "
             ">=100 primary transcripts, >=300 evidence search excerpts, 8 provisional speaker archetypes, "
-            "and onboarding funnel links verified across both repos"
+            "8 provisional masterclasses, and onboarding funnel links verified across both repos"
         )
     return 0
 

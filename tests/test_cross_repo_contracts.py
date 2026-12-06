@@ -22,10 +22,12 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
     studio_data = {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
+            "masterclasses": 8,
+            "masterclass_case_studies": 8,
             "evidence_search_excerpts": 335,
             "promoted_jobs": 0,
         },
@@ -61,6 +63,19 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(archetypes), encoding="utf-8"
     )
 
+    masterclasses = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "masterclasses": [
+            {"id": f"mc_{i}", "epistemic_status": "provisional"} for i in range(8)
+        ],
+    }
+    (target / "analysis" / "masterclass-case-studies.json").write_text(
+        json.dumps(masterclasses), encoding="utf-8"
+    )
+
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
         encoding="utf-8",
@@ -71,6 +86,10 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
+        encoding="utf-8",
+    )
+    (target / "site" / "sw.js").write_text(
+        'const CACHE_NAME = "speaking-practice-studio-v12";\n',
         encoding="utf-8",
     )
 
@@ -147,6 +166,54 @@ class CrossRepoContractsTests(unittest.TestCase):
             self.assertTrue(
                 any("canonical_job IDs mismatch" in e for e in errors),
                 f"Expected canonical_job mismatch failure, got: {errors}",
+            )
+
+    def test_schema_20_or_sw_v11_drift_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["schema_version"] = "2.0"
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            (fake_atlas / "site" / "sw.js").write_text(
+                'const CACHE_NAME = "speaking-practice-studio-v11";\n',
+                encoding="utf-8",
+            )
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("schema_version '2.1'" in e for e in errors),
+                f"Expected schema_version 2.1 failure, got: {errors}",
+            )
+            self.assertTrue(
+                any("speaking-practice-studio-v12" in e for e in errors),
+                f"Expected SW v12 failure, got: {errors}",
+            )
+
+    def test_masterclass_contract_drift_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            mc_path = fake_atlas / "analysis" / "masterclass-case-studies.json"
+            mc_data = json.loads(mc_path.read_text(encoding="utf-8"))
+            mc_data["promoted_jobs"] = 1
+            mc_data["masterclasses"][0]["epistemic_status"] = "validated"
+            mc_path.write_text(json.dumps(mc_data), encoding="utf-8")
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("masterclass-case-studies.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected masterclass promoted_jobs failure, got: {errors}",
+            )
+            self.assertTrue(
+                any("non-provisional" in e for e in errors),
+                f"Expected non-provisional masterclass failure, got: {errors}",
             )
 
 

@@ -32,5 +32,6 @@ jobs:
             tests/test_full_corpus_media_recovery_queue.py \
             tests/test_vertical_slice.py \
             tests/test_cross_repo_contracts.py \
-            tests/test_cross_repo_benchmark.py
+            tests/test_cross_repo_benchmark.py \
+            tests/test_aggregate_pilot_cohort.py
           git diff --exit-code
