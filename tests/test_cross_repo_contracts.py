@@ -17,12 +17,12 @@ from scripts.validate_cross_repo_contracts import (  # noqa: E402
 
 
 def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
-    """Create a minimal valid Repo 1 Campaign 5 fixture directory for isolated mutation tests."""
+    """Create a minimal valid Repo 1 Campaign 6 fixture directory for isolated mutation tests."""
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
     studio_data = {
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -42,6 +42,21 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
             "total_jobs": 18,
         },
         "mastery_tracker": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "transition_escalation_atlas": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "teleprompter_coach": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "field_workbook": {
             "epistemic_status": "provisional",
             "promoted_jobs": 0,
             "total_jobs": 18,
@@ -135,18 +150,63 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(prosody_atlas), encoding="utf-8"
     )
 
+    transition_atlas = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {
+            "transcripts_scanned": 585,
+            "arenas_covered": 6,
+            "corpora_covered": 18,
+            "total_transitions": 4002,
+            "disk_verified_ratio": 1.0,
+        },
+        "global_matrix": {
+            "opening_orientation": {
+                "outgoing_total": 100,
+                "transitions": {
+                    "question_hook": {"count": 60, "prob": 0.6, "lift": 1.2},
+                    "contrast_reframe": {"count": 40, "prob": 0.4, "lift": 1.1},
+                },
+            }
+        },
+        "verified_examples": [
+            {
+                "id": "tr-001",
+                "from_move": "opening_orientation",
+                "to_move": "question_hook",
+                "epistemic_status": "provisional",
+            }
+        ],
+    }
+    (target / "analysis" / "transition-escalation-atlas.json").write_text(
+        json.dumps(transition_atlas), encoding="utf-8"
+    )
+    (target / "analysis" / "transition-escalation-atlas.md").write_text(
+        "# Transition Atlas\n\nGrounded in `analysis/transcript-backed-concrete-speaking-approaches.md`.\n",
+        encoding="utf-8",
+    )
+
     (target / "site" / "index.html").write_text(
-        '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
+        '<a href="./studio.html"></a><a href="./pilot-kit.html"></a>'
+        '<a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
+        '<a href="./index.html"></a><a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
         '<script src="./red-team-coach.js"></script>'
-        '<script src="./mastery-tracker.js"></script>',
+        '<script src="./mastery-tracker.js"></script>'
+        '<script src="./teleprompter-coach.js"></script>',
         encoding="utf-8",
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
+        encoding="utf-8",
+    )
+    (target / "site" / "workbook.html").write_text(
+        "<!doctype html><html><head><style>@media print { .wb-no-print { display: none; } }</style></head>"
+        "<body><main class='workbook-main'><p>Provisional (0/18 promoted)</p></main></body></html>",
         encoding="utf-8",
     )
     (target / "site" / "red-team-coach.js").write_text(
@@ -157,9 +217,14 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         "window.MasteryTracker = {};\n",
         encoding="utf-8",
     )
+    (target / "site" / "teleprompter-coach.js").write_text(
+        "window.TeleprompterCoach = {};\n",
+        encoding="utf-8",
+    )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v13";\n'
-        'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
+        'const CACHE_NAME = "speaking-practice-studio-v14";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
+        '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
     )
 
@@ -238,46 +303,53 @@ class CrossRepoContractsTests(unittest.TestCase):
                 f"Expected canonical_job mismatch failure, got: {errors}",
             )
 
-    def test_schema_21_or_sw_v12_drift_fails(self):
+    def test_schema_22_or_sw_v13_drift_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_minimal_valid_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.1"
+            studio["schema_version"] = "2.2"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v12";\n'
-                'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
+                'const CACHE_NAME = "speaking-practice-studio-v13";\n'
+                'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
+                '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
                 encoding="utf-8",
             )
 
             errors, skipped = validate_contracts(ROOT, fake_atlas)
             self.assertFalse(skipped)
             self.assertTrue(
-                any("schema_version '2.2'" in e for e in errors),
-                f"Expected schema_version 2.2 failure, got: {errors}",
+                any("schema_version '2.3'" in e for e in errors),
+                f"Expected schema_version 2.3 failure, got: {errors}",
             )
             self.assertTrue(
-                any("speaking-practice-studio-v13" in e for e in errors),
-                f"Expected SW v13 failure, got: {errors}",
+                any("speaking-practice-studio-v14" in e for e in errors),
+                f"Expected SW v14 failure, got: {errors}",
             )
 
-    def test_missing_studio_modules_and_precache_fails(self):
+    def test_missing_studio_modules_workbook_and_precache_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_minimal_valid_atlas(fake_atlas, self.job_ids)
 
             (fake_atlas / "site" / "red-team-coach.js").unlink()
+            (fake_atlas / "site" / "teleprompter-coach.js").unlink()
+            (fake_atlas / "site" / "workbook.html").unlink()
             (fake_atlas / "site" / "studio.html").write_text(
                 '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
                 '<script src="./red-team-coach.js"></script>',
                 encoding="utf-8",
             )
+            (fake_atlas / "site" / "index.html").write_text(
+                '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
+                encoding="utf-8",
+            )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v13";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v14";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )
@@ -289,16 +361,122 @@ class CrossRepoContractsTests(unittest.TestCase):
                 f"Expected missing red-team-coach.js on disk, got: {errors}",
             )
             self.assertTrue(
+                any("missing Repo 1 Studio module on disk" in e and "teleprompter-coach.js" in e for e in errors),
+                f"Expected missing teleprompter-coach.js on disk, got: {errors}",
+            )
+            self.assertTrue(
+                any("missing Repo 1 offline field workbook" in e for e in errors),
+                f"Expected missing workbook.html on disk, got: {errors}",
+            )
+            self.assertTrue(
                 any("mastery-tracker.js" in e and "studio.html" in e for e in errors),
                 f"Expected missing mastery-tracker.js in studio.html, got: {errors}",
             )
             self.assertTrue(
-                any("PRECACHE_URLS missing Studio module './red-team-coach.js'" in e for e in errors),
-                f"Expected missing precache entry for red-team-coach.js, got: {errors}",
+                any("teleprompter-coach.js" in e and "studio.html" in e for e in errors),
+                f"Expected missing teleprompter-coach.js in studio.html, got: {errors}",
             )
             self.assertTrue(
-                any("PRECACHE_URLS missing Studio module './mastery-tracker.js'" in e for e in errors),
-                f"Expected missing precache entry for mastery-tracker.js, got: {errors}",
+                any("PRECACHE_URLS missing Studio module './teleprompter-coach.js'" in e for e in errors),
+                f"Expected missing precache entry for teleprompter-coach.js, got: {errors}",
+            )
+            self.assertTrue(
+                any("PRECACHE_URLS missing workbook page './workbook.html'" in e for e in errors),
+                f"Expected missing precache entry for workbook.html, got: {errors}",
+            )
+            self.assertTrue(
+                any("workbook.html" in e and "index.html" in e for e in errors),
+                f"Expected missing workbook.html link in index.html, got: {errors}",
+            )
+
+    def test_workbook_missing_print_or_provisional_notice_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "site" / "workbook.html").write_text(
+                "<!doctype html><html><body><main>Field manual</main></body></html>",
+                encoding="utf-8",
+            )
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("@media print" in e for e in errors),
+                f"Expected missing @media print error, got: {errors}",
+            )
+            self.assertTrue(
+                any("provisional epistemic notice" in e for e in errors),
+                f"Expected missing provisional notice error, got: {errors}",
+            )
+
+    def test_transition_atlas_and_campaign6_blocks_drift_fails(self):
+        # Case A: Missing transition-escalation-atlas.{json,md}
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "transition-escalation-atlas.json").unlink()
+            (fake_atlas / "analysis" / "transition-escalation-atlas.md").unlink()
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("missing Repo 1 transition-escalation-atlas.json" in e for e in errors),
+                f"Expected missing transition json error, got: {errors}",
+            )
+            self.assertTrue(
+                any("missing Repo 1 transition-escalation-atlas.md" in e for e in errors),
+                f"Expected missing transition md error, got: {errors}",
+            )
+
+        # Case B: Bad Markov row sum, non-provisional example, non-zero promoted_jobs, bad md ref, drifted C6 blocks
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            tr_path = fake_atlas / "analysis" / "transition-escalation-atlas.json"
+            tr = json.loads(tr_path.read_text(encoding="utf-8"))
+            tr["promoted_jobs"] = 1
+            tr["totals"]["transcripts_scanned"] = 500
+            tr["global_matrix"]["opening_orientation"]["transitions"]["question_hook"]["prob"] = 0.9
+            tr["verified_examples"][0]["epistemic_status"] = "validated"
+            tr_path.write_text(json.dumps(tr), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "transition-escalation-atlas.md").write_text(
+                "# Missing canonical approaches link\n",
+                encoding="utf-8",
+            )
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["teleprompter_coach"]["promoted_jobs"] = False
+            studio["field_workbook"]["epistemic_status"] = "validated"
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("transition-escalation-atlas.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected transition promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("Markov row 'opening_orientation'" in e for e in errors),
+                f"Expected bad Markov row sum error, got: {errors}",
+            )
+            self.assertTrue(
+                any("verified_examples must keep all entries" in e for e in errors),
+                f"Expected non-provisional verified_examples error, got: {errors}",
+            )
+            self.assertTrue(
+                any("transcript-backed-concrete-speaking-approaches.md" in e for e in errors),
+                f"Expected missing md reference error, got: {errors}",
+            )
+            self.assertTrue(
+                any("teleprompter_coach.promoted_jobs" in e for e in errors),
+                f"Expected teleprompter_coach promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("field_workbook.epistemic_status" in e for e in errors),
+                f"Expected field_workbook epistemic_status error, got: {errors}",
             )
 
     def test_prosody_atlas_missing_or_non_provisional_fails(self):
@@ -367,6 +545,90 @@ class CrossRepoContractsTests(unittest.TestCase):
             self.assertTrue(
                 any("non-provisional" in e for e in errors),
                 f"Expected non-provisional masterclass failure, got: {errors}",
+            )
+
+    def test_studio_data_forbidden_acoustic_score_keys_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["prosody_timing_atlas"]["confidence_score"] = 0.92
+            studio["teleprompter_coach"]["charisma_score"] = 95.0
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any(
+                    "studio-data.json contains forbidden pseudo-acoustic score keys" in e
+                    and "confidence_score" in e
+                    and "charisma_score" in e
+                    for e in errors
+                ),
+                f"Expected studio-data.json forbidden acoustic keys error, got: {errors}",
+            )
+
+    def test_boolean_false_promoted_jobs_and_promotion_ready_count_fail_closed(self):
+        # Case A: Repo 1 studio-data.json, promotion-status.json, speaker-archetypes.json with promoted_jobs=False
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["counts"]["promoted_jobs"] = False
+            studio_path.write_text(json.dumps(studio), encoding="utf-8")
+
+            promo_path = fake_atlas / "analysis" / "promotion-status.json"
+            promo = json.loads(promo_path.read_text(encoding="utf-8"))
+            promo["summary"]["promoted_jobs"] = False
+            promo_path.write_text(json.dumps(promo), encoding="utf-8")
+
+            arch_path = fake_atlas / "analysis" / "speaker-archetypes.json"
+            arch = json.loads(arch_path.read_text(encoding="utf-8"))
+            arch["promoted_jobs"] = False
+            arch_path.write_text(json.dumps(arch), encoding="utf-8")
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("studio-data.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected studio-data.json bool promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("promotion-status.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected promotion-status.json bool promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("speaker-archetypes.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected speaker-archetypes.json bool promoted_jobs error, got: {errors}",
+            )
+
+        # Case B: Repo 2 communication-job-promotion-readiness.json with promotion_ready_count=False
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_repo2 = Path(tmp) / "repo2"
+            (fake_repo2 / "research").mkdir(parents=True, exist_ok=True)
+            (fake_repo2 / "research" / "shared-lesson-cards.json").write_text(
+                (ROOT / "research" / "shared-lesson-cards.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            readiness = json.loads(
+                (ROOT / "research" / "communication-job-promotion-readiness.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            readiness["promotion_ready_count"] = False
+            (fake_repo2 / "research" / "communication-job-promotion-readiness.json").write_text(
+                json.dumps(readiness), encoding="utf-8"
+            )
+
+            errors, skipped = validate_contracts(fake_repo2, Path(tmp) / "nonexistent")
+            self.assertTrue(skipped)
+            self.assertTrue(
+                any("promotion_ready_count == 0" in e for e in errors),
+                f"Expected promotion_ready_count bool error, got: {errors}",
             )
 
 

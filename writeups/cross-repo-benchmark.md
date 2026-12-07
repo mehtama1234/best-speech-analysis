@@ -1,11 +1,11 @@
 # Cross-Repo Benchmark & Validation Readiness Report
 
-- **Generated at (UTC):** `2026-12-06T19:32:42+00:00`
+- **Generated at (UTC):** `2026-12-07T09:03:05+00:00`
 - **Overall status:** `passed` (`passed=True`)
 - **Epistemic status:** `provisional` (`0/18` communication jobs promoted)
-- **Claim boundary:** Provisional cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.2 / SW v13 + Studio modules lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.
+- **Claim boundary:** Provisional 9-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, 8 primary-source masterclasses, and cross-arena move-transition examples (585 transcripts, 18 corpora, 6 arenas, valid Markov matrices), 18-corpus / 6-arena balance, schema 2.3 / SW v14 + Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.
 
-## 8 Fail-Closed Benchmark Gates
+## 9 Fail-Closed Benchmark Gates
 
 | Gate | Status | Errors |
 |---|---|---|
@@ -15,8 +15,9 @@
 | `arena_and_corpus_balance` | PASS | 0 |
 | `epistemic_guardrail` | PASS | 0 |
 | `masterclass_verbatim_integrity` | PASS | 0 |
-| `schema_22_sw_v13_lockstep` | PASS | 0 |
+| `schema_23_sw_v14_lockstep` | PASS | 0 |
 | `prosody_timing_atlas` | PASS | 0 |
+| `transition_escalation_atlas` | PASS | 0 |
 
 ## Key Metrics
 
@@ -26,8 +27,9 @@
 | Disk-verified verbatim excerpts | 335/335 (100.00%) | 100.00% (1.0) |
 | Primary-source masterclasses | 8/8 | 8 (2 per portal, Senate `shrg`) |
 | Disk-verified masterclass beats | 56/56 (100.00%) | 100.00% (1.0) |
-| Studio schema & SW lockstep | schema `2.2` / `speaking-practice-studio-v13` (`red-team-coach.js`, `mastery-tracker.js`) | schema `2.2` / `speaking-practice-studio-v13` |
+| Studio schema & SW lockstep | schema `2.3` / `speaking-practice-studio-v14` (`red-team-coach.js`, `mastery-tracker.js`, `teleprompter-coach.js`; `workbook.html` present) | schema `2.3` / `speaking-practice-studio-v14` |
 | Prosody & turn-timing atlas | 505 (25 Oyez + 480 YouTube), 4/4 arenas, 0 fake score keys | >= 505 (25 + 480), 4/4 arenas, 0 fake keys |
+| Move-transition & escalation atlas | 585 transcripts, 18/18 corpora, 6/6 arenas, 12/12 Markov rows, 54/54 verified examples (100.00%) | 585 transcripts, 18/18 corpora, 6/6 arenas, 100.00% verified |
 | Primary portal excerpts | 130 | >= 60 |
 | YouTube excerpts | 205 | >= 100 |
 | Canonical corpora covered | 18/18 | 18/18 |

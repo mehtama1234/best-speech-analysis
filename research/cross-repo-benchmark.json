@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T19:32:42+00:00",
+  "generated_at": "2026-12-07T09:03:05+00:00",
   "epistemic_status": "provisional",
   "promoted_jobs": 0,
   "total_jobs": 18,
-  "claim_boundary": "Provisional cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.2 / SW v13 + Studio modules lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.",
+  "claim_boundary": "Provisional 9-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, 8 primary-source masterclasses, and cross-arena move-transition examples (585 transcripts, 18 corpora, 6 arenas, valid Markov matrices), 18-corpus / 6-arena balance, schema 2.3 / SW v14 + Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.",
   "status": "passed",
   "passed": true,
   "skipped_sibling": false,
@@ -36,11 +36,15 @@
       "passed": true,
       "error_count": 0
     },
-    "schema_22_sw_v13_lockstep": {
+    "schema_23_sw_v14_lockstep": {
       "passed": true,
       "error_count": 0
     },
     "prosody_timing_atlas": {
+      "passed": true,
+      "error_count": 0
+    },
+    "transition_escalation_atlas": {
       "passed": true,
       "error_count": 0
     }
@@ -131,20 +135,33 @@
     "masterclass_beats_verified": 56,
     "masterclass_beats_failed": 0,
     "masterclass_verbatim_integrity_rate": 1.0,
-    "studio_schema_version": "2.2",
-    "sw_cache_name": "speaking-practice-studio-v13",
+    "studio_schema_version": "2.3",
+    "sw_cache_name": "speaking-practice-studio-v14",
     "studio_modules_present": [
       "red-team-coach.js",
-      "mastery-tracker.js"
+      "mastery-tracker.js",
+      "teleprompter-coach.js"
     ],
-    "schema_22_sw_v13_lockstep": true,
+    "workbook_html_present": true,
+    "schema_23_sw_v14_lockstep": true,
     "prosody_oyez_transcripts": 25,
     "prosody_youtube_transcripts": 480,
     "prosody_timestamped_transcripts": 505,
     "prosody_arenas_covered": 4,
     "prosody_untimed_portals_count": 3,
     "prosody_forbidden_score_keys_found": 0,
-    "prosody_atlas_md_valid": true
+    "prosody_atlas_md_valid": true,
+    "transition_transcripts_scanned": 585,
+    "transition_corpora_covered": 18,
+    "transition_arenas_covered": 6,
+    "transition_total_transitions": 4002,
+    "transition_markov_rows_checked": 12,
+    "transition_markov_rows_valid": 12,
+    "transition_examples_total": 54,
+    "transition_examples_verified": 54,
+    "transition_examples_failed": 0,
+    "transition_examples_integrity_rate": 1.0,
+    "transition_atlas_md_valid": true
   },
   "errors": []
 }
