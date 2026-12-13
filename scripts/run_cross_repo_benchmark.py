@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 5 (Track 4b).
+"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 6 (Track 4b).
 
-Verifies 8 fail-closed gates:
+Verifies 9 fail-closed gates:
 1. Repo 2 self-contained invariants (18 provisional canonical jobs, 0/18 promoted, mobile lessons).
 2. Cross-repo contract alignment against sibling speaking-humor-and-communication-concepts-research.
 3. 100% verbatim quote integrity of all 300+ excerpts in analysis/evidence-search-index.json against disk transcripts.
 4. 18-corpus & 6-arena balance plus Repo 1 585-transcript disk inventory (480 YouTube + 105 primary portals).
-5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker).
+5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker, transition atlas, teleprompter coach, field workbook).
 6. 100% verbatim integrity and exact 4-portal balance (2 each, Senate shrg check) on all 8 primary-source masterclasses.
-7. Schema 2.2 + Service Worker v13 lockstep across studio-data.json, studio-data.js, sw.js (including precache), and Studio modules (red-team-coach.js, mastery-tracker.js).
+7. Schema 2.3 + Service Worker v14 lockstep across studio-data.json, studio-data.js, sw.js (including precache), Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), and site/workbook.html.
 8. Prosody & Turn-Timing Atlas integrity (analysis/prosody-timing-atlas.{json,md}: provisional, 0/18 promoted, 25 Oyez + 480 YouTube = 505 timestamped, 4 timestamped canonical arenas with numeric bands, explicit untimed_portals, zero forbidden fake score keys).
+9. Cross-Arena Move-Transition & Escalation Atlas integrity (analysis/transition-escalation-atlas.{json,md}: provisional, 0/18 promoted, 585 transcripts / 18 corpora / 6 arenas, valid Markov row probabilities summing to 1.0, 100% disk-verified quote_from and quote_to verbatim examples).
 
 Read-only by default (CI-safe under `git diff --exit-code`). Pass `--write-report` to write
 `research/cross-repo-benchmark.json` and `writeups/cross-repo-benchmark.md`.
@@ -31,13 +32,19 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.validate_cross_repo_contracts import (  # noqa: E402
+    CAMPAIGN6_STUDIO_BLOCKS,
     EXPECTED_MIN_OYEZ_TRANSCRIPTS,
     EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS,
     EXPECTED_MIN_YOUTUBE_TRANSCRIPTS,
     EXPECTED_STUDIO_SCHEMA_VERSION,
     EXPECTED_SW_CACHE_NAME,
+    EXPECTED_TRANSITION_ATLAS_ARENAS,
+    EXPECTED_TRANSITION_ATLAS_CORPORA,
+    EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS,
+    MARKOV_ROW_SUM_TOLERANCE,
     REQUIRED_STUDIO_MODULES,
     REQUIRED_TIMESTAMPED_ARENAS,
+    REQUIRED_WORKBOOK_PAGE,
     SW_CACHE_NAME_RE,
     default_atlas_repo,
     extract_sw_precache_urls,
@@ -101,10 +108,12 @@ DEFAULT_JSON_OUT = ROOT / "research" / "cross-repo-benchmark.json"
 DEFAULT_MD_OUT = ROOT / "writeups" / "cross-repo-benchmark.md"
 
 CLAIM_BOUNDARY = (
-    "Provisional cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts "
-    "and 8 primary-source masterclasses, 18-corpus / 6-arena balance, schema 2.2 / SW v13 + Studio modules "
-    "lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake "
-    "confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and "
+    "Provisional 9-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, "
+    "8 primary-source masterclasses, and cross-arena move-transition examples (585 transcripts, 18 corpora, "
+    "6 arenas, valid Markov matrices), 18-corpus / 6-arena balance, schema 2.3 / SW v14 + Studio modules "
+    "(red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html lockstep, "
+    "prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma "
+    "scores), and 0/18 promoted communication jobs across best-speech-analysis and "
     "speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human "
     "reviewer, learner pilot, and blinded listener outcome gates close."
 )
@@ -594,11 +603,12 @@ def _validate_masterclasses_gate(
 
 
 def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], dict[str, Any]]:
-    """Gate 7: Verify Studio schema 2.2, SW v13 (+ precache), and Studio modules lockstep."""
+    """Gate 7: Verify Studio schema 2.3, SW v14 (+ precache), Studio modules, and workbook.html lockstep."""
     gate7_errors: list[str] = []
     studio_schema_version: Any = None
     sw_cache_name: str | None = None
     studio_modules_present: list[str] = []
+    workbook_html_present = False
 
     studio_json_path = resolved_atlas / "site" / "studio-data.json"
     if not studio_json_path.is_file():
@@ -622,12 +632,35 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
                 f"site/studio-data.js missing '\"schema_version\": \"{EXPECTED_STUDIO_SCHEMA_VERSION}\"'"
             )
 
+    studio_html_path = resolved_atlas / "site" / "studio.html"
+    studio_html_text = studio_html_path.read_text(encoding="utf-8") if studio_html_path.is_file() else None
+    index_html_path = resolved_atlas / "site" / "index.html"
+    index_html_text = index_html_path.read_text(encoding="utf-8") if index_html_path.is_file() else None
+
     for module_name in REQUIRED_STUDIO_MODULES:
         module_path = resolved_atlas / "site" / module_name
         if module_path.is_file():
             studio_modules_present.append(module_name)
         else:
             gate7_errors.append(f"missing Repo 1 Studio module on disk: {module_path}")
+        if studio_html_text is not None and module_name not in studio_html_text:
+            gate7_errors.append(f"site/studio.html missing reference to Studio module '{module_name}'")
+
+    workbook_path = resolved_atlas / "site" / REQUIRED_WORKBOOK_PAGE
+    if not workbook_path.is_file():
+        gate7_errors.append(f"missing Repo 1 site/{REQUIRED_WORKBOOK_PAGE}: {workbook_path}")
+    else:
+        workbook_html_present = True
+        workbook_text = workbook_path.read_text(encoding="utf-8")
+        if "@media print" not in workbook_text:
+            gate7_errors.append(f"site/{REQUIRED_WORKBOOK_PAGE} missing '@media print' layout")
+        if "provisional" not in workbook_text.lower():
+            gate7_errors.append(f"site/{REQUIRED_WORKBOOK_PAGE} missing provisional epistemic notice")
+
+    if studio_html_text is not None and REQUIRED_WORKBOOK_PAGE not in studio_html_text:
+        gate7_errors.append(f"site/studio.html missing link to '{REQUIRED_WORKBOOK_PAGE}'")
+    if index_html_text is not None and REQUIRED_WORKBOOK_PAGE not in index_html_text:
+        gate7_errors.append(f"site/index.html missing link to '{REQUIRED_WORKBOOK_PAGE}'")
 
     sw_path = resolved_atlas / "site" / "sw.js"
     if not sw_path.is_file():
@@ -649,6 +682,13 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
                     gate7_errors.append(
                         f"site/sw.js PRECACHE_URLS missing Studio module './{module_name}'"
                     )
+            if (
+                f"./{REQUIRED_WORKBOOK_PAGE}" not in precache_urls
+                and REQUIRED_WORKBOOK_PAGE not in precache_urls
+            ):
+                gate7_errors.append(
+                    f"site/sw.js PRECACHE_URLS missing workbook page './{REQUIRED_WORKBOOK_PAGE}'"
+                )
 
     return (
         gate7_errors,
@@ -656,7 +696,8 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             "studio_schema_version": studio_schema_version,
             "sw_cache_name": sw_cache_name,
             "studio_modules_present": studio_modules_present,
-            "schema_22_sw_v13_lockstep": len(gate7_errors) == 0,
+            "workbook_html_present": workbook_html_present,
+            "schema_23_sw_v14_lockstep": len(gate7_errors) == 0,
         },
     )
 
@@ -925,6 +966,16 @@ def _validate_prosody_timing_atlas_gate(
             f"prosody-timing-atlas.json contains forbidden pseudo-acoustic score keys: {forbidden_hits}"
         )
 
+    studio_json_path = resolved_atlas / "site" / "studio-data.json"
+    studio_forbidden_hits: list[str] = []
+    if studio_json_path.is_file():
+        raw_studio = _load_json(studio_json_path)
+        studio_forbidden_hits = find_forbidden_acoustic_keys(raw_studio)
+        if studio_forbidden_hits:
+            gate8_errors.append(
+                f"site/studio-data.json contains forbidden pseudo-acoustic score keys: {studio_forbidden_hits}"
+            )
+
     return (
         gate8_errors,
         epistemic_errors,
@@ -935,10 +986,312 @@ def _validate_prosody_timing_atlas_gate(
             "prosody_timestamped_transcripts": timestamped_count,
             "prosody_arenas_covered": arenas_covered,
             "prosody_untimed_portals_count": untimed_portals_count,
-            "prosody_forbidden_score_keys_found": len(forbidden_hits),
+            "prosody_forbidden_score_keys_found": len(forbidden_hits) + len(studio_forbidden_hits),
             "prosody_atlas_md_valid": md_valid,
         },
     )
+
+
+def _validate_transition_escalation_atlas_gate(
+    resolved_atlas: Path,
+    norm_cache: dict[Path, str],
+    raw_cache: dict[Path, str],
+) -> tuple[list[str], list[str], int, dict[str, Any]]:
+    """Gate 9: Verify analysis/transition-escalation-atlas.{json,md} coverage, Markov matrix, and 100% disk-verified examples."""
+    gate9_errors: list[str] = []
+    epistemic_errors: list[str] = []
+    max_promoted = 0
+
+    tr_json_path = resolved_atlas / "analysis" / "transition-escalation-atlas.json"
+    tr_md_path = resolved_atlas / "analysis" / "transition-escalation-atlas.md"
+
+    transcripts_scanned = 0
+    corpora_covered = 0
+    arenas_covered = 0
+    total_transitions = 0
+    markov_rows_checked = 0
+    markov_rows_valid = 0
+    examples_total = 0
+    examples_verified = 0
+    examples_failed = 0
+    md_valid = False
+
+    if not tr_md_path.is_file():
+        gate9_errors.append(f"missing Repo 1 transition-escalation-atlas.md: {tr_md_path}")
+    else:
+        md_text = tr_md_path.read_text(encoding="utf-8")
+        if "transcript-backed-concrete-speaking-approaches.md" not in md_text:
+            gate9_errors.append(
+                "analysis/transition-escalation-atlas.md must reference "
+                "'transcript-backed-concrete-speaking-approaches.md'"
+            )
+        else:
+            md_valid = True
+
+    def _build_metrics() -> dict[str, Any]:
+        rate = (examples_verified / examples_total) if examples_total > 0 else 0.0
+        return {
+            "transition_transcripts_scanned": transcripts_scanned,
+            "transition_corpora_covered": corpora_covered,
+            "transition_arenas_covered": arenas_covered,
+            "transition_total_transitions": total_transitions,
+            "transition_markov_rows_checked": markov_rows_checked,
+            "transition_markov_rows_valid": markov_rows_valid,
+            "transition_examples_total": examples_total,
+            "transition_examples_verified": examples_verified,
+            "transition_examples_failed": examples_failed,
+            "transition_examples_integrity_rate": round(rate, 6),
+            "transition_atlas_md_valid": md_valid,
+        }
+
+    if not tr_json_path.is_file():
+        gate9_errors.append(f"missing Repo 1 transition-escalation-atlas.json: {tr_json_path}")
+        return gate9_errors, epistemic_errors, max_promoted, _build_metrics()
+
+    raw_tr = _load_json(tr_json_path)
+    if not isinstance(raw_tr, dict):
+        gate9_errors.append("transition-escalation-atlas.json top-level JSON must be an object")
+        return gate9_errors, epistemic_errors, max_promoted, _build_metrics()
+
+    if raw_tr.get("epistemic_status") != "provisional":
+        err = (
+            "transition-escalation-atlas.json expected epistemic_status == 'provisional', "
+            f"found {raw_tr.get('epistemic_status')!r}"
+        )
+        gate9_errors.append(err)
+        epistemic_errors.append(err)
+
+    t_promoted = raw_tr.get("promoted_jobs")
+    if isinstance(t_promoted, bool) or t_promoted != 0:
+        err = f"transition-escalation-atlas.json expected promoted_jobs == 0, found {t_promoted!r}"
+        gate9_errors.append(err)
+        epistemic_errors.append(err)
+        if isinstance(t_promoted, int) and not isinstance(t_promoted, bool):
+            max_promoted = max(max_promoted, t_promoted)
+
+    t_total_jobs = raw_tr.get("total_jobs")
+    if isinstance(t_total_jobs, bool) or t_total_jobs != 18:
+        gate9_errors.append(
+            f"transition-escalation-atlas.json expected total_jobs == 18, found {t_total_jobs!r}"
+        )
+
+    totals = raw_tr.get("totals")
+    if not isinstance(totals, dict):
+        gate9_errors.append("transition-escalation-atlas.json missing 'totals' object")
+    else:
+        raw_scanned = totals.get("transcripts_scanned")
+        if (
+            isinstance(raw_scanned, bool)
+            or not isinstance(raw_scanned, int)
+            or raw_scanned != EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS
+        ):
+            gate9_errors.append(
+                f"transition-escalation-atlas.json expected totals.transcripts_scanned == "
+                f"{EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS}, found {raw_scanned!r}"
+            )
+        else:
+            transcripts_scanned = raw_scanned
+
+        raw_corpora = totals.get("corpora_covered")
+        if (
+            isinstance(raw_corpora, bool)
+            or not isinstance(raw_corpora, int)
+            or raw_corpora != EXPECTED_TRANSITION_ATLAS_CORPORA
+        ):
+            gate9_errors.append(
+                f"transition-escalation-atlas.json expected totals.corpora_covered == "
+                f"{EXPECTED_TRANSITION_ATLAS_CORPORA}, found {raw_corpora!r}"
+            )
+        else:
+            corpora_covered = raw_corpora
+
+        raw_arenas = totals.get("arenas_covered")
+        if (
+            isinstance(raw_arenas, bool)
+            or not isinstance(raw_arenas, int)
+            or raw_arenas != EXPECTED_TRANSITION_ATLAS_ARENAS
+        ):
+            gate9_errors.append(
+                f"transition-escalation-atlas.json expected totals.arenas_covered == "
+                f"{EXPECTED_TRANSITION_ATLAS_ARENAS}, found {raw_arenas!r}"
+            )
+        else:
+            arenas_covered = raw_arenas
+
+        raw_total_tr = totals.get("total_transitions")
+        if isinstance(raw_total_tr, int) and not isinstance(raw_total_tr, bool) and raw_total_tr > 0:
+            total_transitions = raw_total_tr
+        else:
+            gate9_errors.append(
+                f"transition-escalation-atlas.json expected totals.total_transitions > 0, found {raw_total_tr!r}"
+            )
+
+        raw_ratio = totals.get("disk_verified_ratio")
+        if isinstance(raw_ratio, bool) or not isinstance(raw_ratio, (int, float)) or float(raw_ratio) != 1.0:
+            gate9_errors.append(
+                f"transition-escalation-atlas.json expected totals.disk_verified_ratio == 1.0, found {raw_ratio!r}"
+            )
+
+    by_arena = raw_tr.get("by_arena")
+    if not isinstance(by_arena, dict):
+        gate9_errors.append("transition-escalation-atlas.json missing 'by_arena' object")
+    else:
+        missing_tr_arenas = [a for a in CANONICAL_ARENAS if a not in by_arena]
+        if missing_tr_arenas:
+            gate9_errors.append(
+                f"transition-escalation-atlas.json by_arena missing canonical arenas: {missing_tr_arenas}"
+            )
+        non_prov_tr_arenas: list[str] = []
+        for arena_key, arena_obj in by_arena.items():
+            if not isinstance(arena_obj, dict):
+                gate9_errors.append(f"transition-escalation-atlas.json by_arena[{arena_key!r}] must be an object")
+                continue
+            a_status = (
+                arena_obj.get("epistemic_status")
+                if arena_obj.get("epistemic_status") is not None
+                else arena_obj.get("status")
+            )
+            if a_status != "provisional":
+                non_prov_tr_arenas.append(f"{arena_key}={a_status!r}")
+        if non_prov_tr_arenas:
+            err = (
+                "transition-escalation-atlas.json by_arena has non-provisional entries: "
+                f"{non_prov_tr_arenas}"
+            )
+            gate9_errors.append(err)
+            epistemic_errors.append(err)
+
+    g_matrix = raw_tr.get("global_matrix")
+    if not isinstance(g_matrix, dict) or not g_matrix:
+        gate9_errors.append("transition-escalation-atlas.json missing non-empty 'global_matrix' object")
+    else:
+        for from_move, row in g_matrix.items():
+            markov_rows_checked += 1
+            if not isinstance(row, dict):
+                gate9_errors.append(f"transition-escalation-atlas.json global_matrix[{from_move!r}] is not an object")
+                continue
+            outgoing_total = row.get("outgoing_total")
+            transitions_map = row.get("transitions")
+            if isinstance(outgoing_total, bool) or not isinstance(outgoing_total, int) or outgoing_total < 0:
+                gate9_errors.append(
+                    f"transition-escalation-atlas.json global_matrix[{from_move!r}].outgoing_total "
+                    f"must be non-negative int, found {outgoing_total!r}"
+                )
+                continue
+            if not isinstance(transitions_map, dict):
+                gate9_errors.append(
+                    f"transition-escalation-atlas.json global_matrix[{from_move!r}].transitions must be an object"
+                )
+                continue
+            row_prob_sum = 0.0
+            row_ok = True
+            for to_move, cell in transitions_map.items():
+                if not isinstance(cell, dict):
+                    gate9_errors.append(
+                        f"transition-escalation-atlas.json global_matrix[{from_move!r}][{to_move!r}] must be an object"
+                    )
+                    row_ok = False
+                    continue
+                prob = cell.get("prob")
+                if isinstance(prob, bool) or not isinstance(prob, (int, float)) or not (0.0 <= float(prob) <= 1.0):
+                    gate9_errors.append(
+                        f"transition-escalation-atlas.json Markov prob out of [0, 1] for "
+                        f"{from_move} -> {to_move}: {prob!r}"
+                    )
+                    row_ok = False
+                else:
+                    row_prob_sum += float(prob)
+            if row_ok and outgoing_total > 0 and abs(row_prob_sum - 1.0) > MARKOV_ROW_SUM_TOLERANCE:
+                gate9_errors.append(
+                    f"transition-escalation-atlas.json Markov row '{from_move}' probabilities sum to "
+                    f"{row_prob_sum:.4f} (expected 1.0 +/- {MARKOV_ROW_SUM_TOLERANCE})"
+                )
+                row_ok = False
+            if row_ok:
+                markov_rows_valid += 1
+
+    v_examples = raw_tr.get("verified_examples")
+    non_prov_examples: list[str] = []
+    if not isinstance(v_examples, list) or not v_examples:
+        gate9_errors.append("transition-escalation-atlas.json expected non-empty 'verified_examples' list")
+    else:
+        for idx, ex in enumerate(v_examples):
+            examples_total += 1
+            if not isinstance(ex, dict):
+                examples_failed += 1
+                gate9_errors.append(f"transition-escalation-atlas.json verified_examples[{idx}] is not an object")
+                continue
+
+            ex_label = ex.get("id") if isinstance(ex.get("id"), str) and ex.get("id").strip() else f"example[{idx}]"
+            ex_status = (
+                ex.get("epistemic_status")
+                if ex.get("epistemic_status") is not None
+                else ex.get("status")
+            )
+            if ex_status != "provisional":
+                non_prov_examples.append(f"{ex_label}={ex_status!r}")
+
+            source_rel = ex.get("source_file") if ex.get("source_file") is not None else ex.get("source_path")
+            disk_path, path_err = _resolve_safe_path(resolved_atlas, source_rel)
+            if path_err is not None or disk_path is None:
+                examples_failed += 1
+                gate9_errors.append(f"{ex_label} ({source_rel!r}): {path_err}")
+                continue
+            if not disk_path.is_file():
+                examples_failed += 1
+                gate9_errors.append(
+                    f"{ex_label} ({source_rel}): transition example source transcript does not exist on disk"
+                )
+                continue
+
+            quote_from = ex.get("quote_from")
+            quote_to = ex.get("quote_to")
+            vmode = ex.get("verification_mode")
+            vmode_str = vmode if isinstance(vmode, str) else None
+
+            from_ok = isinstance(quote_from, str) and bool(quote_from.strip()) and verify_verbatim_quote(
+                quote_from,
+                disk_path,
+                norm_cache,
+                verification_mode=vmode_str,
+                raw_cache=raw_cache,
+            )
+            to_ok = isinstance(quote_to, str) and bool(quote_to.strip()) and verify_verbatim_quote(
+                quote_to,
+                disk_path,
+                norm_cache,
+                verification_mode=vmode_str,
+                raw_cache=raw_cache,
+            )
+            if not from_ok:
+                gate9_errors.append(
+                    f"{ex_label} ({source_rel}): quote_from failed verbatim verification on disk"
+                )
+            if not to_ok:
+                gate9_errors.append(
+                    f"{ex_label} ({source_rel}): quote_to failed verbatim verification on disk"
+                )
+            if from_ok and to_ok:
+                examples_verified += 1
+            else:
+                examples_failed += 1
+
+    if non_prov_examples:
+        err = (
+            f"transition-escalation-atlas.json has {len(non_prov_examples)} non-provisional verified_examples "
+            f"(sample: {non_prov_examples[:10]})"
+        )
+        gate9_errors.append(err)
+        epistemic_errors.append(err)
+
+    rate = (examples_verified / examples_total) if examples_total > 0 else 0.0
+    if examples_total == 0 or examples_failed > 0 or rate != 1.0:
+        gate9_errors.append(
+            f"transition_examples_integrity_rate must be 1.0 (100%); observed "
+            f"{examples_verified}/{examples_total} ({rate:.4f}), failed={examples_failed}"
+        )
+
+    return gate9_errors, epistemic_errors, max_promoted, _build_metrics()
 
 
 def run_benchmark(
@@ -952,7 +1305,7 @@ def run_benchmark(
     min_primary_excerpts: int = 60,
     min_youtube_excerpts: int = 100,
 ) -> dict[str, Any]:
-    """Run all 8 fail-closed cross-repo benchmark gates and return a structured report."""
+    """Run all 9 fail-closed cross-repo benchmark gates and return a structured report."""
     resolved_atlas = atlas_root if atlas_root is not None else default_atlas_repo(repo2_root)
     timestamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -987,8 +1340,9 @@ def run_benchmark(
                 "arena_and_corpus_balance": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "epistemic_guardrail": {"passed": len(gate1_errors) == 0 and not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "masterclass_verbatim_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
-                "schema_22_sw_v13_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "schema_23_sw_v14_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "prosody_timing_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "transition_escalation_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
             },
             "metrics": {
                 "total_excerpts": 0,
@@ -1015,7 +1369,8 @@ def run_benchmark(
                 "studio_schema_version": None,
                 "sw_cache_name": None,
                 "studio_modules_present": [],
-                "schema_22_sw_v13_lockstep": None,
+                "workbook_html_present": None,
+                "schema_23_sw_v14_lockstep": None,
                 "prosody_oyez_transcripts": 0,
                 "prosody_youtube_transcripts": 0,
                 "prosody_timestamped_transcripts": 0,
@@ -1023,6 +1378,17 @@ def run_benchmark(
                 "prosody_untimed_portals_count": 0,
                 "prosody_forbidden_score_keys_found": 0,
                 "prosody_atlas_md_valid": None,
+                "transition_transcripts_scanned": 0,
+                "transition_corpora_covered": 0,
+                "transition_arenas_covered": 0,
+                "transition_total_transitions": 0,
+                "transition_markov_rows_checked": 0,
+                "transition_markov_rows_valid": 0,
+                "transition_examples_total": 0,
+                "transition_examples_verified": 0,
+                "transition_examples_failed": 0,
+                "transition_examples_integrity_rate": None,
+                "transition_atlas_md_valid": None,
             },
             "errors": all_errors,
         }
@@ -1229,7 +1595,7 @@ def run_benchmark(
         raw_cache,
     )
 
-    # Gate 7: Schema 2.2 + Service Worker v13 + Studio modules lockstep
+    # Gate 7: Schema 2.3 + Service Worker v14 + Studio modules + workbook.html lockstep
     gate7_errors, lockstep_metrics = _validate_schema_and_sw_lockstep(resolved_atlas)
 
     # Gate 8: Prosody & Turn-Timing Atlas (analysis/prosody-timing-atlas.{json,md})
@@ -1240,10 +1606,23 @@ def run_benchmark(
         prosody_metrics,
     ) = _validate_prosody_timing_atlas_gate(resolved_atlas)
 
+    # Gate 9: Cross-Arena Move-Transition & Escalation Atlas (analysis/transition-escalation-atlas.{json,md})
+    (
+        gate9_errors,
+        transition_epistemic_errors,
+        transition_max_promoted,
+        transition_metrics,
+    ) = _validate_transition_escalation_atlas_gate(
+        resolved_atlas,
+        norm_cache,
+        raw_cache,
+    )
+
     # Gate 5: Strict Epistemic Guardrail Gate (0/18 promoted, all provisional)
-    observed_promoted_jobs = max(mc_max_promoted, prosody_max_promoted)
+    observed_promoted_jobs = max(mc_max_promoted, prosody_max_promoted, transition_max_promoted)
     gate5_errors.extend(mc_epistemic_errors)
     gate5_errors.extend(prosody_epistemic_errors)
+    gate5_errors.extend(transition_epistemic_errors)
     if index_data:
         if index_data.get("epistemic_status") != "provisional":
             gate5_errors.append(
@@ -1257,10 +1636,12 @@ def run_benchmark(
             )
             if isinstance(idx_promoted, int) and not isinstance(idx_promoted, bool):
                 observed_promoted_jobs = max(observed_promoted_jobs, idx_promoted)
-        if "total_jobs" in index_data and index_data.get("total_jobs") != 18:
-            gate5_errors.append(
-                f"evidence-search-index.json expected total_jobs == 18, found {index_data.get('total_jobs')!r}"
-            )
+        if "total_jobs" in index_data:
+            idx_total_jobs = index_data.get("total_jobs")
+            if isinstance(idx_total_jobs, bool) or idx_total_jobs != 18:
+                gate5_errors.append(
+                    f"evidence-search-index.json expected total_jobs == 18, found {idx_total_jobs!r}"
+                )
     if non_provisional_excerpts:
         sample = non_provisional_excerpts[:10]
         gate5_errors.append(
@@ -1314,6 +1695,31 @@ def run_benchmark(
                     )
                     if isinstance(c5_promoted, int) and not isinstance(c5_promoted, bool):
                         observed_promoted_jobs = max(observed_promoted_jobs, c5_promoted)
+
+        for c6_key in CAMPAIGN6_STUDIO_BLOCKS:
+            c6_obj = studio_data.get(c6_key)
+            if not isinstance(c6_obj, dict):
+                gate5_errors.append(
+                    f"studio-data.json missing required Campaign 6 provisional block '{c6_key}'"
+                )
+            else:
+                if c6_obj.get("epistemic_status") != "provisional":
+                    gate5_errors.append(
+                        f"studio-data.json {c6_key}.epistemic_status expected 'provisional', "
+                        f"found {c6_obj.get('epistemic_status')!r}"
+                    )
+                c6_promoted = c6_obj.get("promoted_jobs")
+                if isinstance(c6_promoted, bool) or c6_promoted != 0:
+                    gate5_errors.append(
+                        f"studio-data.json {c6_key}.promoted_jobs expected 0, found {c6_promoted!r}"
+                    )
+                    if isinstance(c6_promoted, int) and not isinstance(c6_promoted, bool):
+                        observed_promoted_jobs = max(observed_promoted_jobs, c6_promoted)
+                c6_total = c6_obj.get("total_jobs")
+                if isinstance(c6_total, bool) or c6_total != 18:
+                    gate5_errors.append(
+                        f"studio-data.json {c6_key}.total_jobs expected 18, found {c6_total!r}"
+                    )
 
         for meta_key in (
             "diagnostic_config",
@@ -1403,6 +1809,23 @@ def run_benchmark(
                     f"found: {bad_promo_jobs}"
                 )
 
+    archetypes_path = resolved_atlas / "analysis" / "speaker-archetypes.json"
+    if archetypes_path.is_file():
+        arch_data = _load_json(archetypes_path)
+        if isinstance(arch_data, dict):
+            if arch_data.get("epistemic_status") != "provisional":
+                gate5_errors.append(
+                    "speaker-archetypes.json expected epistemic_status == 'provisional', "
+                    f"found {arch_data.get('epistemic_status')!r}"
+                )
+            arch_promoted = arch_data.get("promoted_jobs")
+            if isinstance(arch_promoted, bool) or arch_promoted != 0:
+                gate5_errors.append(
+                    f"speaker-archetypes.json expected promoted_jobs == 0, found {arch_promoted!r}"
+                )
+                if isinstance(arch_promoted, int) and not isinstance(arch_promoted, bool):
+                    observed_promoted_jobs = max(observed_promoted_jobs, arch_promoted)
+
     all_errors = list(
         dict.fromkeys(
             gate1_errors
@@ -1413,6 +1836,7 @@ def run_benchmark(
             + gate6_errors
             + gate7_errors
             + gate8_errors
+            + gate9_errors
         )
     )
     passed = len(all_errors) == 0
@@ -1437,8 +1861,9 @@ def run_benchmark(
             "arena_and_corpus_balance": {"passed": len(gate4_errors) == 0, "error_count": len(gate4_errors)},
             "epistemic_guardrail": {"passed": len(gate5_errors) == 0, "error_count": len(gate5_errors)},
             "masterclass_verbatim_integrity": {"passed": len(gate6_errors) == 0, "error_count": len(gate6_errors)},
-            "schema_22_sw_v13_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
+            "schema_23_sw_v14_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
             "prosody_timing_atlas": {"passed": len(gate8_errors) == 0, "error_count": len(gate8_errors)},
+            "transition_escalation_atlas": {"passed": len(gate9_errors) == 0, "error_count": len(gate9_errors)},
         },
         "metrics": {
             "total_excerpts": total_excerpts,
@@ -1459,6 +1884,7 @@ def run_benchmark(
             **mc_metrics,
             **lockstep_metrics,
             **prosody_metrics,
+            **transition_metrics,
         },
         "errors": all_errors,
     }
@@ -1478,7 +1904,7 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Epistemic status:** `{report['epistemic_status']}` (`{report['promoted_jobs']}/{report['total_jobs']}` communication jobs promoted)",
         f"- **Claim boundary:** {report['claim_boundary']}",
         "",
-        "## 8 Fail-Closed Benchmark Gates",
+        "## 9 Fail-Closed Benchmark Gates",
         "",
         "| Gate | Status | Errors |",
         "|---|---|---|",
@@ -1494,17 +1920,27 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
     rate_display = f"{rate * 100:.2f}%" if isinstance(rate, (int, float)) else "N/A"
     mc_rate = metrics.get("masterclass_verbatim_integrity_rate")
     mc_rate_display = f"{mc_rate * 100:.2f}%" if isinstance(mc_rate, (int, float)) else "N/A"
+    tr_rate = metrics.get("transition_examples_integrity_rate")
+    tr_rate_display = f"{tr_rate * 100:.2f}%" if isinstance(tr_rate, (int, float)) else "N/A"
     max_share = metrics["max_arena_share_observed"]
     max_share_display = f"{max_share * 100:.2f}%" if isinstance(max_share, (int, float)) else "N/A"
     schema_display = metrics.get("studio_schema_version") or "N/A"
     sw_display = metrics.get("sw_cache_name") or "N/A"
     studio_mods = metrics.get("studio_modules_present") or []
     studio_mods_display = ", ".join(f"`{m}`" for m in studio_mods) if studio_mods else "N/A"
+    workbook_display = "present" if metrics.get("workbook_html_present") else "missing/N/A"
     prosody_ts = metrics.get("prosody_timestamped_transcripts", 0)
     prosody_oyez = metrics.get("prosody_oyez_transcripts", 0)
     prosody_yt = metrics.get("prosody_youtube_transcripts", 0)
     prosody_arenas = metrics.get("prosody_arenas_covered", 0)
     prosody_forbidden = metrics.get("prosody_forbidden_score_keys_found", 0)
+    tr_scanned = metrics.get("transition_transcripts_scanned", 0)
+    tr_corpora = metrics.get("transition_corpora_covered", 0)
+    tr_arenas = metrics.get("transition_arenas_covered", 0)
+    tr_ex_ver = metrics.get("transition_examples_verified", 0)
+    tr_ex_tot = metrics.get("transition_examples_total", 0)
+    tr_rows_val = metrics.get("transition_markov_rows_valid", 0)
+    tr_rows_chk = metrics.get("transition_markov_rows_checked", 0)
 
     lines.extend(
         [
@@ -1517,8 +1953,9 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
             f"| Disk-verified verbatim excerpts | {metrics['verbatim_verified_count']}/{total_excerpts} ({rate_display}) | 100.00% (1.0) |",
             f"| Primary-source masterclasses | {metrics.get('masterclasses_count', 0)}/8 | 8 (2 per portal, Senate `shrg`) |",
             f"| Disk-verified masterclass beats | {metrics.get('masterclass_beats_verified', 0)}/{metrics.get('masterclass_beats_total', 0)} ({mc_rate_display}) | 100.00% (1.0) |",
-            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` ({studio_mods_display}) | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
+            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` ({studio_mods_display}; `workbook.html` {workbook_display}) | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
             f"| Prosody & turn-timing atlas | {prosody_ts} ({prosody_oyez} Oyez + {prosody_yt} YouTube), {prosody_arenas}/4 arenas, {prosody_forbidden} fake score keys | >= 505 (25 + 480), 4/4 arenas, 0 fake keys |",
+            f"| Move-transition & escalation atlas | {tr_scanned} transcripts, {tr_corpora}/18 corpora, {tr_arenas}/6 arenas, {tr_rows_val}/{tr_rows_chk} Markov rows, {tr_ex_ver}/{tr_ex_tot} verified examples ({tr_rate_display}) | 585 transcripts, 18/18 corpora, 6/6 arenas, 100.00% verified |",
             f"| Primary portal excerpts | {metrics['primary_excerpts']} | >= 60 |",
             f"| YouTube excerpts | {metrics['youtube_excerpts']} | >= 100 |",
             f"| Canonical corpora covered | {metrics['corpora_covered']}/18 | 18/18 |",
@@ -1647,15 +2084,18 @@ def main(argv: list[str] | None = None) -> int:
         m = report["metrics"]
         disk = m["disk_inventory"]
         print(
-            f"cross-repo benchmark PASSED (8/8 gates): {m['verbatim_verified_count']}/{m['total_excerpts']} "
+            f"cross-repo benchmark PASSED (9/9 gates): {m['verbatim_verified_count']}/{m['total_excerpts']} "
             f"verbatim excerpts ({m['verbatim_integrity_rate'] * 100:.1f}%), "
             f"{m['masterclasses_count']}/8 masterclasses "
             f"({m['masterclass_beats_verified']}/{m['masterclass_beats_total']} beats, "
             f"{m['masterclass_verbatim_integrity_rate'] * 100:.1f}%), "
-            f"schema {m['studio_schema_version']} / {m['sw_cache_name']}, "
+            f"schema {m['studio_schema_version']} / {m['sw_cache_name']} (+ workbook.html), "
             f"prosody atlas {m['prosody_timestamped_transcripts']} timestamped "
             f"({m['prosody_oyez_transcripts']} Oyez + {m['prosody_youtube_transcripts']} YouTube, "
             f"{m['prosody_arenas_covered']}/4 arenas), "
+            f"transition atlas {m['transition_transcripts_scanned']} transcripts "
+            f"({m['transition_examples_verified']}/{m['transition_examples_total']} verified examples, "
+            f"{m['transition_examples_integrity_rate'] * 100:.1f}%), "
             f"{m['corpora_covered']}/18 corpora, {m['arenas_covered']}/6 arenas "
             f"(max share {m['max_arena_share_observed'] * 100:.1f}%), "
             f"{m['primary_excerpts']} primary + {m['youtube_excerpts']} YouTube, "

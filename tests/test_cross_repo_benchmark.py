@@ -72,9 +72,9 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
-    # 1. Studio data (schema 2.2, 0/18 promoted, provisional Campaign 4 & 5 metadata)
+    # 1. Studio data (schema 2.3, 0/18 promoted, provisional Campaign 4, 5 & 6 metadata)
     studio_data = {
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -105,6 +105,21 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "total_jobs": 18,
         },
         "mastery_tracker": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "transition_escalation_atlas": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "teleprompter_coach": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+        },
+        "field_workbook": {
             "epistemic_status": "provisional",
             "promoted_jobs": 0,
             "total_jobs": 18,
@@ -200,19 +215,26 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
-    # 3. Onboarding funnel HTML pages, Studio modules & Service Worker v13
+    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html & Service Worker v14
     (target / "site" / "index.html").write_text(
-        '<a href="./studio.html"></a><a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a>',
+        '<a href="./studio.html"></a><a href="./pilot-kit.html"></a>'
+        '<a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./pilot-kit.html"></a>'
+        '<a href="./index.html"></a><a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
         '<script src="./red-team-coach.js"></script>'
-        '<script src="./mastery-tracker.js"></script>',
+        '<script src="./mastery-tracker.js"></script>'
+        '<script src="./teleprompter-coach.js"></script>',
         encoding="utf-8",
     )
     (target / "site" / "pilot-kit.html").write_text(
         '<a href="./index.html"></a><a href="./studio.html"></a>',
+        encoding="utf-8",
+    )
+    (target / "site" / "workbook.html").write_text(
+        "<!doctype html><html><head><style>@media print { .wb-no-print { display: none; } }</style></head>"
+        "<body><main class='workbook-main'><p>Provisional (0/18 promoted)</p></main></body></html>",
         encoding="utf-8",
     )
     (target / "site" / "red-team-coach.js").write_text(
@@ -221,9 +243,13 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "site" / "mastery-tracker.js").write_text(
         "window.MasteryTracker = {};\n", encoding="utf-8"
     )
+    (target / "site" / "teleprompter-coach.js").write_text(
+        "window.TeleprompterCoach = {};\n", encoding="utf-8"
+    )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v13";\n'
-        'const PRECACHE_URLS = ["./studio.html", "./red-team-coach.js", "./mastery-tracker.js"];\n',
+        'const CACHE_NAME = "speaking-practice-studio-v14";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
+        '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
     )
 
@@ -376,6 +402,79 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         json.dumps(evidence_index), encoding="utf-8"
     )
 
+    # 8. Build analysis/transition-escalation-atlas.{json,md} with disk-verified quote_from & quote_to
+    tr_examples = []
+    for p_idx, portal in enumerate(CANONICAL_PORTAL_CORPORA):
+        tr_examples.append(
+            {
+                "id": f"tr-{p_idx + 1:03d}",
+                "from_move": "contrast_reframe",
+                "to_move": "question_hook",
+                "arena": CANONICAL_ARENAS[p_idx],
+                "corpus": portal,
+                "source_type": "primary",
+                "source_file": portal_txt_rel[portal],
+                "quote_from": f"We need to separate the direct factual record in {portal} from speculation before deciding.",
+                "quote_to": f"When the premise shifts in {portal} case 0, name the constraint first and answer the core question.",
+                "verification_mode": "exact_literal",
+                "disk_verified": True,
+                "epistemic_status": "provisional",
+            }
+        )
+    transition_atlas = {
+        "schema_version": "1.0",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "claim_boundary": "Provisional synthetic transition atlas fixture; 0/18 jobs promoted.",
+        "totals": {
+            "transcripts_scanned": 585,
+            "primary_transcripts": 105,
+            "youtube_transcripts": 480,
+            "corpora_covered": 18,
+            "arenas_covered": 6,
+            "move_families": 12,
+            "total_transitions": 4002,
+            "verified_examples_count": len(tr_examples),
+            "disk_verified_count": len(tr_examples),
+            "disk_verified_ratio": 1.0,
+        },
+        "global_matrix": {
+            "contrast_reframe": {
+                "outgoing_total": 100,
+                "transitions": {
+                    "question_hook": {"count": 60, "prob": 0.6, "lift": 1.4},
+                    "humor_callback": {"count": 40, "prob": 0.4, "lift": 1.1},
+                },
+            },
+            "question_hook": {
+                "outgoing_total": 50,
+                "transitions": {
+                    "contrast_reframe": {"count": 30, "prob": 0.6, "lift": 1.3},
+                    "uncertainty_boundary": {"count": 20, "prob": 0.4, "lift": 1.2},
+                },
+            },
+        },
+        "by_arena": {
+            arena: {
+                "arena_id": arena,
+                "transcripts_scanned": 25,
+                "total_transitions": 200,
+                "epistemic_status": "provisional",
+            }
+            for arena in CANONICAL_ARENAS
+        },
+        "verified_examples": tr_examples,
+    }
+    (target / "analysis" / "transition-escalation-atlas.json").write_text(
+        json.dumps(transition_atlas), encoding="utf-8"
+    )
+    (target / "analysis" / "transition-escalation-atlas.md").write_text(
+        "# Cross-Arena Move-Transition & Escalation Atlas (Provisional)\n\n"
+        "Grounded in `analysis/transcript-backed-concrete-speaking-approaches.md`.\n",
+        encoding="utf-8",
+    )
+
 
 class CrossRepoBenchmarkTests(unittest.TestCase):
     def setUp(self):
@@ -394,7 +493,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["passed"], f"Unexpected benchmark errors: {report['errors']}")
             self.assertEqual(report["errors"], [])
             self.assertFalse(report["skipped_sibling"])
-            self.assertEqual(len(report["gates"]), 8)
+            self.assertEqual(len(report["gates"]), 9)
             for gate_name, gate_val in report["gates"].items():
                 self.assertTrue(gate_val["passed"], f"Gate {gate_name} failed")
             self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
@@ -407,11 +506,20 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(report["metrics"]["masterclass_beats_verified"], 24)
             self.assertEqual(report["metrics"]["masterclass_beats_failed"], 0)
             self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
-            self.assertTrue(report["metrics"]["schema_22_sw_v13_lockstep"])
+            self.assertTrue(report["metrics"]["workbook_html_present"])
+            self.assertTrue(report["metrics"]["schema_23_sw_v14_lockstep"])
             self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
             self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
             self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
             self.assertTrue(report["metrics"]["prosody_atlas_md_valid"])
+            self.assertEqual(report["metrics"]["transition_transcripts_scanned"], 585)
+            self.assertEqual(report["metrics"]["transition_corpora_covered"], 18)
+            self.assertEqual(report["metrics"]["transition_arenas_covered"], 6)
+            self.assertEqual(report["metrics"]["transition_examples_total"], 4)
+            self.assertEqual(report["metrics"]["transition_examples_verified"], 4)
+            self.assertEqual(report["metrics"]["transition_examples_failed"], 0)
+            self.assertEqual(report["metrics"]["transition_examples_integrity_rate"], 1.0)
+            self.assertTrue(report["metrics"]["transition_atlas_md_valid"])
 
             # Verify --write-report writes valid JSON & MD to TemporaryDirectory
             json_out = Path(tmp) / "out" / "benchmark.json"
@@ -435,9 +543,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(written["passed"])
             self.assertEqual(written["metrics"]["verbatim_integrity_rate"], 1.0)
             self.assertEqual(written["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(written["metrics"]["transition_examples_integrity_rate"], 1.0)
             md_text = md_out.read_text(encoding="utf-8")
             self.assertIn("Cross-Repo Benchmark", md_text)
-            self.assertIn("8 Fail-Closed Benchmark Gates", md_text)
+            self.assertIn("9 Fail-Closed Benchmark Gates", md_text)
             self.assertIn("100.00%", md_text)
 
     def test_tampered_quote_fails_closed(self):
@@ -657,35 +766,39 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 f"Expected Senate shrg error, got: {report['errors']}",
             )
 
-    def test_schema_22_and_sw_v13_drift_fails_closed(self):
+    def test_schema_23_and_sw_v14_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.1"
+            studio["schema_version"] = "2.2"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "studio-data.js").write_text(
-                'window.STUDIO_DATA = {"schema_version": "2.1"};\n', encoding="utf-8"
+                'window.STUDIO_DATA = {"schema_version": "2.2"};\n', encoding="utf-8"
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v12";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v13";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )
-            (fake_atlas / "site" / "mastery-tracker.js").unlink()
+            (fake_atlas / "site" / "teleprompter-coach.js").unlink()
+            (fake_atlas / "site" / "workbook.html").unlink()
 
             report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
             self.assertFalse(report["passed"])
-            self.assertFalse(report["gates"]["schema_22_sw_v13_lockstep"]["passed"])
-            self.assertFalse(report["metrics"]["schema_22_sw_v13_lockstep"])
-            self.assertTrue(any("schema_version '2.2'" in err for err in report["errors"]))
+            self.assertFalse(report["gates"]["schema_23_sw_v14_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_23_sw_v14_lockstep"])
+            self.assertFalse(report["metrics"]["workbook_html_present"])
+            self.assertTrue(any("schema_version '2.3'" in err for err in report["errors"]))
             self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
-            self.assertTrue(any("speaking-practice-studio-v13" in err for err in report["errors"]))
-            self.assertTrue(any("mastery-tracker.js" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v14" in err for err in report["errors"]))
+            self.assertTrue(any("teleprompter-coach.js" in err for err in report["errors"]))
+            self.assertTrue(any("workbook.html" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing Studio module" in err for err in report["errors"]))
+            self.assertTrue(any("PRECACHE_URLS missing workbook page" in err for err in report["errors"]))
 
     def test_prosody_timing_atlas_gate8_failures_fail_closed(self):
         # Case A: Missing prosody-timing-atlas.json and prosody-timing-atlas.md
@@ -733,7 +846,57 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 any("transcript-backed-concrete-speaking-approaches.md" in err for err in report["errors"])
             )
 
-    def test_campaign5_studio_blocks_epistemic_drift_fails_closed(self):
+    def test_transition_atlas_gate9_failures_fail_closed(self):
+        # Case A: Missing transition-escalation-atlas.json and .md
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "transition-escalation-atlas.json").unlink()
+            (fake_atlas / "analysis" / "transition-escalation-atlas.md").unlink()
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["transition_escalation_atlas"]["passed"])
+            self.assertFalse(report["metrics"]["transition_atlas_md_valid"])
+            self.assertTrue(any("transition-escalation-atlas.json" in err for err in report["errors"]))
+            self.assertTrue(any("transition-escalation-atlas.md" in err for err in report["errors"]))
+
+        # Case B: Bad Markov row sum, tampered quote_from & quote_to, non-provisional example, promoted_jobs=1, bad md ref
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            tr_path = fake_atlas / "analysis" / "transition-escalation-atlas.json"
+            tr = json.loads(tr_path.read_text(encoding="utf-8"))
+            tr["epistemic_status"] = "validated"
+            tr["promoted_jobs"] = 1
+            tr["global_matrix"]["contrast_reframe"]["transitions"]["question_hook"]["prob"] = 0.85
+            tr["verified_examples"][0]["quote_from"] = "Fabricated quote_from not in transcript."
+            tr["verified_examples"][1]["quote_to"] = "Fabricated quote_to not in transcript."
+            tr["verified_examples"][2]["epistemic_status"] = "validated"
+            tr_path.write_text(json.dumps(tr), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "transition-escalation-atlas.md").write_text(
+                "# Transition Atlas missing canonical reference\n",
+                encoding="utf-8",
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["transition_escalation_atlas"]["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertEqual(report["promoted_jobs"], 1)
+            self.assertEqual(report["metrics"]["transition_examples_failed"], 2)
+            self.assertLess(report["metrics"]["transition_examples_integrity_rate"], 1.0)
+            self.assertFalse(report["metrics"]["transition_atlas_md_valid"])
+            self.assertTrue(any("Markov row 'contrast_reframe'" in err for err in report["errors"]))
+            self.assertTrue(any("quote_from failed verbatim verification" in err for err in report["errors"]))
+            self.assertTrue(any("quote_to failed verbatim verification" in err for err in report["errors"]))
+            self.assertTrue(any("non-provisional verified_examples" in err for err in report["errors"]))
+            self.assertTrue(
+                any("transcript-backed-concrete-speaking-approaches.md" in err for err in report["errors"])
+            )
+
+    def test_campaign5_and_campaign6_studio_blocks_epistemic_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
@@ -743,6 +906,9 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             studio["prosody_timing_atlas"]["epistemic_status"] = "validated"
             studio["red_team_coach"]["promoted_jobs"] = 1
             studio["mastery_tracker"]["promoted_jobs"] = False
+            studio["transition_escalation_atlas"]["epistemic_status"] = "validated"
+            studio["teleprompter_coach"]["promoted_jobs"] = 1
+            studio["field_workbook"]["promoted_jobs"] = False
             studio_json_text = json.dumps(studio)
             studio_path.write_text(studio_json_text, encoding="utf-8")
             (fake_atlas / "site" / "studio-data.js").write_text(
@@ -755,6 +921,9 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(any("prosody_timing_atlas.epistemic_status" in err for err in report["errors"]))
             self.assertTrue(any("red_team_coach.promoted_jobs" in err for err in report["errors"]))
             self.assertTrue(any("mastery_tracker.promoted_jobs" in err for err in report["errors"]))
+            self.assertTrue(any("transition_escalation_atlas.epistemic_status" in err for err in report["errors"]))
+            self.assertTrue(any("teleprompter_coach.promoted_jobs" in err for err in report["errors"]))
+            self.assertTrue(any("field_workbook.promoted_jobs" in err for err in report["errors"]))
 
     def test_war_room_or_masterclass_epistemic_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -795,10 +964,11 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report_skip = run_benchmark(ROOT, missing_path, require_sibling=False)
         self.assertTrue(report_skip["passed"])
         self.assertTrue(report_skip["skipped_sibling"])
-        self.assertEqual(len(report_skip["gates"]), 8)
+        self.assertEqual(len(report_skip["gates"]), 9)
         self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
-        self.assertTrue(report_skip["gates"]["schema_22_sw_v13_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_23_sw_v14_lockstep"]["skipped"])
         self.assertTrue(report_skip["gates"]["prosody_timing_atlas"]["skipped"])
+        self.assertTrue(report_skip["gates"]["transition_escalation_atlas"]["skipped"])
 
         report_req = run_benchmark(ROOT, missing_path, require_sibling=True)
         self.assertFalse(report_req["passed"])
@@ -841,18 +1011,118 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report = run_benchmark(ROOT, atlas_root, require_sibling=True)
         self.assertEqual(report["errors"], [], f"Live benchmark errors: {report['errors']}")
         self.assertTrue(report["passed"])
-        self.assertEqual(len(report["gates"]), 8)
+        self.assertEqual(len(report["gates"]), 9)
         self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
         self.assertEqual(report["metrics"]["masterclasses_count"], 8)
         self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
-        self.assertTrue(report["metrics"]["schema_22_sw_v13_lockstep"])
+        self.assertTrue(report["metrics"]["workbook_html_present"])
+        self.assertTrue(report["metrics"]["schema_23_sw_v14_lockstep"])
         self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
         self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
         self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
         self.assertTrue(report["metrics"]["prosody_atlas_md_valid"])
+        self.assertEqual(report["metrics"]["transition_transcripts_scanned"], 585)
+        self.assertEqual(report["metrics"]["transition_corpora_covered"], 18)
+        self.assertEqual(report["metrics"]["transition_arenas_covered"], 6)
+        self.assertEqual(report["metrics"]["transition_examples_failed"], 0)
+        self.assertEqual(report["metrics"]["transition_examples_integrity_rate"], 1.0)
+        self.assertTrue(report["metrics"]["transition_atlas_md_valid"])
         self.assertEqual(report["metrics"]["corpora_covered"], 18)
         self.assertEqual(report["metrics"]["arenas_covered"], len(CANONICAL_ARENAS))
         self.assertEqual(report["metrics"]["promoted_jobs"], 0)
+
+    def test_studio_data_forbidden_acoustic_score_keys_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+
+            studio_path = fake_atlas / "site" / "studio-data.json"
+            studio = json.loads(studio_path.read_text(encoding="utf-8"))
+            studio["prosody_timing_atlas"]["confidence_score"] = 0.92
+            studio["teleprompter_coach"]["charisma_score"] = 95.0
+            studio_json_text = json.dumps(studio)
+            studio_path.write_text(studio_json_text, encoding="utf-8")
+            (fake_atlas / "site" / "studio-data.js").write_text(
+                f"window.STUDIO_DATA = {studio_json_text};\n", encoding="utf-8"
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["cross_repo_contracts"]["passed"])
+            self.assertFalse(report["gates"]["prosody_timing_atlas"]["passed"])
+            self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 2)
+            self.assertTrue(
+                any(
+                    "studio-data.json contains forbidden pseudo-acoustic score keys" in err
+                    and "confidence_score" in err
+                    and "charisma_score" in err
+                    for err in report["errors"]
+                ),
+                f"Expected studio-data.json forbidden acoustic keys error, got: {report['errors']}",
+            )
+
+    def test_boolean_false_promoted_jobs_and_promotion_ready_count_fail_closed(self):
+        # Case A: speaker-archetypes.json, studio-data.json, promotion-status.json with promoted_jobs=False
+        for label, rel_path, mutator in (
+            (
+                "studio_data",
+                Path("site") / "studio-data.json",
+                lambda d: d["counts"].__setitem__("promoted_jobs", False),
+            ),
+            (
+                "promotion_status",
+                Path("analysis") / "promotion-status.json",
+                lambda d: d["summary"].__setitem__("promoted_jobs", False),
+            ),
+            (
+                "speaker_archetypes",
+                Path("analysis") / "speaker-archetypes.json",
+                lambda d: d.__setitem__("promoted_jobs", False),
+            ),
+        ):
+            with self.subTest(target=label):
+                with tempfile.TemporaryDirectory() as tmp:
+                    fake_atlas = Path(tmp) / "atlas"
+                    _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+                    target_path = fake_atlas / rel_path
+                    data = json.loads(target_path.read_text(encoding="utf-8"))
+                    mutator(data)
+                    target_path.write_text(json.dumps(data), encoding="utf-8")
+
+                    report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+                    self.assertFalse(report["passed"], f"Expected failure for {label}=False")
+                    self.assertFalse(report["gates"]["cross_repo_contracts"]["passed"])
+                    self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+
+        # Case B: Repo 2 communication-job-promotion-readiness.json with promotion_ready_count=False
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_repo2 = Path(tmp) / "repo2"
+            (fake_repo2 / "research").mkdir(parents=True, exist_ok=True)
+            for fname in (
+                "shared-lesson-cards.json",
+                "communication-job-mobile-lessons.json",
+            ):
+                (fake_repo2 / "research" / fname).write_text(
+                    (ROOT / "research" / fname).read_text(encoding="utf-8"),
+                    encoding="utf-8",
+                )
+            readiness = json.loads(
+                (ROOT / "research" / "communication-job-promotion-readiness.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            readiness["promotion_ready_count"] = False
+            (fake_repo2 / "research" / "communication-job-promotion-readiness.json").write_text(
+                json.dumps(readiness), encoding="utf-8"
+            )
+
+            report = run_benchmark(fake_repo2, Path(tmp) / "nonexistent", require_sibling=False)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["repo2_self_contained"]["passed"])
+            self.assertTrue(
+                any("promotion_ready_count == 0" in err for err in report["errors"]),
+                f"Expected promotion_ready_count bool error, got: {report['errors']}",
+            )
 
 
 if __name__ == "__main__":

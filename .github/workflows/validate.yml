@@ -26,6 +26,7 @@ jobs:
           python3 scripts/validate_cross_repo_contracts.py
           python3 scripts/run_cross_repo_benchmark.py
           python3 scripts/run_pilot_cycle.py
+          python3 scripts/validate_pilot_submission.py --self-check
       - name: Run isolated media and vertical-slice tests
         run: |
           python3 -m unittest \
@@ -35,5 +36,6 @@ jobs:
             tests/test_cross_repo_contracts.py \
             tests/test_cross_repo_benchmark.py \
             tests/test_aggregate_pilot_cohort.py \
-            tests/test_run_pilot_cycle.py
+            tests/test_run_pilot_cycle.py \
+            tests/test_validate_pilot_submission.py
           git diff --exit-code

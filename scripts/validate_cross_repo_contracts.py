@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Campaign 5 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
+"""Validate Campaign 6 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
 
 from __future__ import annotations
 
@@ -10,11 +10,18 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_STUDIO_SCHEMA_VERSION = "2.2"
-EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v13"
+EXPECTED_STUDIO_SCHEMA_VERSION = "2.3"
+EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v14"
 REQUIRED_STUDIO_MODULES: tuple[str, ...] = (
     "red-team-coach.js",
     "mastery-tracker.js",
+    "teleprompter-coach.js",
+)
+REQUIRED_WORKBOOK_PAGE = "workbook.html"
+CAMPAIGN6_STUDIO_BLOCKS: tuple[str, ...] = (
+    "transition_escalation_atlas",
+    "teleprompter_coach",
+    "field_workbook",
 )
 REQUIRED_TIMESTAMPED_ARENAS: tuple[str, ...] = (
     "courtroom_cross_exam",
@@ -32,6 +39,10 @@ FORBIDDEN_ACOUSTIC_SCORE_KEYS: tuple[str, ...] = (
 EXPECTED_MIN_OYEZ_TRANSCRIPTS = 25
 EXPECTED_MIN_YOUTUBE_TRANSCRIPTS = 480
 EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS = 505
+EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS = 585
+EXPECTED_TRANSITION_ATLAS_ARENAS = 6
+EXPECTED_TRANSITION_ATLAS_CORPORA = 18
+MARKOV_ROW_SUM_TOLERANCE = 1e-2
 
 SW_CACHE_NAME_RE = re.compile(r'CACHE_NAME\s*=\s*["\']([^"\']+)["\']')
 SW_PRECACHE_BLOCK_RE = re.compile(r"PRECACHE_URLS\s*=\s*\[(.*?)\]", re.DOTALL)
@@ -107,9 +118,10 @@ def validate_repo2(repo2_root: Path = ROOT) -> tuple[list[str], set[str]]:
         errors.append(f"missing Repo 2 promotion readiness: {readiness_path}")
     else:
         readiness = _load_json(readiness_path)
-        if readiness.get("promotion_ready_count") != 0:
+        promo_ready_count = readiness.get("promotion_ready_count")
+        if isinstance(promo_ready_count, bool) or promo_ready_count != 0:
             errors.append(
-                f"communication-job-promotion-readiness.json expected promotion_ready_count == 0, found {readiness.get('promotion_ready_count')}"
+                f"communication-job-promotion-readiness.json expected promotion_ready_count == 0, found {promo_ready_count!r}"
             )
         readiness_cards = readiness.get("cards", [])
         readiness_ids = {c.get("canonical_job") for c in readiness_cards if c.get("canonical_job")}
@@ -175,9 +187,10 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             errors.append(
                 f"Repo 1 studio-data.json expected evidence_search_excerpts >= 300, found {counts.get('evidence_search_excerpts')}"
             )
-        if counts.get("promoted_jobs") != 0:
+        studio_promoted = counts.get("promoted_jobs")
+        if isinstance(studio_promoted, bool) or studio_promoted != 0:
             errors.append(
-                f"Repo 1 studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}"
+                f"Repo 1 studio-data.json expected promoted_jobs == 0, found {studio_promoted!r}"
             )
         studio_jobs = studio.get("communication_jobs", [])
         studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
@@ -193,19 +206,49 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             errors.append(
                 "canonical_job IDs mismatch between Repo 2 shared-lesson-cards.json and Repo 1 studio-data.json"
             )
+        for c6_key in CAMPAIGN6_STUDIO_BLOCKS:
+            c6_obj = studio.get(c6_key)
+            if not isinstance(c6_obj, dict):
+                errors.append(
+                    f"Repo 1 studio-data.json missing required Campaign 6 block '{c6_key}'"
+                )
+            else:
+                if c6_obj.get("epistemic_status") != "provisional":
+                    errors.append(
+                        f"Repo 1 studio-data.json {c6_key}.epistemic_status expected 'provisional', "
+                        f"found {c6_obj.get('epistemic_status')!r}"
+                    )
+                c6_promoted = c6_obj.get("promoted_jobs")
+                if isinstance(c6_promoted, bool) or c6_promoted != 0:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c6_key}.promoted_jobs expected 0, found {c6_promoted!r}"
+                    )
+                c6_total = c6_obj.get("total_jobs")
+                if isinstance(c6_total, bool) or c6_total != 18:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c6_key}.total_jobs expected 18, found {c6_total!r}"
+                    )
+        studio_forbidden_hits = find_forbidden_acoustic_keys(studio)
+        if studio_forbidden_hits:
+            errors.append(
+                "Repo 1 studio-data.json contains forbidden pseudo-acoustic score keys: "
+                f"{studio_forbidden_hits}"
+            )
 
     if not promo_status_path.is_file():
         errors.append(f"missing Repo 1 promotion-status.json: {promo_status_path}")
     else:
         promo = _load_json(promo_status_path)
         summary = promo.get("summary", {})
-        if summary.get("total_jobs") != 18:
+        promo_total = summary.get("total_jobs")
+        if isinstance(promo_total, bool) or promo_total != 18:
             errors.append(
-                f"Repo 1 promotion-status.json expected total_jobs == 18, found {summary.get('total_jobs')}"
+                f"Repo 1 promotion-status.json expected total_jobs == 18, found {promo_total!r}"
             )
-        if summary.get("promoted_jobs") != 0:
+        promo_promoted = summary.get("promoted_jobs")
+        if isinstance(promo_promoted, bool) or promo_promoted != 0:
             errors.append(
-                f"Repo 1 promotion-status.json expected promoted_jobs == 0, found {summary.get('promoted_jobs')}"
+                f"Repo 1 promotion-status.json expected promoted_jobs == 0, found {promo_promoted!r}"
             )
         promo_jobs = promo.get("jobs", [])
         promo_ids = {j.get("canonical_job") for j in promo_jobs if j.get("canonical_job")}
@@ -230,9 +273,10 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             errors.append(
                 f"Repo 1 speaker-archetypes.json expected epistemic_status == 'provisional', found {arch.get('epistemic_status')!r}"
             )
-        if arch.get("promoted_jobs") != 0:
+        arch_promoted = arch.get("promoted_jobs")
+        if isinstance(arch_promoted, bool) or arch_promoted != 0:
             errors.append(
-                f"Repo 1 speaker-archetypes.json expected promoted_jobs == 0, found {arch.get('promoted_jobs')}"
+                f"Repo 1 speaker-archetypes.json expected promoted_jobs == 0, found {arch_promoted!r}"
             )
         totals = arch.get("totals", {})
         if (totals.get("primary_transcripts") or 0) < 100:
@@ -294,8 +338,14 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                 )
 
     funnel_pages = [
-        (atlas_root / "site" / "index.html", ("studio.html", "pilot-kit.html", "speaking-practice.html")),
-        (atlas_root / "site" / "studio.html", ("index.html", "pilot-kit.html")),
+        (
+            atlas_root / "site" / "index.html",
+            ("studio.html", "pilot-kit.html", "speaking-practice.html", REQUIRED_WORKBOOK_PAGE),
+        ),
+        (
+            atlas_root / "site" / "studio.html",
+            ("index.html", "pilot-kit.html", REQUIRED_WORKBOOK_PAGE),
+        ),
         (atlas_root / "site" / "pilot-kit.html", ("index.html", "studio.html")),
     ]
     studio_html_text: str | None = None
@@ -310,7 +360,22 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                 if href not in html_text:
                     errors.append(f"Repo 1 onboarding link '{href}' missing in {page_path.name}")
 
-    # Validate Campaign 5 Studio modules on disk and referenced in site/studio.html
+    # Validate Campaign 6 standalone Offline Field Workbook (site/workbook.html)
+    workbook_path = atlas_root / "site" / REQUIRED_WORKBOOK_PAGE
+    if not workbook_path.is_file():
+        errors.append(f"missing Repo 1 offline field workbook: {workbook_path}")
+    else:
+        workbook_html = workbook_path.read_text(encoding="utf-8")
+        if "@media print" not in workbook_html:
+            errors.append(
+                f"Repo 1 site/{REQUIRED_WORKBOOK_PAGE} missing '@media print' print-ready layout"
+            )
+        if "provisional" not in workbook_html.lower():
+            errors.append(
+                f"Repo 1 site/{REQUIRED_WORKBOOK_PAGE} missing provisional epistemic notice"
+            )
+
+    # Validate Campaign 5 & 6 Studio modules on disk and referenced in site/studio.html
     for module_name in REQUIRED_STUDIO_MODULES:
         module_path = atlas_root / "site" / module_name
         if not module_path.is_file():
@@ -337,6 +402,13 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                     errors.append(
                         f"Repo 1 site/sw.js PRECACHE_URLS missing Studio module './{module_name}'"
                     )
+            if (
+                f"./{REQUIRED_WORKBOOK_PAGE}" not in precache_urls
+                and REQUIRED_WORKBOOK_PAGE not in precache_urls
+            ):
+                errors.append(
+                    f"Repo 1 site/sw.js PRECACHE_URLS missing workbook page './{REQUIRED_WORKBOOK_PAGE}'"
+                )
 
     # Validate Campaign 5 analysis/prosody-timing-atlas.json
     prosody_path = atlas_root / "analysis" / "prosody-timing-atlas.json"
@@ -432,6 +504,174 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                     f"{forbidden_hits}"
                 )
 
+    # Validate Campaign 6 analysis/transition-escalation-atlas.{json,md}
+    transition_md_path = atlas_root / "analysis" / "transition-escalation-atlas.md"
+    if not transition_md_path.is_file():
+        errors.append(f"missing Repo 1 transition-escalation-atlas.md: {transition_md_path}")
+    else:
+        tr_md_text = transition_md_path.read_text(encoding="utf-8")
+        if "transcript-backed-concrete-speaking-approaches.md" not in tr_md_text:
+            errors.append(
+                "Repo 1 analysis/transition-escalation-atlas.md must reference "
+                "'transcript-backed-concrete-speaking-approaches.md'"
+            )
+
+    transition_json_path = atlas_root / "analysis" / "transition-escalation-atlas.json"
+    if not transition_json_path.is_file():
+        errors.append(f"missing Repo 1 transition-escalation-atlas.json: {transition_json_path}")
+    else:
+        try:
+            transition = _load_json(transition_json_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Repo 1 transition-escalation-atlas.json invalid JSON: {exc}")
+            transition = None
+
+        if transition is not None and not isinstance(transition, dict):
+            errors.append("Repo 1 transition-escalation-atlas.json top-level JSON must be an object")
+        elif isinstance(transition, dict):
+            if transition.get("epistemic_status") != "provisional":
+                errors.append(
+                    "Repo 1 transition-escalation-atlas.json expected epistemic_status == 'provisional', "
+                    f"found {transition.get('epistemic_status')!r}"
+                )
+            t_promoted = transition.get("promoted_jobs")
+            if isinstance(t_promoted, bool) or t_promoted != 0:
+                errors.append(
+                    f"Repo 1 transition-escalation-atlas.json expected promoted_jobs == 0, found {t_promoted!r}"
+                )
+            t_total_jobs = transition.get("total_jobs")
+            if isinstance(t_total_jobs, bool) or t_total_jobs != 18:
+                errors.append(
+                    f"Repo 1 transition-escalation-atlas.json expected total_jobs == 18, found {t_total_jobs!r}"
+                )
+
+            t_totals = transition.get("totals")
+            if not isinstance(t_totals, dict):
+                errors.append("Repo 1 transition-escalation-atlas.json missing 'totals' object")
+            else:
+                t_scanned = t_totals.get("transcripts_scanned")
+                if (
+                    isinstance(t_scanned, bool)
+                    or not isinstance(t_scanned, int)
+                    or t_scanned != EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS
+                ):
+                    errors.append(
+                        f"Repo 1 transition-escalation-atlas.json expected totals.transcripts_scanned == "
+                        f"{EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS}, found {t_scanned!r}"
+                    )
+                t_arenas = t_totals.get("arenas_covered")
+                if (
+                    isinstance(t_arenas, bool)
+                    or not isinstance(t_arenas, int)
+                    or t_arenas != EXPECTED_TRANSITION_ATLAS_ARENAS
+                ):
+                    errors.append(
+                        f"Repo 1 transition-escalation-atlas.json expected totals.arenas_covered == "
+                        f"{EXPECTED_TRANSITION_ATLAS_ARENAS}, found {t_arenas!r}"
+                    )
+                t_corpora = t_totals.get("corpora_covered")
+                if (
+                    isinstance(t_corpora, bool)
+                    or not isinstance(t_corpora, int)
+                    or t_corpora != EXPECTED_TRANSITION_ATLAS_CORPORA
+                ):
+                    errors.append(
+                        f"Repo 1 transition-escalation-atlas.json expected totals.corpora_covered == "
+                        f"{EXPECTED_TRANSITION_ATLAS_CORPORA}, found {t_corpora!r}"
+                    )
+                t_ratio = t_totals.get("disk_verified_ratio")
+                if (
+                    isinstance(t_ratio, bool)
+                    or not isinstance(t_ratio, (int, float))
+                    or float(t_ratio) != 1.0
+                ):
+                    errors.append(
+                        "Repo 1 transition-escalation-atlas.json expected totals.disk_verified_ratio == 1.0, "
+                        f"found {t_ratio!r}"
+                    )
+
+            g_matrix = transition.get("global_matrix")
+            if not isinstance(g_matrix, dict) or not g_matrix:
+                errors.append(
+                    "Repo 1 transition-escalation-atlas.json missing non-empty 'global_matrix' object"
+                )
+            else:
+                for from_move, row in g_matrix.items():
+                    if not isinstance(row, dict):
+                        errors.append(
+                            f"Repo 1 transition-escalation-atlas.json global_matrix[{from_move!r}] must be an object"
+                        )
+                        continue
+                    outgoing_total = row.get("outgoing_total")
+                    transitions_map = row.get("transitions")
+                    if (
+                        isinstance(outgoing_total, bool)
+                        or not isinstance(outgoing_total, int)
+                        or outgoing_total < 0
+                    ):
+                        errors.append(
+                            f"Repo 1 transition-escalation-atlas.json global_matrix[{from_move!r}].outgoing_total "
+                            f"must be a non-negative int, found {outgoing_total!r}"
+                        )
+                        continue
+                    if not isinstance(transitions_map, dict):
+                        errors.append(
+                            f"Repo 1 transition-escalation-atlas.json global_matrix[{from_move!r}].transitions "
+                            "must be an object"
+                        )
+                        continue
+                    row_prob_sum = 0.0
+                    row_valid = True
+                    for to_move, cell in transitions_map.items():
+                        if not isinstance(cell, dict):
+                            errors.append(
+                                f"Repo 1 transition-escalation-atlas.json global_matrix[{from_move!r}][{to_move!r}] "
+                                "must be an object"
+                            )
+                            row_valid = False
+                            continue
+                        prob = cell.get("prob")
+                        if (
+                            isinstance(prob, bool)
+                            or not isinstance(prob, (int, float))
+                            or not (0.0 <= float(prob) <= 1.0)
+                        ):
+                            errors.append(
+                                f"Repo 1 transition-escalation-atlas.json Markov prob out of [0, 1] for "
+                                f"{from_move} -> {to_move}: {prob!r}"
+                            )
+                            row_valid = False
+                        else:
+                            row_prob_sum += float(prob)
+                    if row_valid and outgoing_total > 0 and abs(row_prob_sum - 1.0) > MARKOV_ROW_SUM_TOLERANCE:
+                        errors.append(
+                            f"Repo 1 transition-escalation-atlas.json Markov row '{from_move}' probabilities "
+                            f"sum to {row_prob_sum:.4f} (expected 1.0 +/- {MARKOV_ROW_SUM_TOLERANCE})"
+                        )
+
+            v_examples = transition.get("verified_examples")
+            if not isinstance(v_examples, list) or not v_examples:
+                errors.append(
+                    "Repo 1 transition-escalation-atlas.json expected non-empty 'verified_examples' list"
+                )
+            else:
+                non_prov_examples = [
+                    ex.get("id") or f"index_{idx}"
+                    for idx, ex in enumerate(v_examples)
+                    if not isinstance(ex, dict)
+                    or (
+                        ex.get("epistemic_status")
+                        if ex.get("epistemic_status") is not None
+                        else ex.get("status")
+                    )
+                    != "provisional"
+                ]
+                if non_prov_examples:
+                    errors.append(
+                        "Repo 1 transition-escalation-atlas.json verified_examples must keep all entries "
+                        f"strictly provisional; found non-provisional: {non_prov_examples[:10]}"
+                    )
+
     return errors
 
 
@@ -465,11 +705,12 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.2, SW v13, "
-            "Studio modules (red-team-coach.js, mastery-tracker.js), prosody-timing-atlas.json "
-            "(>=505 timestamped transcripts, 4 provisional arenas, zero fake score keys), "
-            ">=100 primary transcripts, >=300 evidence search excerpts, 8 provisional speaker archetypes, "
-            "8 provisional masterclasses, and onboarding funnel links verified across both repos"
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.3, SW v14, "
+            "Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), "
+            "workbook.html, prosody-timing-atlas.json (>=505 timestamped transcripts, 4 provisional arenas, "
+            "zero fake score keys), transition-escalation-atlas.json (585 transcripts, 18 corpora, 6 arenas, "
+            "100% disk-verified provisional examples), >=100 primary transcripts, >=300 evidence search excerpts, "
+            "8 provisional speaker archetypes, 8 provisional masterclasses, and onboarding funnel links verified across both repos"
         )
     return 0
 
