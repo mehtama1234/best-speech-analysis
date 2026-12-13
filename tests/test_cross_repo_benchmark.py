@@ -215,7 +215,7 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
-    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html & Service Worker v14
+    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html & Service Worker v15
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./pilot-kit.html"></a>'
         '<a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
@@ -247,7 +247,7 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         "window.TeleprompterCoach = {};\n", encoding="utf-8"
     )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v14";\n'
+        'const CACHE_NAME = "speaking-practice-studio-v15";\n'
         'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
         '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
@@ -507,7 +507,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(report["metrics"]["masterclass_beats_failed"], 0)
             self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
             self.assertTrue(report["metrics"]["workbook_html_present"])
-            self.assertTrue(report["metrics"]["schema_23_sw_v14_lockstep"])
+            self.assertTrue(report["metrics"]["schema_23_sw_v15_lockstep"])
             self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
             self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
             self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
@@ -766,7 +766,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 f"Expected Senate shrg error, got: {report['errors']}",
             )
 
-    def test_schema_23_and_sw_v14_drift_fails_closed(self):
+    def test_schema_23_and_sw_v15_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
@@ -789,12 +789,12 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
 
             report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
             self.assertFalse(report["passed"])
-            self.assertFalse(report["gates"]["schema_23_sw_v14_lockstep"]["passed"])
-            self.assertFalse(report["metrics"]["schema_23_sw_v14_lockstep"])
+            self.assertFalse(report["gates"]["schema_23_sw_v15_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_23_sw_v15_lockstep"])
             self.assertFalse(report["metrics"]["workbook_html_present"])
             self.assertTrue(any("schema_version '2.3'" in err for err in report["errors"]))
             self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
-            self.assertTrue(any("speaking-practice-studio-v14" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v15" in err for err in report["errors"]))
             self.assertTrue(any("teleprompter-coach.js" in err for err in report["errors"]))
             self.assertTrue(any("workbook.html" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing Studio module" in err for err in report["errors"]))
@@ -966,7 +966,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         self.assertTrue(report_skip["skipped_sibling"])
         self.assertEqual(len(report_skip["gates"]), 9)
         self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
-        self.assertTrue(report_skip["gates"]["schema_23_sw_v14_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_23_sw_v15_lockstep"]["skipped"])
         self.assertTrue(report_skip["gates"]["prosody_timing_atlas"]["skipped"])
         self.assertTrue(report_skip["gates"]["transition_escalation_atlas"]["skipped"])
 
@@ -1016,7 +1016,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["masterclasses_count"], 8)
         self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
         self.assertTrue(report["metrics"]["workbook_html_present"])
-        self.assertTrue(report["metrics"]["schema_23_sw_v14_lockstep"])
+        self.assertTrue(report["metrics"]["schema_23_sw_v15_lockstep"])
         self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
         self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
         self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
