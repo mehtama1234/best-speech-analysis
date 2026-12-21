@@ -8,7 +8,7 @@ Verifies 9 fail-closed gates:
 4. 18-corpus & 6-arena balance plus Repo 1 585-transcript disk inventory (480 YouTube + 105 primary portals).
 5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker, transition atlas, teleprompter coach, field workbook).
 6. 100% verbatim integrity and exact 4-portal balance (2 each, Senate shrg check) on all 8 primary-source masterclasses.
-7. Schema 2.3 + Service Worker v14 lockstep across studio-data.json, studio-data.js, sw.js (including precache), Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), and site/workbook.html.
+7. Schema 2.3 + Service Worker v15 lockstep across studio-data.json, studio-data.js, sw.js (including precache), Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), and site/workbook.html.
 8. Prosody & Turn-Timing Atlas integrity (analysis/prosody-timing-atlas.{json,md}: provisional, 0/18 promoted, 25 Oyez + 480 YouTube = 505 timestamped, 4 timestamped canonical arenas with numeric bands, explicit untimed_portals, zero forbidden fake score keys).
 9. Cross-Arena Move-Transition & Escalation Atlas integrity (analysis/transition-escalation-atlas.{json,md}: provisional, 0/18 promoted, 585 transcripts / 18 corpora / 6 arenas, valid Markov row probabilities summing to 1.0, 100% disk-verified quote_from and quote_to verbatim examples).
 
@@ -110,7 +110,7 @@ DEFAULT_MD_OUT = ROOT / "writeups" / "cross-repo-benchmark.md"
 CLAIM_BOUNDARY = (
     "Provisional 9-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, "
     "8 primary-source masterclasses, and cross-arena move-transition examples (585 transcripts, 18 corpora, "
-    "6 arenas, valid Markov matrices), 18-corpus / 6-arena balance, schema 2.3 / SW v14 + Studio modules "
+    "6 arenas, valid Markov matrices), 18-corpus / 6-arena balance, schema 2.3 / SW v15 + Studio modules "
     "(red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html lockstep, "
     "prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma "
     "scores), and 0/18 promoted communication jobs across best-speech-analysis and "
@@ -603,7 +603,7 @@ def _validate_masterclasses_gate(
 
 
 def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], dict[str, Any]]:
-    """Gate 7: Verify Studio schema 2.3, SW v14 (+ precache), Studio modules, and workbook.html lockstep."""
+    """Gate 7: Verify Studio schema 2.3, SW v15 (+ precache), Studio modules, and workbook.html lockstep."""
     gate7_errors: list[str] = []
     studio_schema_version: Any = None
     sw_cache_name: str | None = None
@@ -697,7 +697,7 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             "sw_cache_name": sw_cache_name,
             "studio_modules_present": studio_modules_present,
             "workbook_html_present": workbook_html_present,
-            "schema_23_sw_v14_lockstep": len(gate7_errors) == 0,
+            "schema_23_sw_v15_lockstep": len(gate7_errors) == 0,
         },
     )
 
@@ -1340,7 +1340,7 @@ def run_benchmark(
                 "arena_and_corpus_balance": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "epistemic_guardrail": {"passed": len(gate1_errors) == 0 and not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "masterclass_verbatim_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
-                "schema_23_sw_v14_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "schema_23_sw_v15_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "prosody_timing_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "transition_escalation_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
             },
@@ -1370,7 +1370,7 @@ def run_benchmark(
                 "sw_cache_name": None,
                 "studio_modules_present": [],
                 "workbook_html_present": None,
-                "schema_23_sw_v14_lockstep": None,
+                "schema_23_sw_v15_lockstep": None,
                 "prosody_oyez_transcripts": 0,
                 "prosody_youtube_transcripts": 0,
                 "prosody_timestamped_transcripts": 0,
@@ -1595,7 +1595,7 @@ def run_benchmark(
         raw_cache,
     )
 
-    # Gate 7: Schema 2.3 + Service Worker v14 + Studio modules + workbook.html lockstep
+    # Gate 7: Schema 2.3 + Service Worker v15 + Studio modules + workbook.html lockstep
     gate7_errors, lockstep_metrics = _validate_schema_and_sw_lockstep(resolved_atlas)
 
     # Gate 8: Prosody & Turn-Timing Atlas (analysis/prosody-timing-atlas.{json,md})
@@ -1861,7 +1861,7 @@ def run_benchmark(
             "arena_and_corpus_balance": {"passed": len(gate4_errors) == 0, "error_count": len(gate4_errors)},
             "epistemic_guardrail": {"passed": len(gate5_errors) == 0, "error_count": len(gate5_errors)},
             "masterclass_verbatim_integrity": {"passed": len(gate6_errors) == 0, "error_count": len(gate6_errors)},
-            "schema_23_sw_v14_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
+            "schema_23_sw_v15_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
             "prosody_timing_atlas": {"passed": len(gate8_errors) == 0, "error_count": len(gate8_errors)},
             "transition_escalation_atlas": {"passed": len(gate9_errors) == 0, "error_count": len(gate9_errors)},
         },

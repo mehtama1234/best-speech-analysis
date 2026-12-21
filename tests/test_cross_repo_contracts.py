@@ -222,7 +222,7 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v14";\n'
+        'const CACHE_NAME = "speaking-practice-studio-v15";\n'
         'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
         '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
@@ -327,8 +327,8 @@ class CrossRepoContractsTests(unittest.TestCase):
                 f"Expected schema_version 2.3 failure, got: {errors}",
             )
             self.assertTrue(
-                any("speaking-practice-studio-v14" in e for e in errors),
-                f"Expected SW v14 failure, got: {errors}",
+                any("speaking-practice-studio-v15" in e for e in errors),
+                f"Expected SW v15 failure, got: {errors}",
             )
 
     def test_missing_studio_modules_workbook_and_precache_fails(self):
@@ -349,7 +349,7 @@ class CrossRepoContractsTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v14";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v15";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )

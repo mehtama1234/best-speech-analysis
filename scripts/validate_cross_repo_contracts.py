@@ -11,7 +11,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_STUDIO_SCHEMA_VERSION = "2.3"
-EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v14"
+EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v15"
 REQUIRED_STUDIO_MODULES: tuple[str, ...] = (
     "red-team-coach.js",
     "mastery-tracker.js",
@@ -705,7 +705,7 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.3, SW v14, "
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.3, SW v15, "
             "Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), "
             "workbook.html, prosody-timing-atlas.json (>=505 timestamped transcripts, 4 provisional arenas, "
             "zero fake score keys), transition-escalation-atlas.json (585 transcripts, 18 corpora, 6 arenas, "
