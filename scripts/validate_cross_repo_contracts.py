@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Campaign 8 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
+"""Validate Campaign 9 cross-repo contracts between best-speech-analysis and speaking-humor-and-communication-concepts-research."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_STUDIO_SCHEMA_VERSION = "2.4"
-EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v16"
+EXPECTED_STUDIO_SCHEMA_VERSION = "2.5"
+EXPECTED_SW_CACHE_NAME = "speaking-practice-studio-v17"
 REQUIRED_STUDIO_MODULES: tuple[str, ...] = (
     "red-team-coach.js",
     "mastery-tracker.js",
@@ -19,8 +19,10 @@ REQUIRED_STUDIO_MODULES: tuple[str, ...] = (
 )
 REQUIRED_WORKBOOK_PAGE = "workbook.html"
 REQUIRED_DOMAINS_PAGE = "domains.html"
+REQUIRED_ROLEPLAY_PAGE = "roleplay.html"
 EXPECTED_EVERYDAY_DOMAINS = 4
-EXPECTED_MIN_DOMAINS_SVGS = 4
+EXPECTED_APPLIED_DOMAINS = 4
+EXPECTED_MIN_DOMAINS_SVGS = 8
 CAMPAIGN6_STUDIO_BLOCKS: tuple[str, ...] = (
     "transition_escalation_atlas",
     "teleprompter_coach",
@@ -28,6 +30,9 @@ CAMPAIGN6_STUDIO_BLOCKS: tuple[str, ...] = (
 )
 CAMPAIGN8_STUDIO_BLOCKS: tuple[str, ...] = (
     "everyday_domains_pack",
+)
+CAMPAIGN9_STUDIO_BLOCKS: tuple[str, ...] = (
+    "applied_domains_pack",
 )
 REQUIRED_TIMESTAMPED_ARENAS: tuple[str, ...] = (
     "courtroom_cross_exam",
@@ -267,6 +272,39 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                     errors.append(
                         f"Repo 1 studio-data.json {c8_key}.totals.disk_verified_ratio expected 1.0, found {c8_ratio!r}"
                     )
+        for c9_key in CAMPAIGN9_STUDIO_BLOCKS:
+            c9_obj = studio.get(c9_key)
+            if not isinstance(c9_obj, dict):
+                errors.append(
+                    f"Repo 1 studio-data.json missing required Campaign 9 block '{c9_key}'"
+                )
+            else:
+                if c9_obj.get("epistemic_status") != "provisional":
+                    errors.append(
+                        f"Repo 1 studio-data.json {c9_key}.epistemic_status expected 'provisional', "
+                        f"found {c9_obj.get('epistemic_status')!r}"
+                    )
+                c9_promoted = c9_obj.get("promoted_jobs")
+                if isinstance(c9_promoted, bool) or c9_promoted != 0:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c9_key}.promoted_jobs expected 0, found {c9_promoted!r}"
+                    )
+                c9_total = c9_obj.get("total_jobs")
+                if isinstance(c9_total, bool) or c9_total != 18:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c9_key}.total_jobs expected 18, found {c9_total!r}"
+                    )
+                c9_domains = c9_obj.get("domains")
+                if not isinstance(c9_domains, list) or len(c9_domains) != EXPECTED_APPLIED_DOMAINS:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c9_key}.domains expected {EXPECTED_APPLIED_DOMAINS} domains, "
+                        f"found {len(c9_domains) if isinstance(c9_domains, list) else type(c9_domains).__name__}"
+                    )
+                c9_ratio = (c9_obj.get("totals") or {}).get("disk_verified_ratio") if isinstance(c9_obj.get("totals"), dict) else None
+                if isinstance(c9_ratio, bool) or not isinstance(c9_ratio, (int, float)) or float(c9_ratio) != 1.0:
+                    errors.append(
+                        f"Repo 1 studio-data.json {c9_key}.totals.disk_verified_ratio expected 1.0, found {c9_ratio!r}"
+                    )
         studio_forbidden_hits = find_forbidden_acoustic_keys(studio)
         if studio_forbidden_hits:
             errors.append(
@@ -379,11 +417,11 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
     funnel_pages = [
         (
             atlas_root / "site" / "index.html",
-            ("studio.html", "pilot-kit.html", "speaking-practice.html", REQUIRED_WORKBOOK_PAGE, REQUIRED_DOMAINS_PAGE),
+            ("studio.html", "pilot-kit.html", "speaking-practice.html", REQUIRED_WORKBOOK_PAGE, REQUIRED_DOMAINS_PAGE, REQUIRED_ROLEPLAY_PAGE),
         ),
         (
             atlas_root / "site" / "studio.html",
-            ("index.html", "pilot-kit.html", REQUIRED_WORKBOOK_PAGE, REQUIRED_DOMAINS_PAGE),
+            ("index.html", "pilot-kit.html", REQUIRED_WORKBOOK_PAGE, REQUIRED_DOMAINS_PAGE, REQUIRED_ROLEPLAY_PAGE),
         ),
         (atlas_root / "site" / "pilot-kit.html", ("index.html", "studio.html")),
     ]
@@ -414,7 +452,7 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                 f"Repo 1 site/{REQUIRED_WORKBOOK_PAGE} missing provisional epistemic notice"
             )
 
-    # Validate Campaign 8 standalone Illustrated Domains Showcase (site/domains.html)
+    # Validate Campaign 8 & 9 standalone Illustrated Domains Showcase (site/domains.html)
     domains_page_path = atlas_root / "site" / REQUIRED_DOMAINS_PAGE
     if not domains_page_path.is_file():
         errors.append(f"missing Repo 1 domains showcase page: {domains_page_path}")
@@ -428,6 +466,26 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
         if svg_count < EXPECTED_MIN_DOMAINS_SVGS:
             errors.append(
                 f"Repo 1 site/{REQUIRED_DOMAINS_PAGE} expected >= {EXPECTED_MIN_DOMAINS_SVGS} inline <svg> illustrations, found {svg_count}"
+            )
+
+    # Validate Campaign 9 standalone Live 2-Person Partner Roleplay Mode (site/roleplay.html)
+    roleplay_page_path = atlas_root / "site" / REQUIRED_ROLEPLAY_PAGE
+    if not roleplay_page_path.is_file():
+        errors.append(f"missing Repo 1 partner roleplay page: {roleplay_page_path}")
+    else:
+        roleplay_html = roleplay_page_path.read_text(encoding="utf-8")
+        roleplay_lower = roleplay_html.lower()
+        if "provisional" not in roleplay_lower:
+            errors.append(
+                f"Repo 1 site/{REQUIRED_ROLEPLAY_PAGE} missing provisional epistemic notice"
+            )
+        if "roleplay" not in roleplay_lower:
+            errors.append(
+                f"Repo 1 site/{REQUIRED_ROLEPLAY_PAGE} missing roleplay mode markers"
+            )
+        if "observer" not in roleplay_lower or "scorecard" not in roleplay_lower:
+            errors.append(
+                f"Repo 1 site/{REQUIRED_ROLEPLAY_PAGE} missing observer scorecard markers"
             )
 
     # Validate Campaign 5 & 6 Studio modules on disk and referenced in site/studio.html
@@ -470,6 +528,13 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
             ):
                 errors.append(
                     f"Repo 1 site/sw.js PRECACHE_URLS missing domains page './{REQUIRED_DOMAINS_PAGE}'"
+                )
+            if (
+                f"./{REQUIRED_ROLEPLAY_PAGE}" not in precache_urls
+                and REQUIRED_ROLEPLAY_PAGE not in precache_urls
+            ):
+                errors.append(
+                    f"Repo 1 site/sw.js PRECACHE_URLS missing roleplay page './{REQUIRED_ROLEPLAY_PAGE}'"
                 )
 
     # Validate Campaign 5 analysis/prosody-timing-atlas.json
@@ -811,6 +876,83 @@ def validate_sibling_atlas(atlas_root: Path, repo2_job_ids: set[str]) -> list[st
                     f"{ed_forbidden_hits}"
                 )
 
+    # Validate Campaign 9 analysis/applied-domains-pack.{json,md}
+    applied_md_path = atlas_root / "analysis" / "applied-domains-pack.md"
+    if not applied_md_path.is_file():
+        errors.append(f"missing Repo 1 applied-domains-pack.md: {applied_md_path}")
+    else:
+        ap_md_text = applied_md_path.read_text(encoding="utf-8")
+        if "transcript-backed-concrete-speaking-approaches.md" not in ap_md_text:
+            errors.append(
+                "Repo 1 analysis/applied-domains-pack.md must reference "
+                "'transcript-backed-concrete-speaking-approaches.md'"
+            )
+
+    applied_json_path = atlas_root / "analysis" / "applied-domains-pack.json"
+    if not applied_json_path.is_file():
+        errors.append(f"missing Repo 1 applied-domains-pack.json: {applied_json_path}")
+    else:
+        try:
+            applied = _load_json(applied_json_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Repo 1 applied-domains-pack.json invalid JSON: {exc}")
+            applied = None
+
+        if applied is not None and not isinstance(applied, dict):
+            errors.append("Repo 1 applied-domains-pack.json top-level JSON must be an object")
+        elif isinstance(applied, dict):
+            if applied.get("epistemic_status") != "provisional":
+                errors.append(
+                    "Repo 1 applied-domains-pack.json expected epistemic_status == 'provisional', "
+                    f"found {applied.get('epistemic_status')!r}"
+                )
+            ap_promoted = applied.get("promoted_jobs")
+            if isinstance(ap_promoted, bool) or ap_promoted != 0:
+                errors.append(
+                    f"Repo 1 applied-domains-pack.json expected promoted_jobs == 0, found {ap_promoted!r}"
+                )
+            ap_total_jobs = applied.get("total_jobs")
+            if isinstance(ap_total_jobs, bool) or ap_total_jobs != 18:
+                errors.append(
+                    f"Repo 1 applied-domains-pack.json expected total_jobs == 18, found {ap_total_jobs!r}"
+                )
+            ap_totals = applied.get("totals")
+            if not isinstance(ap_totals, dict):
+                errors.append("Repo 1 applied-domains-pack.json missing 'totals' object")
+            else:
+                ap_ratio = ap_totals.get("disk_verified_ratio")
+                if isinstance(ap_ratio, bool) or not isinstance(ap_ratio, (int, float)) or float(ap_ratio) != 1.0:
+                    errors.append(
+                        "Repo 1 applied-domains-pack.json expected totals.disk_verified_ratio == 1.0, "
+                        f"found {ap_ratio!r}"
+                    )
+            ap_domains = applied.get("domains")
+            if not isinstance(ap_domains, list) or len(ap_domains) != EXPECTED_APPLIED_DOMAINS:
+                errors.append(
+                    f"Repo 1 applied-domains-pack.json expected {EXPECTED_APPLIED_DOMAINS} domains, "
+                    f"found {len(ap_domains) if isinstance(ap_domains, list) else type(ap_domains).__name__}"
+                )
+            else:
+                non_prov_applied = [
+                    d.get("id") or f"index_{idx}"
+                    for idx, d in enumerate(ap_domains)
+                    if not isinstance(d, dict)
+                    or d.get("epistemic_status") != "provisional"
+                    or isinstance(d.get("promoted_jobs"), bool)
+                    or d.get("promoted_jobs") != 0
+                ]
+                if non_prov_applied:
+                    errors.append(
+                        "Repo 1 applied-domains-pack.json must keep all 4 domains strictly provisional "
+                        f"with promoted_jobs == 0; found violations: {non_prov_applied}"
+                    )
+            ap_forbidden_hits = find_forbidden_acoustic_keys(applied)
+            if ap_forbidden_hits:
+                errors.append(
+                    "Repo 1 applied-domains-pack.json contains forbidden pseudo-acoustic score keys: "
+                    f"{ap_forbidden_hits}"
+                )
+
     return errors
 
 
@@ -844,14 +986,15 @@ def main() -> int:
         )
     else:
         print(
-            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.4, SW v16, "
+            "cross-repo contracts valid: 18 canonical jobs (0/18 promoted), schema 2.5, SW v17, "
             "Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), "
-            "workbook.html, domains.html (>=4 inline SVGs), everyday-domains-pack.json (4 provisional domains, "
-            "100% disk-verified, zero fake score keys), prosody-timing-atlas.json (>=505 timestamped transcripts, "
-            "4 provisional arenas, zero fake score keys), transition-escalation-atlas.json (585 transcripts, "
-            "18 corpora, 6 arenas, 100% disk-verified provisional examples), >=100 primary transcripts, "
-            ">=300 evidence search excerpts, 8 provisional speaker archetypes, 8 provisional masterclasses, "
-            "and onboarding funnel links verified across both repos"
+            "workbook.html, domains.html (>=8 inline SVGs), roleplay.html, "
+            "everyday-domains-pack.json (4 provisional domains, 100% disk-verified, zero fake score keys), "
+            "applied-domains-pack.json (4 provisional domains, 100% disk-verified, zero fake score keys), "
+            "prosody-timing-atlas.json (>=505 timestamped transcripts, 4 provisional arenas, zero fake score keys), "
+            "transition-escalation-atlas.json (585 transcripts, 18 corpora, 6 arenas, 100% disk-verified provisional examples), "
+            ">=100 primary transcripts, >=300 evidence search excerpts, 8 provisional speaker archetypes, "
+            "8 provisional masterclasses, and onboarding funnel links verified across both repos"
         )
     return 0
 

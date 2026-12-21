@@ -72,9 +72,9 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
-    # 1. Studio data (schema 2.4, 0/18 promoted, provisional Campaign 4, 5, 6 & 8 metadata)
+    # 1. Studio data (schema 2.5, 0/18 promoted, provisional Campaign 4, 5, 6, 8 & 9 metadata)
     studio_data = {
-        "schema_version": "2.4",
+        "schema_version": "2.5",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -82,9 +82,10 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "masterclass_case_studies": 8,
             "evidence_search_excerpts": 300,
             "everyday_domains": 4,
-            "workbook_flashcards": 47,
-            "sparring_personas": 9,
-            "flight_simulator_arenas": 10,
+            "applied_domains": 4,
+            "workbook_flashcards": 63,
+            "sparring_personas": 13,
+            "flight_simulator_arenas": 14,
             "promoted_jobs": 0,
         },
         "war_room_briefs": {
@@ -135,6 +136,16 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "totals": {"disk_verified_ratio": 1.0},
             "domains": [
                 {"id": f"domain_{i}", "epistemic_status": "provisional", "promoted_jobs": 0}
+                for i in range(4)
+            ],
+        },
+        "applied_domains_pack": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+            "totals": {"disk_verified_ratio": 1.0},
+            "domains": [
+                {"id": f"applied_domain_{i}", "epistemic_status": "provisional", "promoted_jobs": 0}
                 for i in range(4)
             ],
         },
@@ -229,14 +240,15 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
-    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html, domains.html & Service Worker v16
+    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html, domains.html, roleplay.html & Service Worker v17
     (target / "site" / "index.html").write_text(
-        '<a href="./studio.html"></a><a href="./domains.html"></a><a href="./pilot-kit.html"></a>'
-        '<a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
+        '<a href="./studio.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./domains.html"></a><a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
+        '<a href="./index.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
         '<script src="./red-team-coach.js"></script>'
         '<script src="./mastery-tracker.js"></script>'
         '<script src="./teleprompter-coach.js"></script>',
@@ -253,8 +265,13 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     )
     (target / "site" / "domains.html").write_text(
         "<!doctype html><html><body><p>Provisional (0/18 promoted)</p>"
-        "<svg id='svg-1'></svg><svg id='svg-2'></svg><svg id='svg-3'></svg><svg id='svg-4'></svg>"
-        "</body></html>",
+        + "".join(f"<svg id='svg-{i}'></svg>" for i in range(1, 9))
+        + "</body></html>",
+        encoding="utf-8",
+    )
+    (target / "site" / "roleplay.html").write_text(
+        "<!doctype html><html><body><h1>Live 2-Person Partner Roleplay</h1>"
+        "<p>Provisional (0/18 promoted)</p><section>Observer Scorecard</section></body></html>",
         encoding="utf-8",
     )
     (target / "site" / "red-team-coach.js").write_text(
@@ -267,9 +284,9 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         "window.TeleprompterCoach = {};\n", encoding="utf-8"
     )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v16";\n'
-        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./red-team-coach.js", '
-        '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
+        'const CACHE_NAME = "speaking-practice-studio-v17";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./roleplay.html", '
+        '"./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
     )
 
@@ -559,6 +576,68 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
+    ap_domains = []
+    for d_idx, dom_id in enumerate(
+        (
+            "sales_discovery_objections",
+            "tech_to_exec_translation",
+            "teaching_mentoring_feedback",
+            "ceremonial_tribute_speeches",
+        )
+    ):
+        corpus = ed_corpora[d_idx]
+        rel_path = yt_sample_rel[corpus]
+        verbatim_q = f"Let me pause and frame the concrete question clearly for every listener in {corpus} right now."
+        ap_domains.append(
+            {
+                "id": dom_id,
+                "number": d_idx + 5,
+                "title": f"Applied Domain {d_idx + 5}",
+                "epistemic_status": "provisional",
+                "promoted_jobs": 0,
+                "deep_why_chain": [{"layer": i + 1, "question": f"Why {i+1}?", "answer": f"Answer {i+1}."} for i in range(5)],
+                "techniques": [{"id": f"{dom_id}_t{i+1}", "name": f"Tech {i+1}", "epistemic_status": "provisional"} for i in range(4)],
+                "playbook_4_beats": [{"beat": i + 1, "label": f"Beat {i+1}"} for i in range(4)],
+                "drill_90s": {"title": f"Drill {d_idx+5}", "setup": "Setup", "steps": ["Step 1"], "self_check": "Check"},
+                "verified_transcript_links": [
+                    {
+                        "id": f"ap-d{d_idx+5}-{l_idx+1:02d}",
+                        "corpus": corpus,
+                        "source_file": rel_path,
+                        "quote": verbatim_q,
+                        "disk_verified": True,
+                        "epistemic_status": "provisional",
+                    }
+                    for l_idx in range(4)
+                ],
+            }
+        )
+    applied_pack = {
+        "schema_version": "1.0",
+        "pack_id": "applied-high-stakes-domains-pack",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {
+            "domains": 4,
+            "techniques": 16,
+            "playbook_beats": 16,
+            "drills": 4,
+            "verified_transcript_links": 16,
+            "disk_verified_count": 16,
+            "disk_verified_ratio": 1.0,
+        },
+        "domains": ap_domains,
+    }
+    (target / "analysis" / "applied-domains-pack.json").write_text(
+        json.dumps(applied_pack), encoding="utf-8"
+    )
+    (target / "analysis" / "applied-domains-pack.md").write_text(
+        "# Applied High-Stakes Domains Pack (Provisional)\n\n"
+        "Grounded in `analysis/transcript-backed-concrete-speaking-approaches.md`.\n",
+        encoding="utf-8",
+    )
+
 
 class CrossRepoBenchmarkTests(unittest.TestCase):
     def setUp(self):
@@ -577,7 +656,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["passed"], f"Unexpected benchmark errors: {report['errors']}")
             self.assertEqual(report["errors"], [])
             self.assertFalse(report["skipped_sibling"])
-            self.assertEqual(len(report["gates"]), 10)
+            self.assertEqual(len(report["gates"]), 11)
             for gate_name, gate_val in report["gates"].items():
                 self.assertTrue(gate_val["passed"], f"Gate {gate_name} failed")
             self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
@@ -592,14 +671,22 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
             self.assertTrue(report["metrics"]["workbook_html_present"])
             self.assertTrue(report["metrics"]["domains_html_present"])
-            self.assertEqual(report["metrics"]["domains_svg_count"], 4)
-            self.assertTrue(report["metrics"]["schema_24_sw_v16_lockstep"])
+            self.assertTrue(report["metrics"]["roleplay_html_present"])
+            self.assertEqual(report["metrics"]["domains_svg_count"], 8)
+            self.assertTrue(report["metrics"]["schema_25_sw_v17_lockstep"])
             self.assertEqual(report["metrics"]["everyday_domains_count"], 4)
             self.assertEqual(report["metrics"]["everyday_domains_links_verified"], 16)
             self.assertEqual(report["metrics"]["everyday_domains_links_failed"], 0)
             self.assertEqual(report["metrics"]["everyday_domains_verbatim_integrity_rate"], 1.0)
             self.assertEqual(report["metrics"]["everyday_domains_forbidden_score_keys_found"], 0)
             self.assertTrue(report["metrics"]["everyday_domains_md_valid"])
+            self.assertEqual(report["metrics"]["applied_domains_count"], 4)
+            self.assertEqual(report["metrics"]["applied_domains_links_verified"], 16)
+            self.assertEqual(report["metrics"]["applied_domains_links_failed"], 0)
+            self.assertEqual(report["metrics"]["applied_domains_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(report["metrics"]["applied_domains_forbidden_score_keys_found"], 0)
+            self.assertTrue(report["metrics"]["applied_domains_md_valid"])
+            self.assertTrue(report["metrics"]["applied_domains_roleplay_valid"])
             self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
             self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
             self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
@@ -637,9 +724,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(written["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
             self.assertEqual(written["metrics"]["transition_examples_integrity_rate"], 1.0)
             self.assertEqual(written["metrics"]["everyday_domains_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(written["metrics"]["applied_domains_verbatim_integrity_rate"], 1.0)
             md_text = md_out.read_text(encoding="utf-8")
             self.assertIn("Cross-Repo Benchmark", md_text)
-            self.assertIn("10 Fail-Closed Benchmark Gates", md_text)
+            self.assertIn("11 Fail-Closed Benchmark Gates", md_text)
             self.assertIn("100.00%", md_text)
 
     def test_tampered_quote_fails_closed(self):
@@ -859,43 +947,47 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 f"Expected Senate shrg error, got: {report['errors']}",
             )
 
-    def test_schema_24_and_sw_v16_drift_fails_closed(self):
+    def test_schema_25_and_sw_v17_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.3"
+            studio["schema_version"] = "2.4"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "studio-data.js").write_text(
-                'window.STUDIO_DATA = {"schema_version": "2.3"};\n', encoding="utf-8"
+                'window.STUDIO_DATA = {"schema_version": "2.4"};\n', encoding="utf-8"
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v15";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v16";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )
             (fake_atlas / "site" / "teleprompter-coach.js").unlink()
             (fake_atlas / "site" / "workbook.html").unlink()
             (fake_atlas / "site" / "domains.html").unlink()
+            (fake_atlas / "site" / "roleplay.html").unlink()
 
             report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
             self.assertFalse(report["passed"])
-            self.assertFalse(report["gates"]["schema_24_sw_v16_lockstep"]["passed"])
-            self.assertFalse(report["metrics"]["schema_24_sw_v16_lockstep"])
+            self.assertFalse(report["gates"]["schema_25_sw_v17_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_25_sw_v17_lockstep"])
             self.assertFalse(report["metrics"]["workbook_html_present"])
             self.assertFalse(report["metrics"]["domains_html_present"])
-            self.assertTrue(any("schema_version '2.4'" in err for err in report["errors"]))
+            self.assertFalse(report["metrics"]["roleplay_html_present"])
+            self.assertTrue(any("schema_version '2.5'" in err for err in report["errors"]))
             self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
-            self.assertTrue(any("speaking-practice-studio-v16" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v17" in err for err in report["errors"]))
             self.assertTrue(any("teleprompter-coach.js" in err for err in report["errors"]))
             self.assertTrue(any("workbook.html" in err for err in report["errors"]))
             self.assertTrue(any("domains.html" in err for err in report["errors"]))
+            self.assertTrue(any("roleplay.html" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing Studio module" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing workbook page" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing domains page" in err for err in report["errors"]))
+            self.assertTrue(any("PRECACHE_URLS missing roleplay page" in err for err in report["errors"]))
 
     def test_prosody_timing_atlas_gate8_failures_fail_closed(self):
         # Case A: Missing prosody-timing-atlas.json and prosody-timing-atlas.md
@@ -1061,12 +1153,13 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report_skip = run_benchmark(ROOT, missing_path, require_sibling=False)
         self.assertTrue(report_skip["passed"])
         self.assertTrue(report_skip["skipped_sibling"])
-        self.assertEqual(len(report_skip["gates"]), 10)
+        self.assertEqual(len(report_skip["gates"]), 11)
         self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
-        self.assertTrue(report_skip["gates"]["schema_24_sw_v16_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_25_sw_v17_lockstep"]["skipped"])
         self.assertTrue(report_skip["gates"]["prosody_timing_atlas"]["skipped"])
         self.assertTrue(report_skip["gates"]["transition_escalation_atlas"]["skipped"])
         self.assertTrue(report_skip["gates"]["everyday_domains_pack"]["skipped"])
+        self.assertTrue(report_skip["gates"]["applied_domains_pack"]["skipped"])
 
         report_req = run_benchmark(ROOT, missing_path, require_sibling=True)
         self.assertFalse(report_req["passed"])
@@ -1109,19 +1202,27 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report = run_benchmark(ROOT, atlas_root, require_sibling=True)
         self.assertEqual(report["errors"], [], f"Live benchmark errors: {report['errors']}")
         self.assertTrue(report["passed"])
-        self.assertEqual(len(report["gates"]), 10)
+        self.assertEqual(len(report["gates"]), 11)
         self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
         self.assertEqual(report["metrics"]["masterclasses_count"], 8)
         self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
         self.assertTrue(report["metrics"]["workbook_html_present"])
         self.assertTrue(report["metrics"]["domains_html_present"])
-        self.assertGreaterEqual(report["metrics"]["domains_svg_count"], 4)
-        self.assertTrue(report["metrics"]["schema_24_sw_v16_lockstep"])
+        self.assertTrue(report["metrics"]["roleplay_html_present"])
+        self.assertGreaterEqual(report["metrics"]["domains_svg_count"], 8)
+        self.assertTrue(report["metrics"]["schema_25_sw_v17_lockstep"])
         self.assertEqual(report["metrics"]["everyday_domains_count"], 4)
         self.assertEqual(report["metrics"]["everyday_domains_links_failed"], 0)
         self.assertEqual(report["metrics"]["everyday_domains_verbatim_integrity_rate"], 1.0)
         self.assertEqual(report["metrics"]["everyday_domains_forbidden_score_keys_found"], 0)
         self.assertTrue(report["metrics"]["everyday_domains_md_valid"])
+        self.assertEqual(report["metrics"]["applied_domains_count"], 4)
+        self.assertEqual(report["metrics"]["applied_domains_links_verified"], 16)
+        self.assertEqual(report["metrics"]["applied_domains_links_failed"], 0)
+        self.assertEqual(report["metrics"]["applied_domains_verbatim_integrity_rate"], 1.0)
+        self.assertEqual(report["metrics"]["applied_domains_forbidden_score_keys_found"], 0)
+        self.assertTrue(report["metrics"]["applied_domains_md_valid"])
+        self.assertTrue(report["metrics"]["applied_domains_roleplay_valid"])
         self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
         self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
         self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
@@ -1151,7 +1252,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(any("everyday-domains-pack.json" in err for err in report["errors"]))
             self.assertTrue(any("everyday-domains-pack.md" in err for err in report["errors"]))
 
-        # Case B: Fabricated quote, promoted_jobs=1, forbidden confidence_score, <4 SVGs, missing canonical md ref
+        # Case B: Fabricated quote, promoted_jobs=1, forbidden confidence_score, <8 SVGs, missing canonical md ref
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
@@ -1182,6 +1283,58 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(any("failed verbatim disk verification" in err for err in report["errors"]))
             self.assertTrue(any("confidence_score" in err for err in report["errors"]))
             self.assertTrue(any("inline <svg> illustrations" in err for err in report["errors"]))
+
+    def test_applied_domains_pack_gate11_failures_fail_closed(self):
+        # Case A: Missing applied-domains-pack.{json,md} and site/roleplay.html
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "applied-domains-pack.json").unlink()
+            (fake_atlas / "analysis" / "applied-domains-pack.md").unlink()
+            (fake_atlas / "site" / "roleplay.html").unlink()
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["applied_domains_pack"]["passed"])
+            self.assertFalse(report["metrics"]["applied_domains_md_valid"])
+            self.assertFalse(report["metrics"]["applied_domains_roleplay_valid"])
+            self.assertTrue(any("applied-domains-pack.json" in err for err in report["errors"]))
+            self.assertTrue(any("applied-domains-pack.md" in err for err in report["errors"]))
+            self.assertTrue(any("roleplay.html" in err for err in report["errors"]))
+
+        # Case B: Tampered quote, promoted_jobs=1, forbidden confidence_score, <8 SVGs (6 SVGs), missing canonical md ref
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            ap_path = fake_atlas / "analysis" / "applied-domains-pack.json"
+            ap = json.loads(ap_path.read_text(encoding="utf-8"))
+            ap["promoted_jobs"] = 1
+            ap["domains"][0]["confidence_score"] = 0.89
+            ap["domains"][0]["verified_transcript_links"][0]["quote"] = "Tampered applied-domain quote never spoken."
+            ap_path.write_text(json.dumps(ap), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "applied-domains-pack.md").write_text(
+                "# Applied Pack missing canonical link\n", encoding="utf-8"
+            )
+            (fake_atlas / "site" / "domains.html").write_text(
+                "<!doctype html><html><body><p>Provisional (0/18)</p>"
+                + "".join(f"<svg id='s{i}'></svg>" for i in range(6))
+                + "</body></html>",
+                encoding="utf-8",
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["applied_domains_pack"]["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertEqual(report["promoted_jobs"], 1)
+            self.assertEqual(report["metrics"]["applied_domains_links_failed"], 1)
+            self.assertLess(report["metrics"]["applied_domains_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(report["metrics"]["applied_domains_forbidden_score_keys_found"], 1)
+            self.assertFalse(report["metrics"]["applied_domains_md_valid"])
+            self.assertTrue(any("applied-domains-pack.json" in err and "failed verbatim disk verification" in err for err in report["errors"]))
+            self.assertTrue(any("applied-domains-pack.json" in err and "confidence_score" in err for err in report["errors"]))
+            self.assertTrue(any("expected >= 8 inline <svg> illustrations" in err for err in report["errors"]))
 
     def test_studio_data_forbidden_acoustic_score_keys_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
