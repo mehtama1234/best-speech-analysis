@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 9 (Track 4).
+"""Fail-closed Cross-Repo Benchmark & Validation Readiness gate for Campaign 10 (Track 4B).
 
-Verifies 11 fail-closed gates:
+Verifies 12 fail-closed gates:
 1. Repo 2 self-contained invariants (18 provisional canonical jobs, 0/18 promoted, mobile lessons).
 2. Cross-repo contract alignment against sibling speaking-humor-and-communication-concepts-research.
 3. 100% verbatim quote integrity of all 300+ excerpts in analysis/evidence-search-index.json against disk transcripts.
 4. 18-corpus & 6-arena balance plus Repo 1 585-transcript disk inventory (480 YouTube + 105 primary portals).
-5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker, transition atlas, teleprompter coach, field workbook, everyday domains pack, applied domains pack).
+5. Strict 0/18 provisional epistemic guardrail across both repositories (jobs, excerpts, masterclasses, war-room briefs, prosody atlas, red-team coach, mastery tracker, transition atlas, teleprompter coach, field workbook, everyday domains pack, applied domains pack, company communication atlas).
 6. 100% verbatim integrity and exact 4-portal balance (2 each, Senate shrg check) on all 8 primary-source masterclasses.
-7. Schema 2.5 + Service Worker v17 lockstep across studio-data.json, studio-data.js, sw.js (including precache), Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), site/workbook.html, site/domains.html (>=8 SVGs), and site/roleplay.html.
+7. Schema 2.6 + Service Worker v18 lockstep across studio-data.json, studio-data.js, sw.js (including precache), Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js), site/workbook.html, site/domains.html (>=8 SVGs), site/roleplay.html, and site/companies.html (>=2 SVGs).
 8. Prosody & Turn-Timing Atlas integrity (analysis/prosody-timing-atlas.{json,md}: provisional, 0/18 promoted, 25 Oyez + 480 YouTube = 505 timestamped, 4 timestamped canonical arenas with numeric bands, explicit untimed_portals, zero forbidden fake score keys).
 9. Cross-Arena Move-Transition & Escalation Atlas integrity (analysis/transition-escalation-atlas.{json,md}: provisional, 0/18 promoted, 585 transcripts / 18 corpora / 6 arenas, valid Markov row probabilities summing to 1.0, 100% disk-verified quote_from and quote_to verbatim examples).
 10. Everyday High-Stakes Domains Pack integrity (analysis/everyday-domains-pack.{json,md} & site/domains.html: provisional, 0/18 promoted, 4 domains, 100% disk-verified verbatim transcript quotes, zero forbidden fake acoustic score keys, >=8 inline SVGs on site/domains.html).
 11. Applied High-Stakes Domains Pack & Partner Roleplay integrity (analysis/applied-domains-pack.{json,md}, site/domains.html, & site/roleplay.html: provisional, 0/18 promoted, 4 domains, 5-layer deep_why_chain, 4 techniques, 4 playbook_4_beats, drill_90s, 16/16 disk-verified verbatim transcript quotes, zero forbidden fake acoustic score keys, >=8 inline SVGs on site/domains.html, roleplay.html present & provisional).
+12. Company & Executive Communication Atlas integrity (analysis/company-communication-atlas.{json,md} & site/companies.html: provisional, 0/18 promoted, >=10 companies, non-empty cross_company_trends & themes/subthemes, 100% exact-literal disk-verified verbatim excerpts with source_url & filing_date, zero forbidden fake acoustic score keys, >=2 inline SVGs on site/companies.html).
 
 Read-only by default (CI-safe under `git diff --exit-code`). Pass `--write-report` to write
 `research/cross-repo-benchmark.json` and `writeups/cross-repo-benchmark.md`.
@@ -37,8 +38,12 @@ from scripts.validate_cross_repo_contracts import (  # noqa: E402
     CAMPAIGN6_STUDIO_BLOCKS,
     CAMPAIGN8_STUDIO_BLOCKS,
     CAMPAIGN9_STUDIO_BLOCKS,
+    CAMPAIGN10_STUDIO_BLOCKS,
     EXPECTED_APPLIED_DOMAINS,
     EXPECTED_EVERYDAY_DOMAINS,
+    EXPECTED_MIN_COMPANIES,
+    EXPECTED_MIN_COMPANIES_SVGS,
+    EXPECTED_MIN_COMPANY_QUOTES_PER_COMPANY,
     EXPECTED_MIN_DOMAINS_SVGS,
     EXPECTED_MIN_OYEZ_TRANSCRIPTS,
     EXPECTED_MIN_TIMESTAMPED_TRANSCRIPTS,
@@ -49,6 +54,7 @@ from scripts.validate_cross_repo_contracts import (  # noqa: E402
     EXPECTED_TRANSITION_ATLAS_CORPORA,
     EXPECTED_TRANSITION_ATLAS_TRANSCRIPTS,
     MARKOV_ROW_SUM_TOLERANCE,
+    REQUIRED_COMPANIES_PAGE,
     REQUIRED_DOMAINS_PAGE,
     REQUIRED_ROLEPLAY_PAGE,
     REQUIRED_STUDIO_MODULES,
@@ -117,12 +123,14 @@ DEFAULT_JSON_OUT = ROOT / "research" / "cross-repo-benchmark.json"
 DEFAULT_MD_OUT = ROOT / "writeups" / "cross-repo-benchmark.md"
 
 CLAIM_BOUNDARY = (
-    "Provisional 11-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, "
+    "Provisional 12-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, "
     "8 primary-source masterclasses, cross-arena move-transition examples (585 transcripts, 18 corpora, "
     "6 arenas, valid Markov matrices), the 4-domain everyday high-stakes pack (analysis/everyday-domains-pack.json), "
-    "and the 4-domain applied high-stakes pack (analysis/applied-domains-pack.json, site/domains.html with 8 inline SVGs, "
-    "and site/roleplay.html), 18-corpus / 6-arena balance, schema 2.5 / SW v17 + Studio modules "
-    "(red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html + domains.html + roleplay.html lockstep, "
+    "the 4-domain applied high-stakes pack (analysis/applied-domains-pack.json, site/domains.html with 8 inline SVGs, "
+    "and site/roleplay.html), and the Company & Executive Communication Atlas (analysis/company-communication-atlas.json "
+    "with >=10 provisional companies & 100% exact-literal disk-verified quotes, site/companies.html with >=2 inline SVGs), "
+    "18-corpus / 6-arena balance, schema 2.6 / SW v18 + Studio modules "
+    "(red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html + domains.html + roleplay.html + companies.html lockstep, "
     "prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma "
     "scores), and 0/18 promoted communication jobs across best-speech-analysis and "
     "speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human "
@@ -614,7 +622,7 @@ def _validate_masterclasses_gate(
 
 
 def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], dict[str, Any]]:
-    """Gate 7: Verify Studio schema 2.5, SW v17 (+ precache), Studio modules, workbook.html, domains.html (>=8 SVGs), and roleplay.html lockstep."""
+    """Gate 7: Verify Studio schema 2.6, SW v18 (+ precache), Studio modules, workbook.html, domains.html (>=8 SVGs), roleplay.html, and companies.html (>=2 SVGs) lockstep."""
     gate7_errors: list[str] = []
     studio_schema_version: Any = None
     sw_cache_name: str | None = None
@@ -622,7 +630,9 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
     workbook_html_present = False
     domains_html_present = False
     roleplay_html_present = False
+    companies_html_present = False
     domains_svg_count = 0
+    companies_svg_count = 0
 
     studio_json_path = resolved_atlas / "site" / "studio-data.json"
     if not studio_json_path.is_file():
@@ -639,6 +649,8 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             gate7_errors.append("site/studio-data.json missing 'everyday_domains_pack' object")
         if not isinstance(studio_data.get("applied_domains_pack"), dict):
             gate7_errors.append("site/studio-data.json missing 'applied_domains_pack' object")
+        if not isinstance(studio_data.get("company_communication_atlas"), dict):
+            gate7_errors.append("site/studio-data.json missing 'company_communication_atlas' object")
 
     studio_js_path = resolved_atlas / "site" / "studio-data.js"
     if not studio_js_path.is_file():
@@ -698,6 +710,20 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
         if "provisional" not in roleplay_text.lower():
             gate7_errors.append(f"site/{REQUIRED_ROLEPLAY_PAGE} missing provisional epistemic notice")
 
+    companies_path = resolved_atlas / "site" / REQUIRED_COMPANIES_PAGE
+    if not companies_path.is_file():
+        gate7_errors.append(f"missing Repo 1 site/{REQUIRED_COMPANIES_PAGE}: {companies_path}")
+    else:
+        companies_html_present = True
+        companies_text = companies_path.read_text(encoding="utf-8")
+        if "provisional" not in companies_text.lower():
+            gate7_errors.append(f"site/{REQUIRED_COMPANIES_PAGE} missing provisional epistemic notice")
+        companies_svg_count = companies_text.lower().count("<svg")
+        if companies_svg_count < EXPECTED_MIN_COMPANIES_SVGS:
+            gate7_errors.append(
+                f"site/{REQUIRED_COMPANIES_PAGE} expected >= {EXPECTED_MIN_COMPANIES_SVGS} inline <svg> illustrations, found {companies_svg_count}"
+            )
+
     if studio_html_text is not None and REQUIRED_WORKBOOK_PAGE not in studio_html_text:
         gate7_errors.append(f"site/studio.html missing link to '{REQUIRED_WORKBOOK_PAGE}'")
     if index_html_text is not None and REQUIRED_WORKBOOK_PAGE not in index_html_text:
@@ -710,6 +736,10 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
         gate7_errors.append(f"site/studio.html missing link to '{REQUIRED_ROLEPLAY_PAGE}'")
     if index_html_text is not None and REQUIRED_ROLEPLAY_PAGE not in index_html_text:
         gate7_errors.append(f"site/index.html missing link to '{REQUIRED_ROLEPLAY_PAGE}'")
+    if studio_html_text is not None and REQUIRED_COMPANIES_PAGE not in studio_html_text:
+        gate7_errors.append(f"site/studio.html missing link to '{REQUIRED_COMPANIES_PAGE}'")
+    if index_html_text is not None and REQUIRED_COMPANIES_PAGE not in index_html_text:
+        gate7_errors.append(f"site/index.html missing link to '{REQUIRED_COMPANIES_PAGE}'")
 
     sw_path = resolved_atlas / "site" / "sw.js"
     if not sw_path.is_file():
@@ -752,6 +782,13 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
                 gate7_errors.append(
                     f"site/sw.js PRECACHE_URLS missing roleplay page './{REQUIRED_ROLEPLAY_PAGE}'"
                 )
+            if (
+                f"./{REQUIRED_COMPANIES_PAGE}" not in precache_urls
+                and REQUIRED_COMPANIES_PAGE not in precache_urls
+            ):
+                gate7_errors.append(
+                    f"site/sw.js PRECACHE_URLS missing companies page './{REQUIRED_COMPANIES_PAGE}'"
+                )
 
     return (
         gate7_errors,
@@ -762,8 +799,10 @@ def _validate_schema_and_sw_lockstep(resolved_atlas: Path) -> tuple[list[str], d
             "workbook_html_present": workbook_html_present,
             "domains_html_present": domains_html_present,
             "roleplay_html_present": roleplay_html_present,
+            "companies_html_present": companies_html_present,
             "domains_svg_count": domains_svg_count,
-            "schema_25_sw_v17_lockstep": len(gate7_errors) == 0,
+            "companies_svg_count": companies_svg_count,
+            "schema_26_sw_v18_lockstep": len(gate7_errors) == 0,
         },
     )
 
@@ -1787,6 +1826,235 @@ def _validate_applied_domains_pack_gate(
     )
 
 
+def _validate_company_communication_atlas_gate(
+    resolved_atlas: Path,
+    norm_cache: dict[Path, str],
+    raw_cache: dict[Path, str],
+) -> tuple[list[str], list[str], int, dict[str, Any]]:
+    """Gate 12: Verify analysis/company-communication-atlas.{json,md} & site/companies.html (100% exact-literal disk-verified quotes, >=10 provisional companies, >=2 SVGs, 0/18 promoted)."""
+    gate12_errors: list[str] = []
+    epistemic_errors: list[str] = []
+    max_promoted = 0
+
+    co_md_valid = False
+    companies_count = 0
+    themes_count = 0
+    quotes_total = 0
+    quotes_verified = 0
+    quotes_failed = 0
+    forbidden_count = 0
+    companies_svgs_count = 0
+
+    co_md_path = resolved_atlas / "analysis" / "company-communication-atlas.md"
+    if not co_md_path.is_file():
+        gate12_errors.append(f"missing Repo 1 analysis/company-communication-atlas.md: {co_md_path}")
+    else:
+        md_text = co_md_path.read_text(encoding="utf-8")
+        if "transcript-backed-concrete-speaking-approaches.md" not in md_text:
+            gate12_errors.append(
+                "analysis/company-communication-atlas.md must reference 'transcript-backed-concrete-speaking-approaches.md'"
+            )
+        else:
+            co_md_valid = True
+
+    companies_html_path = resolved_atlas / "site" / REQUIRED_COMPANIES_PAGE
+    if not companies_html_path.is_file():
+        gate12_errors.append(f"missing Repo 1 site/{REQUIRED_COMPANIES_PAGE}: {companies_html_path}")
+    else:
+        companies_html_text = companies_html_path.read_text(encoding="utf-8")
+        companies_svgs_count = companies_html_text.lower().count("<svg")
+        if companies_svgs_count < EXPECTED_MIN_COMPANIES_SVGS:
+            gate12_errors.append(
+                f"site/{REQUIRED_COMPANIES_PAGE} expected >= {EXPECTED_MIN_COMPANIES_SVGS} inline <svg> illustrations, found {companies_svgs_count}"
+            )
+        if "provisional" not in companies_html_text.lower():
+            msg = f"site/{REQUIRED_COMPANIES_PAGE} missing provisional epistemic notice"
+            gate12_errors.append(msg)
+            epistemic_errors.append(msg)
+
+    co_json_path = resolved_atlas / "analysis" / "company-communication-atlas.json"
+    if not co_json_path.is_file():
+        gate12_errors.append(f"missing Repo 1 analysis/company-communication-atlas.json: {co_json_path}")
+    else:
+        try:
+            co_data = _load_json(co_json_path)
+        except json.JSONDecodeError as exc:
+            gate12_errors.append(f"analysis/company-communication-atlas.json invalid JSON: {exc}")
+            co_data = None
+
+        if co_data is not None and not isinstance(co_data, dict):
+            gate12_errors.append("analysis/company-communication-atlas.json top-level JSON must be an object")
+        elif isinstance(co_data, dict):
+            if co_data.get("epistemic_status") != "provisional":
+                msg = (
+                    "company-communication-atlas.json expected epistemic_status == 'provisional', "
+                    f"found {co_data.get('epistemic_status')!r}"
+                )
+                gate12_errors.append(msg)
+                epistemic_errors.append(msg)
+            co_promoted = co_data.get("promoted_jobs")
+            if isinstance(co_promoted, bool) or co_promoted != 0:
+                msg = f"company-communication-atlas.json expected promoted_jobs == 0, found {co_promoted!r}"
+                gate12_errors.append(msg)
+                epistemic_errors.append(msg)
+                if isinstance(co_promoted, int) and not isinstance(co_promoted, bool):
+                    max_promoted = max(max_promoted, co_promoted)
+            co_total_jobs = co_data.get("total_jobs")
+            if isinstance(co_total_jobs, bool) or co_total_jobs != 18:
+                msg = f"company-communication-atlas.json expected total_jobs == 18, found {co_total_jobs!r}"
+                gate12_errors.append(msg)
+                epistemic_errors.append(msg)
+
+            forbidden_hits = find_forbidden_acoustic_keys(co_data)
+            forbidden_count = len(forbidden_hits)
+            if forbidden_hits:
+                gate12_errors.append(
+                    "company-communication-atlas.json contains forbidden pseudo-acoustic score keys: "
+                    f"{forbidden_hits}"
+                )
+
+            trends = co_data.get("cross_company_trends")
+            if not isinstance(trends, dict) or not trends:
+                gate12_errors.append(
+                    "company-communication-atlas.json missing non-empty 'cross_company_trends' object"
+                )
+
+            themes = co_data.get("themes")
+            if not isinstance(themes, list) or not themes:
+                gate12_errors.append(
+                    "company-communication-atlas.json missing non-empty 'themes' list"
+                )
+            else:
+                themes_count = len(themes)
+                for t_idx, theme in enumerate(themes):
+                    if not isinstance(theme, dict):
+                        gate12_errors.append(
+                            f"company-communication-atlas.json themes[{t_idx}] must be an object"
+                        )
+                        continue
+                    subthemes = theme.get("subthemes")
+                    if not isinstance(subthemes, list) or not subthemes:
+                        t_id = str(theme.get("id") or f"theme_{t_idx}")
+                        gate12_errors.append(
+                            f"company-communication-atlas.json theme '{t_id}' missing non-empty 'subthemes' list"
+                        )
+
+            companies = co_data.get("companies")
+            if not isinstance(companies, list) or len(companies) < EXPECTED_MIN_COMPANIES:
+                gate12_errors.append(
+                    f"company-communication-atlas.json expected >= {EXPECTED_MIN_COMPANIES} companies, "
+                    f"found {len(companies) if isinstance(companies, list) else type(companies).__name__}"
+                )
+            else:
+                companies_count = len(companies)
+                for idx, comp in enumerate(companies):
+                    if not isinstance(comp, dict):
+                        gate12_errors.append(
+                            f"company-communication-atlas.json companies[{idx}] must be an object"
+                        )
+                        continue
+                    comp_id = str(comp.get("ticker") or comp.get("company") or f"company_{idx}")
+                    if comp.get("epistemic_status") != "provisional":
+                        msg = f"company-communication-atlas.json company '{comp_id}' must be provisional"
+                        gate12_errors.append(msg)
+                        epistemic_errors.append(msg)
+                    comp_promoted = comp.get("promoted_jobs")
+                    if isinstance(comp_promoted, bool) or comp_promoted != 0:
+                        msg = (
+                            f"company-communication-atlas.json company '{comp_id}' expected promoted_jobs == 0, "
+                            f"found {comp_promoted!r}"
+                        )
+                        gate12_errors.append(msg)
+                        epistemic_errors.append(msg)
+                        if isinstance(comp_promoted, int) and not isinstance(comp_promoted, bool):
+                            max_promoted = max(max_promoted, comp_promoted)
+
+                    v_excerpts = comp.get("verified_excerpts")
+                    if not isinstance(v_excerpts, list) or len(v_excerpts) < EXPECTED_MIN_COMPANY_QUOTES_PER_COMPANY:
+                        gate12_errors.append(
+                            f"company-communication-atlas.json company '{comp_id}' expected >= "
+                            f"{EXPECTED_MIN_COMPANY_QUOTES_PER_COMPANY} verified_excerpts"
+                        )
+                        continue
+                    for e_idx, ex in enumerate(v_excerpts):
+                        quotes_total += 1
+                        if not isinstance(ex, dict):
+                            quotes_failed += 1
+                            gate12_errors.append(
+                                f"company-communication-atlas.json company '{comp_id}' verified_excerpts[{e_idx}] must be an object"
+                            )
+                            continue
+                        ex_id = str(ex.get("id") or f"{comp_id}[{e_idx}]")
+                        if ex.get("epistemic_status") != "provisional":
+                            msg = f"company-communication-atlas.json excerpt '{ex_id}' must be provisional"
+                            gate12_errors.append(msg)
+                            epistemic_errors.append(msg)
+                        source_url = ex.get("source_url")
+                        if not isinstance(source_url, str) or not source_url.strip():
+                            gate12_errors.append(
+                                f"company-communication-atlas.json excerpt '{ex_id}' missing source_url"
+                            )
+                        filing_date = ex.get("filing_date")
+                        if not isinstance(filing_date, str) or not filing_date.strip():
+                            gate12_errors.append(
+                                f"company-communication-atlas.json excerpt '{ex_id}' missing filing_date"
+                            )
+                        disk_path, path_err = _resolve_safe_path(resolved_atlas, ex.get("source_file"))
+                        if path_err is not None or disk_path is None:
+                            quotes_failed += 1
+                            gate12_errors.append(
+                                f"company-communication-atlas.json excerpt '{ex_id}' invalid source_file: {path_err}"
+                            )
+                            continue
+                        quote = ex.get("quote")
+                        if not isinstance(quote, str) or not quote.strip():
+                            quotes_failed += 1
+                            gate12_errors.append(
+                                f"company-communication-atlas.json excerpt '{ex_id}' missing quote"
+                            )
+                            continue
+                        if verify_verbatim_quote(
+                            quote,
+                            disk_path,
+                            norm_cache,
+                            verification_mode="exact_literal",
+                            raw_cache=raw_cache,
+                        ):
+                            quotes_verified += 1
+                        else:
+                            quotes_failed += 1
+                            gate12_errors.append(
+                                f"company-communication-atlas.json excerpt '{ex_id}' failed exact-literal verbatim "
+                                f"disk verification against {ex.get('source_file')!r}"
+                            )
+
+    integrity_rate = (quotes_verified / quotes_total) if quotes_total > 0 else 0.0
+    if quotes_total == 0:
+        gate12_errors.append("company-communication-atlas.json has 0 verified_excerpts")
+    elif quotes_failed > 0:
+        gate12_errors.append(
+            f"company-communication-atlas.json verbatim integrity {integrity_rate * 100:.2f}% "
+            f"({quotes_verified}/{quotes_total}) < 100.00%"
+        )
+
+    return (
+        gate12_errors,
+        epistemic_errors,
+        max_promoted,
+        {
+            "company_atlas_companies_count": companies_count,
+            "company_atlas_themes_count": themes_count,
+            "company_atlas_quotes_total": quotes_total,
+            "company_atlas_quotes_verified": quotes_verified,
+            "company_atlas_quotes_failed": quotes_failed,
+            "company_atlas_verbatim_integrity_rate": round(integrity_rate, 6),
+            "company_atlas_forbidden_score_keys_found": forbidden_count,
+            "company_atlas_md_valid": co_md_valid,
+            "company_atlas_svgs_count": companies_svgs_count,
+        },
+    )
+
+
 def run_benchmark(
     repo2_root: Path = ROOT,
     atlas_root: Path | None = None,
@@ -1798,7 +2066,7 @@ def run_benchmark(
     min_primary_excerpts: int = 60,
     min_youtube_excerpts: int = 100,
 ) -> dict[str, Any]:
-    """Run all 11 fail-closed cross-repo benchmark gates and return a structured report."""
+    """Run all 12 fail-closed cross-repo benchmark gates and return a structured report."""
     resolved_atlas = atlas_root if atlas_root is not None else default_atlas_repo(repo2_root)
     timestamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -1833,11 +2101,12 @@ def run_benchmark(
                 "arena_and_corpus_balance": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "epistemic_guardrail": {"passed": len(gate1_errors) == 0 and not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "masterclass_verbatim_integrity": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
-                "schema_25_sw_v17_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "schema_26_sw_v18_lockstep": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "prosody_timing_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "transition_escalation_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "everyday_domains_pack": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
                 "applied_domains_pack": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
+                "company_communication_atlas": {"passed": not require_sibling, "skipped": not require_sibling, "error_count": 0},
             },
             "metrics": {
                 "total_excerpts": 0,
@@ -1867,8 +2136,10 @@ def run_benchmark(
                 "workbook_html_present": None,
                 "domains_html_present": None,
                 "roleplay_html_present": None,
+                "companies_html_present": None,
                 "domains_svg_count": 0,
-                "schema_25_sw_v17_lockstep": None,
+                "companies_svg_count": 0,
+                "schema_26_sw_v18_lockstep": None,
                 "prosody_oyez_transcripts": 0,
                 "prosody_youtube_transcripts": 0,
                 "prosody_timestamped_transcripts": 0,
@@ -1906,6 +2177,15 @@ def run_benchmark(
                 "applied_domains_md_valid": None,
                 "applied_domains_svgs_count": 0,
                 "applied_domains_roleplay_valid": None,
+                "company_atlas_companies_count": 0,
+                "company_atlas_themes_count": 0,
+                "company_atlas_quotes_total": 0,
+                "company_atlas_quotes_verified": 0,
+                "company_atlas_quotes_failed": 0,
+                "company_atlas_verbatim_integrity_rate": None,
+                "company_atlas_forbidden_score_keys_found": 0,
+                "company_atlas_md_valid": None,
+                "company_atlas_svgs_count": 0,
             },
             "errors": all_errors,
         }
@@ -2159,6 +2439,18 @@ def run_benchmark(
         raw_cache,
     )
 
+    # Gate 12: Company & Executive Communication Atlas (analysis/company-communication-atlas.{json,md}, site/companies.html)
+    (
+        gate12_errors,
+        company_epistemic_errors,
+        company_max_promoted,
+        company_metrics,
+    ) = _validate_company_communication_atlas_gate(
+        resolved_atlas,
+        norm_cache,
+        raw_cache,
+    )
+
     # Gate 5: Strict Epistemic Guardrail Gate (0/18 promoted, all provisional)
     observed_promoted_jobs = max(
         mc_max_promoted,
@@ -2166,12 +2458,14 @@ def run_benchmark(
         transition_max_promoted,
         everyday_max_promoted,
         applied_max_promoted,
+        company_max_promoted,
     )
     gate5_errors.extend(mc_epistemic_errors)
     gate5_errors.extend(prosody_epistemic_errors)
     gate5_errors.extend(transition_epistemic_errors)
     gate5_errors.extend(everyday_epistemic_errors)
     gate5_errors.extend(applied_epistemic_errors)
+    gate5_errors.extend(company_epistemic_errors)
     if index_data:
         if index_data.get("epistemic_status") != "provisional":
             gate5_errors.append(
@@ -2320,6 +2614,31 @@ def run_benchmark(
                         f"studio-data.json {c9_key}.total_jobs expected 18, found {c9_total!r}"
                     )
 
+        for c10_key in CAMPAIGN10_STUDIO_BLOCKS:
+            c10_obj = studio_data.get(c10_key)
+            if not isinstance(c10_obj, dict):
+                gate5_errors.append(
+                    f"studio-data.json missing required Campaign 10 provisional block '{c10_key}'"
+                )
+            else:
+                if c10_obj.get("epistemic_status") != "provisional":
+                    gate5_errors.append(
+                        f"studio-data.json {c10_key}.epistemic_status expected 'provisional', "
+                        f"found {c10_obj.get('epistemic_status')!r}"
+                    )
+                c10_promoted = c10_obj.get("promoted_jobs")
+                if isinstance(c10_promoted, bool) or c10_promoted != 0:
+                    gate5_errors.append(
+                        f"studio-data.json {c10_key}.promoted_jobs expected 0, found {c10_promoted!r}"
+                    )
+                    if isinstance(c10_promoted, int) and not isinstance(c10_promoted, bool):
+                        observed_promoted_jobs = max(observed_promoted_jobs, c10_promoted)
+                c10_total = c10_obj.get("total_jobs")
+                if isinstance(c10_total, bool) or c10_total != 18:
+                    gate5_errors.append(
+                        f"studio-data.json {c10_key}.total_jobs expected 18, found {c10_total!r}"
+                    )
+
         for meta_key in (
             "diagnostic_config",
             "speech_diagnostic",
@@ -2438,6 +2757,7 @@ def run_benchmark(
             + gate9_errors
             + gate10_errors
             + gate11_errors
+            + gate12_errors
         )
     )
     passed = len(all_errors) == 0
@@ -2462,11 +2782,12 @@ def run_benchmark(
             "arena_and_corpus_balance": {"passed": len(gate4_errors) == 0, "error_count": len(gate4_errors)},
             "epistemic_guardrail": {"passed": len(gate5_errors) == 0, "error_count": len(gate5_errors)},
             "masterclass_verbatim_integrity": {"passed": len(gate6_errors) == 0, "error_count": len(gate6_errors)},
-            "schema_25_sw_v17_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
+            "schema_26_sw_v18_lockstep": {"passed": len(gate7_errors) == 0, "error_count": len(gate7_errors)},
             "prosody_timing_atlas": {"passed": len(gate8_errors) == 0, "error_count": len(gate8_errors)},
             "transition_escalation_atlas": {"passed": len(gate9_errors) == 0, "error_count": len(gate9_errors)},
             "everyday_domains_pack": {"passed": len(gate10_errors) == 0, "error_count": len(gate10_errors)},
             "applied_domains_pack": {"passed": len(gate11_errors) == 0, "error_count": len(gate11_errors)},
+            "company_communication_atlas": {"passed": len(gate12_errors) == 0, "error_count": len(gate12_errors)},
         },
         "metrics": {
             "total_excerpts": total_excerpts,
@@ -2490,6 +2811,7 @@ def run_benchmark(
             **transition_metrics,
             **everyday_metrics,
             **applied_metrics,
+            **company_metrics,
         },
         "errors": all_errors,
     }
@@ -2509,7 +2831,7 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Epistemic status:** `{report['epistemic_status']}` (`{report['promoted_jobs']}/{report['total_jobs']}` communication jobs promoted)",
         f"- **Claim boundary:** {report['claim_boundary']}",
         "",
-        "## 11 Fail-Closed Benchmark Gates",
+        "## 12 Fail-Closed Benchmark Gates",
         "",
         "| Gate | Status | Errors |",
         "|---|---|---|",
@@ -2531,6 +2853,8 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
     ed_rate_display = f"{ed_rate * 100:.2f}%" if isinstance(ed_rate, (int, float)) else "N/A"
     ap_rate = metrics.get("applied_domains_verbatim_integrity_rate")
     ap_rate_display = f"{ap_rate * 100:.2f}%" if isinstance(ap_rate, (int, float)) else "N/A"
+    co_rate = metrics.get("company_atlas_verbatim_integrity_rate")
+    co_rate_display = f"{co_rate * 100:.2f}%" if isinstance(co_rate, (int, float)) else "N/A"
     max_share = metrics["max_arena_share_observed"]
     max_share_display = f"{max_share * 100:.2f}%" if isinstance(max_share, (int, float)) else "N/A"
     schema_display = metrics.get("studio_schema_version") or "N/A"
@@ -2540,7 +2864,9 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
     workbook_display = "present" if metrics.get("workbook_html_present") else "missing/N/A"
     domains_display = "present" if metrics.get("domains_html_present") else "missing/N/A"
     roleplay_display = "present" if metrics.get("roleplay_html_present") else "missing/N/A"
+    companies_display = "present" if metrics.get("companies_html_present") else "missing/N/A"
     domains_svgs = metrics.get("domains_svg_count", 0)
+    companies_svgs = metrics.get("companies_svg_count", 0)
     prosody_ts = metrics.get("prosody_timestamped_transcripts", 0)
     prosody_oyez = metrics.get("prosody_oyez_transcripts", 0)
     prosody_yt = metrics.get("prosody_youtube_transcripts", 0)
@@ -2563,6 +2889,11 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
     ap_links_ver = metrics.get("applied_domains_links_verified", 0)
     ap_links_tot = metrics.get("applied_domains_links_total", 0)
     ap_forbidden = metrics.get("applied_domains_forbidden_score_keys_found", 0)
+    co_companies = metrics.get("company_atlas_companies_count", 0)
+    co_themes = metrics.get("company_atlas_themes_count", 0)
+    co_quotes_ver = metrics.get("company_atlas_quotes_verified", 0)
+    co_quotes_tot = metrics.get("company_atlas_quotes_total", 0)
+    co_forbidden = metrics.get("company_atlas_forbidden_score_keys_found", 0)
 
     lines.extend(
         [
@@ -2575,11 +2906,12 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
             f"| Disk-verified verbatim excerpts | {metrics['verbatim_verified_count']}/{total_excerpts} ({rate_display}) | 100.00% (1.0) |",
             f"| Primary-source masterclasses | {metrics.get('masterclasses_count', 0)}/8 | 8 (2 per portal, Senate `shrg`) |",
             f"| Disk-verified masterclass beats | {metrics.get('masterclass_beats_verified', 0)}/{metrics.get('masterclass_beats_total', 0)} ({mc_rate_display}) | 100.00% (1.0) |",
-            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` ({studio_mods_display}; `workbook.html` {workbook_display}; `domains.html` {domains_display}, {domains_svgs} SVGs; `roleplay.html` {roleplay_display}) | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
+            f"| Studio schema & SW lockstep | schema `{schema_display}` / `{sw_display}` ({studio_mods_display}; `workbook.html` {workbook_display}; `domains.html` {domains_display}, {domains_svgs} SVGs; `roleplay.html` {roleplay_display}; `companies.html` {companies_display}, {companies_svgs} SVGs) | schema `{EXPECTED_STUDIO_SCHEMA_VERSION}` / `{EXPECTED_SW_CACHE_NAME}` |",
             f"| Prosody & turn-timing atlas | {prosody_ts} ({prosody_oyez} Oyez + {prosody_yt} YouTube), {prosody_arenas}/4 arenas, {prosody_forbidden} fake score keys | >= 505 (25 + 480), 4/4 arenas, 0 fake keys |",
             f"| Move-transition & escalation atlas | {tr_scanned} transcripts, {tr_corpora}/18 corpora, {tr_arenas}/6 arenas, {tr_rows_val}/{tr_rows_chk} Markov rows, {tr_ex_ver}/{tr_ex_tot} verified examples ({tr_rate_display}) | 585 transcripts, 18/18 corpora, 6/6 arenas, 100.00% verified |",
             f"| Everyday high-stakes domains pack | {ed_doms}/4 domains, {ed_techs} techniques, {ed_links_ver}/{ed_links_tot} verified quotes ({ed_rate_display}), {domains_svgs} SVGs, {ed_forbidden} fake score keys | 4 domains, 16 techniques, 100.00% verified, >=8 SVGs, 0 fake keys |",
             f"| Applied high-stakes domains pack & roleplay | {ap_doms}/4 domains, {ap_techs} techniques, {ap_links_ver}/{ap_links_tot} verified quotes ({ap_rate_display}), {domains_svgs} SVGs, `roleplay.html` {roleplay_display}, {ap_forbidden} fake score keys | 4 domains, 16 techniques, 100.00% verified, >=8 SVGs, roleplay.html present, 0 fake keys |",
+            f"| Company & executive communication atlas | {co_companies} companies, {co_themes} themes, {co_quotes_ver}/{co_quotes_tot} exact-literal verified quotes ({co_rate_display}), `companies.html` {companies_display} ({companies_svgs} SVGs), {co_forbidden} fake score keys | >=10 companies, 100.00% exact-literal verified, >=2 SVGs, 0 fake keys |",
             f"| Primary portal excerpts | {metrics['primary_excerpts']} | >= 60 |",
             f"| YouTube excerpts | {metrics['youtube_excerpts']} | >= 100 |",
             f"| Canonical corpora covered | {metrics['corpora_covered']}/18 | 18/18 |",
@@ -2708,18 +3040,21 @@ def main(argv: list[str] | None = None) -> int:
         m = report["metrics"]
         disk = m["disk_inventory"]
         print(
-            f"cross-repo benchmark PASSED (11/11 gates): {m['verbatim_verified_count']}/{m['total_excerpts']} "
+            f"cross-repo benchmark PASSED (12/12 gates): {m['verbatim_verified_count']}/{m['total_excerpts']} "
             f"verbatim excerpts ({m['verbatim_integrity_rate'] * 100:.1f}%), "
             f"{m['masterclasses_count']}/8 masterclasses "
             f"({m['masterclass_beats_verified']}/{m['masterclass_beats_total']} beats, "
             f"{m['masterclass_verbatim_integrity_rate'] * 100:.1f}%), "
-            f"schema {m['studio_schema_version']} / {m['sw_cache_name']} (+ workbook.html + domains.html + roleplay.html), "
+            f"schema {m['studio_schema_version']} / {m['sw_cache_name']} (+ workbook.html + domains.html + roleplay.html + companies.html), "
             f"everyday domains {m['everyday_domains_count']}/4 "
             f"({m['everyday_domains_links_verified']}/{m['everyday_domains_links_total']} verified quotes, "
             f"{m['everyday_domains_verbatim_integrity_rate'] * 100:.1f}%, {m['domains_svg_count']} SVGs), "
             f"applied domains {m['applied_domains_count']}/4 "
             f"({m['applied_domains_links_verified']}/{m['applied_domains_links_total']} verified quotes, "
             f"{m['applied_domains_verbatim_integrity_rate'] * 100:.1f}%, {m['domains_svg_count']} SVGs), "
+            f"company atlas {m['company_atlas_companies_count']} companies / {m['company_atlas_themes_count']} themes "
+            f"({m['company_atlas_quotes_verified']}/{m['company_atlas_quotes_total']} exact-literal verified quotes, "
+            f"{m['company_atlas_verbatim_integrity_rate'] * 100:.1f}%, {m['companies_svg_count']} SVGs), "
             f"prosody atlas {m['prosody_timestamped_transcripts']} timestamped "
             f"({m['prosody_oyez_transcripts']} Oyez + {m['prosody_youtube_transcripts']} YouTube, "
             f"{m['prosody_arenas_covered']}/4 arenas), "

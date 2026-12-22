@@ -72,9 +72,9 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
-    # 1. Studio data (schema 2.5, 0/18 promoted, provisional Campaign 4, 5, 6, 8 & 9 metadata)
+    # 1. Studio data (schema 2.6, 0/18 promoted, provisional Campaign 4, 5, 6, 8, 9 & 10 metadata)
     studio_data = {
-        "schema_version": "2.5",
+        "schema_version": "2.6",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -83,6 +83,7 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "evidence_search_excerpts": 300,
             "everyday_domains": 4,
             "applied_domains": 4,
+            "company_atlas_companies": 10,
             "workbook_flashcards": 63,
             "sparring_personas": 13,
             "flight_simulator_arenas": 14,
@@ -147,6 +148,16 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
             "domains": [
                 {"id": f"applied_domain_{i}", "epistemic_status": "provisional", "promoted_jobs": 0}
                 for i in range(4)
+            ],
+        },
+        "company_communication_atlas": {
+            "epistemic_status": "provisional",
+            "promoted_jobs": 0,
+            "total_jobs": 18,
+            "totals": {"disk_verified_ratio": 1.0},
+            "companies": [
+                {"ticker": f"CO{i}", "company": f"Company {i}", "epistemic_status": "provisional", "promoted_jobs": 0}
+                for i in range(10)
             ],
         },
         "communication_jobs": [
@@ -240,14 +251,16 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
-    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html, domains.html, roleplay.html & Service Worker v17
+    # 3. Onboarding funnel HTML pages, Studio modules, workbook.html, domains.html, roleplay.html, companies.html & Service Worker v18
     (target / "site" / "index.html").write_text(
         '<a href="./studio.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./companies.html"></a>'
         '<a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
         '<a href="./index.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./companies.html"></a>'
         '<a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
         '<script src="./red-team-coach.js"></script>'
         '<script src="./mastery-tracker.js"></script>'
@@ -274,6 +287,12 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         "<p>Provisional (0/18 promoted)</p><section>Observer Scorecard</section></body></html>",
         encoding="utf-8",
     )
+    (target / "site" / "companies.html").write_text(
+        "<!doctype html><html><body><h1>Company & Executive Communication Atlas</h1>"
+        "<p>Provisional (0/18 promoted)</p>"
+        "<svg id='svg-company-engine-map'></svg><svg id='svg-company-theme-prevalence'></svg></body></html>",
+        encoding="utf-8",
+    )
     (target / "site" / "red-team-coach.js").write_text(
         "window.RedTeamCoach = {};\n", encoding="utf-8"
     )
@@ -284,8 +303,8 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         "window.TeleprompterCoach = {};\n", encoding="utf-8"
     )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v17";\n'
-        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./roleplay.html", '
+        'const CACHE_NAME = "speaking-practice-studio-v18";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./roleplay.html", "./companies.html", '
         '"./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
     )
@@ -638,6 +657,90 @@ def _build_valid_benchmark_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
+    # 11. Build synthetic Campaign 10 company-communication-atlas.{json,md} (10 companies, 20 exact-literal disk-verified quotes)
+    co_clean_dir = target / "raw-material" / "portals" / "company-comms" / "clean"
+    co_clean_dir.mkdir(parents=True, exist_ok=True)
+    co_companies = []
+    for c_idx in range(10):
+        ticker = f"CO{c_idx}"
+        fname = f"co{c_idx}-10k-2026-10-31.txt"
+        rel_path = f"raw-material/portals/company-comms/clean/{fname}"
+        q1 = f"{ticker} management frames capital allocation around verifiable operating cash flow and disciplined execution."
+        q2 = f"Supply chain and regulatory risks for {ticker} remain bounded by audited quarterly disclosure controls."
+        raw_doc = f"{q1}\n\n{q2}\n"
+        (co_clean_dir / fname).write_text(raw_doc, encoding="utf-8")
+        co_companies.append(
+            {
+                "ticker": ticker,
+                "company": f"Synthetic Corp {c_idx}",
+                "sector": "Technology" if c_idx % 2 == 0 else "Industrials",
+                "epistemic_status": "provisional",
+                "promoted_jobs": 0,
+                "verified_excerpts": [
+                    {
+                        "id": f"co{c_idx}-ex-1",
+                        "source_file": rel_path,
+                        "source_url": f"https://www.sec.gov/Archives/edgar/data/{100000 + c_idx}/10k.htm",
+                        "filing_date": "2026-10-31",
+                        "quote": q1,
+                        "disk_verified": True,
+                        "epistemic_status": "provisional",
+                    },
+                    {
+                        "id": f"co{c_idx}-ex-2",
+                        "source_file": rel_path,
+                        "source_url": f"https://www.sec.gov/Archives/edgar/data/{100000 + c_idx}/10k.htm",
+                        "filing_date": "2026-10-31",
+                        "quote": q2,
+                        "disk_verified": True,
+                        "epistemic_status": "provisional",
+                    },
+                ],
+            }
+        )
+    company_atlas_payload = {
+        "schema_version": "1.0",
+        "pack_id": "company-communication-atlas",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {
+            "companies": 10,
+            "documents": 10,
+            "themes": 2,
+            "subthemes": 4,
+            "verified_excerpts": 20,
+            "disk_verified_count": 20,
+            "disk_verified_ratio": 1.0,
+        },
+        "cross_company_trends": {
+            "sector_benchmarks": [{"sector": "Technology", "companies": 5}],
+            "engine_averages": {"frame_reality_control": 50.0},
+            "key_takeaways": ["Observable lexical trends only."],
+        },
+        "themes": [
+            {
+                "id": "capital_allocation",
+                "name": "Capital Allocation Discipline",
+                "subthemes": [{"id": "cash_flow", "name": "Operating Cash Flow"}],
+            },
+            {
+                "id": "risk_boundaries",
+                "name": "Risk Boundary Disclosure",
+                "subthemes": [{"id": "regulatory_controls", "name": "Regulatory Controls"}],
+            },
+        ],
+        "companies": co_companies,
+    }
+    (target / "analysis" / "company-communication-atlas.json").write_text(
+        json.dumps(company_atlas_payload), encoding="utf-8"
+    )
+    (target / "analysis" / "company-communication-atlas.md").write_text(
+        "# Company & Executive Communication Atlas (Provisional)\n\n"
+        "Grounded in `analysis/transcript-backed-concrete-speaking-approaches.md`.\n",
+        encoding="utf-8",
+    )
+
 
 class CrossRepoBenchmarkTests(unittest.TestCase):
     def setUp(self):
@@ -656,7 +759,7 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["passed"], f"Unexpected benchmark errors: {report['errors']}")
             self.assertEqual(report["errors"], [])
             self.assertFalse(report["skipped_sibling"])
-            self.assertEqual(len(report["gates"]), 11)
+            self.assertEqual(len(report["gates"]), 12)
             for gate_name, gate_val in report["gates"].items():
                 self.assertTrue(gate_val["passed"], f"Gate {gate_name} failed")
             self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
@@ -672,8 +775,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(report["metrics"]["workbook_html_present"])
             self.assertTrue(report["metrics"]["domains_html_present"])
             self.assertTrue(report["metrics"]["roleplay_html_present"])
+            self.assertTrue(report["metrics"]["companies_html_present"])
             self.assertEqual(report["metrics"]["domains_svg_count"], 8)
-            self.assertTrue(report["metrics"]["schema_25_sw_v17_lockstep"])
+            self.assertEqual(report["metrics"]["companies_svg_count"], 2)
+            self.assertTrue(report["metrics"]["schema_26_sw_v18_lockstep"])
             self.assertEqual(report["metrics"]["everyday_domains_count"], 4)
             self.assertEqual(report["metrics"]["everyday_domains_links_verified"], 16)
             self.assertEqual(report["metrics"]["everyday_domains_links_failed"], 0)
@@ -687,6 +792,14 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(report["metrics"]["applied_domains_forbidden_score_keys_found"], 0)
             self.assertTrue(report["metrics"]["applied_domains_md_valid"])
             self.assertTrue(report["metrics"]["applied_domains_roleplay_valid"])
+            self.assertEqual(report["metrics"]["company_atlas_companies_count"], 10)
+            self.assertEqual(report["metrics"]["company_atlas_themes_count"], 2)
+            self.assertEqual(report["metrics"]["company_atlas_quotes_verified"], 20)
+            self.assertEqual(report["metrics"]["company_atlas_quotes_failed"], 0)
+            self.assertEqual(report["metrics"]["company_atlas_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(report["metrics"]["company_atlas_forbidden_score_keys_found"], 0)
+            self.assertTrue(report["metrics"]["company_atlas_md_valid"])
+            self.assertEqual(report["metrics"]["company_atlas_svgs_count"], 2)
             self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
             self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
             self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
@@ -725,9 +838,10 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertEqual(written["metrics"]["transition_examples_integrity_rate"], 1.0)
             self.assertEqual(written["metrics"]["everyday_domains_verbatim_integrity_rate"], 1.0)
             self.assertEqual(written["metrics"]["applied_domains_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(written["metrics"]["company_atlas_verbatim_integrity_rate"], 1.0)
             md_text = md_out.read_text(encoding="utf-8")
             self.assertIn("Cross-Repo Benchmark", md_text)
-            self.assertIn("11 Fail-Closed Benchmark Gates", md_text)
+            self.assertIn("12 Fail-Closed Benchmark Gates", md_text)
             self.assertIn("100.00%", md_text)
 
     def test_tampered_quote_fails_closed(self):
@@ -947,21 +1061,21 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
                 f"Expected Senate shrg error, got: {report['errors']}",
             )
 
-    def test_schema_25_and_sw_v17_drift_fails_closed(self):
+    def test_schema_26_and_sw_v18_drift_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake_atlas = Path(tmp) / "atlas"
             _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
 
             studio_path = fake_atlas / "site" / "studio-data.json"
             studio = json.loads(studio_path.read_text(encoding="utf-8"))
-            studio["schema_version"] = "2.4"
+            studio["schema_version"] = "2.5"
             studio_path.write_text(json.dumps(studio), encoding="utf-8")
 
             (fake_atlas / "site" / "studio-data.js").write_text(
-                'window.STUDIO_DATA = {"schema_version": "2.4"};\n', encoding="utf-8"
+                'window.STUDIO_DATA = {"schema_version": "2.5"};\n', encoding="utf-8"
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v16";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v17";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )
@@ -969,25 +1083,29 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             (fake_atlas / "site" / "workbook.html").unlink()
             (fake_atlas / "site" / "domains.html").unlink()
             (fake_atlas / "site" / "roleplay.html").unlink()
+            (fake_atlas / "site" / "companies.html").unlink()
 
             report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
             self.assertFalse(report["passed"])
-            self.assertFalse(report["gates"]["schema_25_sw_v17_lockstep"]["passed"])
-            self.assertFalse(report["metrics"]["schema_25_sw_v17_lockstep"])
+            self.assertFalse(report["gates"]["schema_26_sw_v18_lockstep"]["passed"])
+            self.assertFalse(report["metrics"]["schema_26_sw_v18_lockstep"])
             self.assertFalse(report["metrics"]["workbook_html_present"])
             self.assertFalse(report["metrics"]["domains_html_present"])
             self.assertFalse(report["metrics"]["roleplay_html_present"])
-            self.assertTrue(any("schema_version '2.5'" in err for err in report["errors"]))
+            self.assertFalse(report["metrics"]["companies_html_present"])
+            self.assertTrue(any("schema_version '2.6'" in err for err in report["errors"]))
             self.assertTrue(any("studio-data.js" in err for err in report["errors"]))
-            self.assertTrue(any("speaking-practice-studio-v17" in err for err in report["errors"]))
+            self.assertTrue(any("speaking-practice-studio-v18" in err for err in report["errors"]))
             self.assertTrue(any("teleprompter-coach.js" in err for err in report["errors"]))
             self.assertTrue(any("workbook.html" in err for err in report["errors"]))
             self.assertTrue(any("domains.html" in err for err in report["errors"]))
             self.assertTrue(any("roleplay.html" in err for err in report["errors"]))
+            self.assertTrue(any("companies.html" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing Studio module" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing workbook page" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing domains page" in err for err in report["errors"]))
             self.assertTrue(any("PRECACHE_URLS missing roleplay page" in err for err in report["errors"]))
+            self.assertTrue(any("PRECACHE_URLS missing companies page" in err for err in report["errors"]))
 
     def test_prosody_timing_atlas_gate8_failures_fail_closed(self):
         # Case A: Missing prosody-timing-atlas.json and prosody-timing-atlas.md
@@ -1153,13 +1271,14 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report_skip = run_benchmark(ROOT, missing_path, require_sibling=False)
         self.assertTrue(report_skip["passed"])
         self.assertTrue(report_skip["skipped_sibling"])
-        self.assertEqual(len(report_skip["gates"]), 11)
+        self.assertEqual(len(report_skip["gates"]), 12)
         self.assertTrue(report_skip["gates"]["masterclass_verbatim_integrity"]["skipped"])
-        self.assertTrue(report_skip["gates"]["schema_25_sw_v17_lockstep"]["skipped"])
+        self.assertTrue(report_skip["gates"]["schema_26_sw_v18_lockstep"]["skipped"])
         self.assertTrue(report_skip["gates"]["prosody_timing_atlas"]["skipped"])
         self.assertTrue(report_skip["gates"]["transition_escalation_atlas"]["skipped"])
         self.assertTrue(report_skip["gates"]["everyday_domains_pack"]["skipped"])
         self.assertTrue(report_skip["gates"]["applied_domains_pack"]["skipped"])
+        self.assertTrue(report_skip["gates"]["company_communication_atlas"]["skipped"])
 
         report_req = run_benchmark(ROOT, missing_path, require_sibling=True)
         self.assertFalse(report_req["passed"])
@@ -1202,15 +1321,17 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         report = run_benchmark(ROOT, atlas_root, require_sibling=True)
         self.assertEqual(report["errors"], [], f"Live benchmark errors: {report['errors']}")
         self.assertTrue(report["passed"])
-        self.assertEqual(len(report["gates"]), 11)
+        self.assertEqual(len(report["gates"]), 12)
         self.assertEqual(report["metrics"]["verbatim_integrity_rate"], 1.0)
         self.assertEqual(report["metrics"]["masterclasses_count"], 8)
         self.assertEqual(report["metrics"]["masterclass_verbatim_integrity_rate"], 1.0)
         self.assertTrue(report["metrics"]["workbook_html_present"])
         self.assertTrue(report["metrics"]["domains_html_present"])
         self.assertTrue(report["metrics"]["roleplay_html_present"])
+        self.assertTrue(report["metrics"]["companies_html_present"])
         self.assertGreaterEqual(report["metrics"]["domains_svg_count"], 8)
-        self.assertTrue(report["metrics"]["schema_25_sw_v17_lockstep"])
+        self.assertGreaterEqual(report["metrics"]["companies_svg_count"], 2)
+        self.assertTrue(report["metrics"]["schema_26_sw_v18_lockstep"])
         self.assertEqual(report["metrics"]["everyday_domains_count"], 4)
         self.assertEqual(report["metrics"]["everyday_domains_links_failed"], 0)
         self.assertEqual(report["metrics"]["everyday_domains_verbatim_integrity_rate"], 1.0)
@@ -1223,6 +1344,13 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["applied_domains_forbidden_score_keys_found"], 0)
         self.assertTrue(report["metrics"]["applied_domains_md_valid"])
         self.assertTrue(report["metrics"]["applied_domains_roleplay_valid"])
+        self.assertGreaterEqual(report["metrics"]["company_atlas_companies_count"], 10)
+        self.assertGreaterEqual(report["metrics"]["company_atlas_quotes_verified"], 20)
+        self.assertEqual(report["metrics"]["company_atlas_quotes_failed"], 0)
+        self.assertEqual(report["metrics"]["company_atlas_verbatim_integrity_rate"], 1.0)
+        self.assertEqual(report["metrics"]["company_atlas_forbidden_score_keys_found"], 0)
+        self.assertTrue(report["metrics"]["company_atlas_md_valid"])
+        self.assertGreaterEqual(report["metrics"]["company_atlas_svgs_count"], 2)
         self.assertEqual(report["metrics"]["prosody_timestamped_transcripts"], 505)
         self.assertEqual(report["metrics"]["prosody_arenas_covered"], 4)
         self.assertEqual(report["metrics"]["prosody_forbidden_score_keys_found"], 0)
@@ -1335,6 +1463,71 @@ class CrossRepoBenchmarkTests(unittest.TestCase):
             self.assertTrue(any("applied-domains-pack.json" in err and "failed verbatim disk verification" in err for err in report["errors"]))
             self.assertTrue(any("applied-domains-pack.json" in err and "confidence_score" in err for err in report["errors"]))
             self.assertTrue(any("expected >= 8 inline <svg> illustrations" in err for err in report["errors"]))
+
+    def test_company_communication_atlas_gate12_failures_fail_closed(self):
+        # Case A: Missing company-communication-atlas.{json,md} and site/companies.html
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "company-communication-atlas.json").unlink()
+            (fake_atlas / "analysis" / "company-communication-atlas.md").unlink()
+            (fake_atlas / "site" / "companies.html").unlink()
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["company_communication_atlas"]["passed"])
+            self.assertFalse(report["metrics"]["company_atlas_md_valid"])
+            self.assertEqual(report["metrics"]["company_atlas_svgs_count"], 0)
+            self.assertTrue(any("company-communication-atlas.json" in err for err in report["errors"]))
+            self.assertTrue(any("company-communication-atlas.md" in err for err in report["errors"]))
+            self.assertTrue(any("companies.html" in err for err in report["errors"]))
+
+        # Case B: Tampered quote, promoted_jobs=1, forbidden charisma_score, <2 SVGs on companies.html, missing canonical md ref
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            co_path = fake_atlas / "analysis" / "company-communication-atlas.json"
+            co = json.loads(co_path.read_text(encoding="utf-8"))
+            co["promoted_jobs"] = 1
+            co["companies"][0]["charisma_score"] = 0.94
+            co["companies"][0]["verified_excerpts"][0]["quote"] = "Fabricated executive filing quote never written."
+            co_path.write_text(json.dumps(co), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "company-communication-atlas.md").write_text(
+                "# Company Atlas missing canonical link\n", encoding="utf-8"
+            )
+            (fake_atlas / "site" / "companies.html").write_text(
+                "<!doctype html><html><body><p>Provisional (0/18)</p><svg id='only-one'></svg></body></html>",
+                encoding="utf-8",
+            )
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["company_communication_atlas"]["passed"])
+            self.assertFalse(report["gates"]["epistemic_guardrail"]["passed"])
+            self.assertEqual(report["promoted_jobs"], 1)
+            self.assertEqual(report["metrics"]["company_atlas_quotes_failed"], 1)
+            self.assertLess(report["metrics"]["company_atlas_verbatim_integrity_rate"], 1.0)
+            self.assertEqual(report["metrics"]["company_atlas_forbidden_score_keys_found"], 1)
+            self.assertFalse(report["metrics"]["company_atlas_md_valid"])
+            self.assertEqual(report["metrics"]["company_atlas_svgs_count"], 1)
+            self.assertTrue(any("company-communication-atlas.json" in err and "exact-literal verbatim" in err for err in report["errors"]))
+            self.assertTrue(any("company-communication-atlas.json" in err and "charisma_score" in err for err in report["errors"]))
+            self.assertTrue(any("site/companies.html expected >= 2 inline <svg> illustrations" in err for err in report["errors"]))
+
+        # Case C: <10 companies fails closed
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_valid_benchmark_atlas(fake_atlas, self.job_ids)
+            co_path = fake_atlas / "analysis" / "company-communication-atlas.json"
+            co = json.loads(co_path.read_text(encoding="utf-8"))
+            co["companies"] = co["companies"][:5]
+            co_path.write_text(json.dumps(co), encoding="utf-8")
+
+            report = run_benchmark(ROOT, fake_atlas, require_sibling=True)
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["gates"]["company_communication_atlas"]["passed"])
+            self.assertTrue(any("expected >= 10 companies" in err for err in report["errors"]))
 
     def test_studio_data_forbidden_acoustic_score_keys_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
