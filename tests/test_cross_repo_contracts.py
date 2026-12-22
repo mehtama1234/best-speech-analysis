@@ -17,7 +17,7 @@ from scripts.validate_cross_repo_contracts import (  # noqa: E402
 
 
 def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
-    """Create a minimal valid Repo 1 Campaign 8 fixture directory for isolated mutation tests."""
+    """Create a minimal valid Repo 1 Campaign 9 fixture directory for isolated mutation tests."""
     (target / "site").mkdir(parents=True, exist_ok=True)
     (target / "analysis").mkdir(parents=True, exist_ok=True)
 
@@ -42,8 +42,29 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         ],
     }
 
+    applied_domains_pack = {
+        "schema_version": "1.0",
+        "pack_id": "applied-high-stakes-domains-pack",
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {
+            "domains": 4,
+            "techniques": 16,
+            "playbook_beats": 16,
+            "drills": 4,
+            "verified_transcript_links": 16,
+            "disk_verified_count": 16,
+            "disk_verified_ratio": 1.0,
+        },
+        "domains": [
+            {"id": f"applied_domain_{i}", "epistemic_status": "provisional", "promoted_jobs": 0}
+            for i in range(4)
+        ],
+    }
+
     studio_data = {
-        "schema_version": "2.4",
+        "schema_version": "2.5",
         "counts": {
             "primary_adversarial_transcripts": 105,
             "speaker_archetypes": 8,
@@ -51,9 +72,10 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
             "masterclass_case_studies": 8,
             "evidence_search_excerpts": 335,
             "everyday_domains": 4,
-            "workbook_flashcards": 47,
-            "sparring_personas": 9,
-            "flight_simulator_arenas": 10,
+            "applied_domains": 4,
+            "workbook_flashcards": 63,
+            "sparring_personas": 13,
+            "flight_simulator_arenas": 14,
             "promoted_jobs": 0,
         },
         "prosody_timing_atlas": {
@@ -87,6 +109,7 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
             "total_jobs": 18,
         },
         "everyday_domains_pack": everyday_domains_pack,
+        "applied_domains_pack": applied_domains_pack,
         "communication_jobs": [
             {"canonical_job": jid, "status": "provisional_not_validated"}
             for jid in job_ids
@@ -222,13 +245,22 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
 
+    (target / "analysis" / "applied-domains-pack.json").write_text(
+        json.dumps(applied_domains_pack), encoding="utf-8"
+    )
+    (target / "analysis" / "applied-domains-pack.md").write_text(
+        "# Applied High-Stakes Domains Pack\n\nGrounded in `analysis/transcript-backed-concrete-speaking-approaches.md`.\n",
+        encoding="utf-8",
+    )
+
     (target / "site" / "index.html").write_text(
-        '<a href="./studio.html"></a><a href="./domains.html"></a><a href="./pilot-kit.html"></a>'
-        '<a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
+        '<a href="./studio.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./pilot-kit.html"></a><a href="./speaking-practice.html"></a><a href="./workbook.html"></a>',
         encoding="utf-8",
     )
     (target / "site" / "studio.html").write_text(
-        '<a href="./index.html"></a><a href="./domains.html"></a><a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
+        '<a href="./index.html"></a><a href="./domains.html"></a><a href="./roleplay.html"></a>'
+        '<a href="./pilot-kit.html"></a><a href="./workbook.html"></a>'
         '<script src="./red-team-coach.js"></script>'
         '<script src="./mastery-tracker.js"></script>'
         '<script src="./teleprompter-coach.js"></script>',
@@ -245,8 +277,13 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
     )
     (target / "site" / "domains.html").write_text(
         "<!doctype html><html><body><p>Provisional (0/18 promoted)</p>"
-        "<svg id='svg-1'></svg><svg id='svg-2'></svg><svg id='svg-3'></svg><svg id='svg-4'></svg>"
-        "</body></html>",
+        + "".join(f"<svg id='svg-{i}'></svg>" for i in range(1, 9))
+        + "</body></html>",
+        encoding="utf-8",
+    )
+    (target / "site" / "roleplay.html").write_text(
+        "<!doctype html><html><body><h1>Live 2-Person Partner Roleplay</h1>"
+        "<p>Provisional (0/18 promoted)</p><section>Observer Scorecard</section></body></html>",
         encoding="utf-8",
     )
     (target / "site" / "red-team-coach.js").write_text(
@@ -262,9 +299,9 @@ def _build_minimal_valid_atlas(target: Path, job_ids: list[str]) -> None:
         encoding="utf-8",
     )
     (target / "site" / "sw.js").write_text(
-        'const CACHE_NAME = "speaking-practice-studio-v16";\n'
-        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./red-team-coach.js", '
-        '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
+        'const CACHE_NAME = "speaking-practice-studio-v17";\n'
+        'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./roleplay.html", '
+        '"./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js"];\n',
         encoding="utf-8",
     )
 
@@ -363,12 +400,12 @@ class CrossRepoContractsTests(unittest.TestCase):
             errors, skipped = validate_contracts(ROOT, fake_atlas)
             self.assertFalse(skipped)
             self.assertTrue(
-                any("schema_version '2.4'" in e for e in errors),
-                f"Expected schema_version 2.4 failure, got: {errors}",
+                any("schema_version '2.5'" in e for e in errors),
+                f"Expected schema_version 2.5 failure, got: {errors}",
             )
             self.assertTrue(
-                any("speaking-practice-studio-v16" in e for e in errors),
-                f"Expected SW v16 failure, got: {errors}",
+                any("speaking-practice-studio-v17" in e for e in errors),
+                f"Expected SW v17 failure, got: {errors}",
             )
 
     def test_missing_studio_modules_workbook_and_precache_fails(self):
@@ -389,7 +426,7 @@ class CrossRepoContractsTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v16";\n'
+                'const CACHE_NAME = "speaking-practice-studio-v17";\n'
                 'const PRECACHE_URLS = ["./studio.html"];\n',
                 encoding="utf-8",
             )
@@ -715,8 +752,8 @@ class CrossRepoContractsTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (fake_atlas / "site" / "sw.js").write_text(
-                'const CACHE_NAME = "speaking-practice-studio-v16";\n'
-                'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./red-team-coach.js", '
+                'const CACHE_NAME = "speaking-practice-studio-v17";\n'
+                'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./roleplay.html", "./red-team-coach.js", '
                 '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
                 encoding="utf-8",
             )
@@ -737,11 +774,99 @@ class CrossRepoContractsTests(unittest.TestCase):
             )
             self.assertTrue(
                 any("inline <svg> illustrations" in e for e in errors),
-                f"Expected domains.html <4 SVGs error, got: {errors}",
+                f"Expected domains.html <8 SVGs error, got: {errors}",
             )
             self.assertTrue(
                 any("PRECACHE_URLS missing domains page './domains.html'" in e for e in errors),
                 f"Expected missing ./domains.html precache error, got: {errors}",
+            )
+
+    def test_applied_domains_pack_and_roleplay_html_drift_fails(self):
+        # Case A: Missing applied-domains-pack.{json,md} and site/roleplay.html
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+            (fake_atlas / "analysis" / "applied-domains-pack.json").unlink()
+            (fake_atlas / "analysis" / "applied-domains-pack.md").unlink()
+            (fake_atlas / "site" / "roleplay.html").unlink()
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("missing Repo 1 applied-domains-pack.json" in e for e in errors),
+                f"Expected missing applied-domains-pack.json error, got: {errors}",
+            )
+            self.assertTrue(
+                any("missing Repo 1 applied-domains-pack.md" in e for e in errors),
+                f"Expected missing applied-domains-pack.md error, got: {errors}",
+            )
+            self.assertTrue(
+                any("missing Repo 1 partner roleplay page" in e for e in errors),
+                f"Expected missing site/roleplay.html error, got: {errors}",
+            )
+
+        # Case B: promoted_jobs=1, forbidden confidence_score, <8 SVGs (6 SVGs), missing canonical md ref,
+        # missing roleplay markers, missing ./roleplay.html precache & links
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_atlas = Path(tmp) / "atlas"
+            _build_minimal_valid_atlas(fake_atlas, self.job_ids)
+
+            ap_path = fake_atlas / "analysis" / "applied-domains-pack.json"
+            ap = json.loads(ap_path.read_text(encoding="utf-8"))
+            ap["promoted_jobs"] = 1
+            ap["domains"][0]["confidence_score"] = 0.91
+            ap_path.write_text(json.dumps(ap), encoding="utf-8")
+
+            (fake_atlas / "analysis" / "applied-domains-pack.md").write_text(
+                "# Applied Pack missing canonical ref\n",
+                encoding="utf-8",
+            )
+            (fake_atlas / "site" / "domains.html").write_text(
+                "<!doctype html><html><body><p>Provisional (0/18)</p>"
+                + "".join(f"<svg id='s{i}'></svg>" for i in range(6))
+                + "</body></html>",
+                encoding="utf-8",
+            )
+            (fake_atlas / "site" / "roleplay.html").write_text(
+                "<!doctype html><html><body><main>Empty room</main></body></html>",
+                encoding="utf-8",
+            )
+            (fake_atlas / "site" / "sw.js").write_text(
+                'const CACHE_NAME = "speaking-practice-studio-v17";\n'
+                'const PRECACHE_URLS = ["./studio.html", "./workbook.html", "./domains.html", "./red-team-coach.js", '
+                '"./mastery-tracker.js", "./teleprompter-coach.js"];\n',
+                encoding="utf-8",
+            )
+
+            errors, skipped = validate_contracts(ROOT, fake_atlas)
+            self.assertFalse(skipped)
+            self.assertTrue(
+                any("applied-domains-pack.json expected promoted_jobs == 0" in e for e in errors),
+                f"Expected applied-domains-pack promoted_jobs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("applied-domains-pack.json contains forbidden pseudo-acoustic score keys" in e and "confidence_score" in e for e in errors),
+                f"Expected applied-domains-pack forbidden score key error, got: {errors}",
+            )
+            self.assertTrue(
+                any("applied-domains-pack.md must reference" in e for e in errors),
+                f"Expected applied-domains-pack.md canonical ref error, got: {errors}",
+            )
+            self.assertTrue(
+                any("expected >= 8 inline <svg> illustrations" in e for e in errors),
+                f"Expected domains.html <8 SVGs error, got: {errors}",
+            )
+            self.assertTrue(
+                any("site/roleplay.html missing provisional epistemic notice" in e for e in errors),
+                f"Expected roleplay.html provisional notice error, got: {errors}",
+            )
+            self.assertTrue(
+                any("site/roleplay.html missing observer scorecard markers" in e for e in errors),
+                f"Expected roleplay.html observer scorecard error, got: {errors}",
+            )
+            self.assertTrue(
+                any("PRECACHE_URLS missing roleplay page './roleplay.html'" in e for e in errors),
+                f"Expected missing ./roleplay.html precache error, got: {errors}",
             )
 
 

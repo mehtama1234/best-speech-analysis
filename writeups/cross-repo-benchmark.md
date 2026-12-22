@@ -1,11 +1,11 @@
 # Cross-Repo Benchmark & Validation Readiness Report
 
-- **Generated at (UTC):** `2026-12-21T17:08:53+00:00`
+- **Generated at (UTC):** `2026-12-21T18:59:07+00:00`
 - **Overall status:** `passed` (`passed=True`)
 - **Epistemic status:** `provisional` (`0/18` communication jobs promoted)
-- **Claim boundary:** Provisional 10-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, 8 primary-source masterclasses, cross-arena move-transition examples (585 transcripts, 18 corpora, 6 arenas, valid Markov matrices), and the 4-domain everyday high-stakes pack (analysis/everyday-domains-pack.json and site/domains.html with 4 inline SVGs), 18-corpus / 6-arena balance, schema 2.4 / SW v16 + Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html + domains.html lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.
+- **Claim boundary:** Provisional 11-gate cross-repo benchmark verifying 100% verbatim quote integrity across evidence excerpts, 8 primary-source masterclasses, cross-arena move-transition examples (585 transcripts, 18 corpora, 6 arenas, valid Markov matrices), the 4-domain everyday high-stakes pack (analysis/everyday-domains-pack.json), and the 4-domain applied high-stakes pack (analysis/applied-domains-pack.json, site/domains.html with 8 inline SVGs, and site/roleplay.html), 18-corpus / 6-arena balance, schema 2.5 / SW v17 + Studio modules (red-team-coach.js, mastery-tracker.js, teleprompter-coach.js) + offline workbook.html + domains.html + roleplay.html lockstep, prosody-timing-atlas.json (505 timestamped transcripts, 4 provisional arenas, zero fake confidence/charisma scores), and 0/18 promoted communication jobs across best-speech-analysis and speaking-humor-and-communication-concepts-research. Descriptive readiness gate only until human reviewer, learner pilot, and blinded listener outcome gates close.
 
-## 10 Fail-Closed Benchmark Gates
+## 11 Fail-Closed Benchmark Gates
 
 | Gate | Status | Errors |
 |---|---|---|
@@ -15,10 +15,11 @@
 | `arena_and_corpus_balance` | PASS | 0 |
 | `epistemic_guardrail` | PASS | 0 |
 | `masterclass_verbatim_integrity` | PASS | 0 |
-| `schema_24_sw_v16_lockstep` | PASS | 0 |
+| `schema_25_sw_v17_lockstep` | PASS | 0 |
 | `prosody_timing_atlas` | PASS | 0 |
 | `transition_escalation_atlas` | PASS | 0 |
 | `everyday_domains_pack` | PASS | 0 |
+| `applied_domains_pack` | PASS | 0 |
 
 ## Key Metrics
 
@@ -28,10 +29,11 @@
 | Disk-verified verbatim excerpts | 335/335 (100.00%) | 100.00% (1.0) |
 | Primary-source masterclasses | 8/8 | 8 (2 per portal, Senate `shrg`) |
 | Disk-verified masterclass beats | 56/56 (100.00%) | 100.00% (1.0) |
-| Studio schema & SW lockstep | schema `2.4` / `speaking-practice-studio-v16` (`red-team-coach.js`, `mastery-tracker.js`, `teleprompter-coach.js`; `workbook.html` present; `domains.html` present, 4 SVGs) | schema `2.4` / `speaking-practice-studio-v16` |
+| Studio schema & SW lockstep | schema `2.5` / `speaking-practice-studio-v17` (`red-team-coach.js`, `mastery-tracker.js`, `teleprompter-coach.js`; `workbook.html` present; `domains.html` present, 8 SVGs; `roleplay.html` present) | schema `2.5` / `speaking-practice-studio-v17` |
 | Prosody & turn-timing atlas | 505 (25 Oyez + 480 YouTube), 4/4 arenas, 0 fake score keys | >= 505 (25 + 480), 4/4 arenas, 0 fake keys |
 | Move-transition & escalation atlas | 585 transcripts, 18/18 corpora, 6/6 arenas, 12/12 Markov rows, 54/54 verified examples (100.00%) | 585 transcripts, 18/18 corpora, 6/6 arenas, 100.00% verified |
-| Everyday high-stakes domains pack | 4/4 domains, 16 techniques, 16/16 verified quotes (100.00%), 4 SVGs, 0 fake score keys | 4 domains, 16 techniques, 100.00% verified, >=4 SVGs, 0 fake keys |
+| Everyday high-stakes domains pack | 4/4 domains, 16 techniques, 16/16 verified quotes (100.00%), 8 SVGs, 0 fake score keys | 4 domains, 16 techniques, 100.00% verified, >=8 SVGs, 0 fake keys |
+| Applied high-stakes domains pack & roleplay | 4/4 domains, 16 techniques, 16/16 verified quotes (100.00%), 8 SVGs, `roleplay.html` present, 0 fake score keys | 4 domains, 16 techniques, 100.00% verified, >=8 SVGs, roleplay.html present, 0 fake keys |
 | Primary portal excerpts | 130 | >= 60 |
 | YouTube excerpts | 205 | >= 100 |
 | Canonical corpora covered | 18/18 | 18/18 |
