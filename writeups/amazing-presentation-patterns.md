@@ -317,28 +317,28 @@ The examples below are starting points for reading the surrounding source writeu
 
 | Pattern | Example source | Corpus label | Evidence |
 |---|---|---|---|
-| `audience_invitation_and_next_turn` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
-| `future_hope_and_action` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
-| `story_memory_and_scene` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
-| `analogy_metaphor_and_callback` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Image defense | `vPDQOB7pRRM:00468, vPDQOB7pRRM:00469` |
-| `contrast_and_reversal` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
-| `scale_shift` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Universal-religion aspiration | `vPDQOB7pRRM:00600, vPDQOB7pRRM:00601` |
-| `qualification_and_boundary` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](writeups/full-context-address-73.md) | Calendar qualification | `kTw_KyXcHIc:00069, kTw_KyXcHIc:00070` |
-| `credit_and_collective_agency` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](writeups/full-context-address-73.md) | Encounters and clinical-team credit | `kTw_KyXcHIc:00011, kTw_KyXcHIc:00012` |
-| `choice_and_responsibility` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Stages and optional supports | `vPDQOB7pRRM:00500, vPDQOB7pRRM:00501` |
-| `metrics_and_revaluation` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](writeups/full-context-address-73.md) | Encounters and clinical-team credit | `kTw_KyXcHIc:00011, kTw_KyXcHIc:00012` |
-| `question_and_reframe` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
-| `objection_and_response` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
-| `orientation_and_roadmap` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Welcome excerpt | `vPDQOB7pRRM:00000, vPDQOB7pRRM:00001` |
-| `identity_status_and_belonging` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](writeups/full-context-address-71.md) | Identity and status undercut | `5mXFlne4JB8:00027, 5mXFlne4JB8:00028` |
-| `value_and_moral_frame` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
-| `definition_and_explanation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
-| `risk_safety_and_limit` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
-| `cause_and_mechanism` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Causation to hope | `vPDQOB7pRRM:00257, vPDQOB7pRRM:00258` |
-| `institution_system_and_policy` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](writeups/full-context-address-71.md) | Institutional jokes and self-positioning | `5mXFlne4JB8:00000, 5mXFlne4JB8:00001` |
-| `repair_and_self_correction` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Personal material and corrected scope | `l2ojUrbq8EM:00285, l2ojUrbq8EM:00286` |
-| `grief_loss_and_continuation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Test reference and farewell fragments | `fHAOWLhrxhQ:00034, fHAOWLhrxhQ:00035` |
-| `humor_rapport_and_self_undercut` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](writeups/full-context-address-71.md) | Institutional jokes and self-positioning | `5mXFlne4JB8:00000, 5mXFlne4JB8:00001` |
+| `audience_invitation_and_next_turn` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
+| `future_hope_and_action` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
+| `story_memory_and_scene` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
+| `analogy_metaphor_and_callback` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Image defense | `vPDQOB7pRRM:00468, vPDQOB7pRRM:00469` |
+| `contrast_and_reversal` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
+| `scale_shift` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Universal-religion aspiration | `vPDQOB7pRRM:00600, vPDQOB7pRRM:00601` |
+| `qualification_and_boundary` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](full-context-address-73.md) | Calendar qualification | `kTw_KyXcHIc:00069, kTw_KyXcHIc:00070` |
+| `credit_and_collective_agency` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](full-context-address-73.md) | Encounters and clinical-team credit | `kTw_KyXcHIc:00011, kTw_KyXcHIc:00012` |
+| `choice_and_responsibility` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Stages and optional supports | `vPDQOB7pRRM:00500, vPDQOB7pRRM:00501` |
+| `metrics_and_revaluation` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](full-context-address-73.md) | Encounters and clinical-team credit | `kTw_KyXcHIc:00011, kTw_KyXcHIc:00012` |
+| `question_and_reframe` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
+| `objection_and_response` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
+| `orientation_and_roadmap` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Welcome excerpt | `vPDQOB7pRRM:00000, vPDQOB7pRRM:00001` |
+| `identity_status_and_belonging` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](full-context-address-71.md) | Identity and status undercut | `5mXFlne4JB8:00027, 5mXFlne4JB8:00028` |
+| `value_and_moral_frame` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Safety question and moral frame | `fHAOWLhrxhQ:00024, fHAOWLhrxhQ:00025` |
+| `definition_and_explanation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Personal tribute and category reversal | `fHAOWLhrxhQ:00055, fHAOWLhrxhQ:00056` |
+| `risk_safety_and_limit` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Risk objection and compressed exchange | `fHAOWLhrxhQ:00005, fHAOWLhrxhQ:00006` |
+| `cause_and_mechanism` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Causation to hope | `vPDQOB7pRRM:00257, vPDQOB7pRRM:00258` |
+| `institution_system_and_policy` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](full-context-address-71.md) | Institutional jokes and self-positioning | `5mXFlne4JB8:00000, 5mXFlne4JB8:00001` |
+| `repair_and_self_correction` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Personal material and corrected scope | `l2ojUrbq8EM:00285, l2ojUrbq8EM:00286` |
+| `grief_loss_and_continuation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Test reference and farewell fragments | `fHAOWLhrxhQ:00034, fHAOWLhrxhQ:00035` |
+| `humor_rapport_and_self_undercut` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](full-context-address-71.md) | Institutional jokes and self-positioning | `5mXFlne4JB8:00000, 5mXFlne4JB8:00001` |
 
 
 ## What not to infer
@@ -397,39 +397,39 @@ Use these as reading anchors. Read the full linked writeup and surrounding evide
 
 | Pattern ID | Example source | Corpus label | Evidence |
 |---|---|---|---|
-| `premise_correction` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Assumed guitar naming denied and replaced by acquisition/making memories. | `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511` |
-| `scope_repair` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Generalized relationship wording corrected to one him; don't aggregate as many verified cases. | `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292` |
-| `analogy_transfer` | `NVS_rFhurgg` / [writeups/full-context-memorial-01.md](writeups/full-context-memorial-01.md) | Short flight interval becomes manageable next interval in reported grief support; not validated therapy. | `NVS_rFhurgg:00109, NVS_rFhurgg:00110` |
-| `evidence_gap` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Recall of known language does not independently demonstrate retrieval of past lives. | `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186` |
-| `expectation_reversal` | `2u2Sd9MeFUc` / [writeups/full-context-address-72.md](writeups/full-context-address-72.md) | Anticipated praise becomes narrated hurt and lesson; impact differs from intention. | `2u2Sd9MeFUc:00023, 2u2Sd9MeFUc:00024` |
-| `register_shift` | `ZKbZMIP4XUE` / [writeups/full-context-scene-09.md](writeups/full-context-scene-09.md) | Technical taxonomy becomes practical warning about unavailable negotiation responses. | `ZKbZMIP4XUE:00000, ZKbZMIP4XUE:00001` |
-| `audience_shift` | `loKvDbJ7PHQ` / [writeups/full-context-scene-06.md](writeups/full-context-scene-06.md) | Direct interpersonal rebuke precedes plural public accusation; exact on-screen addressees unverified. | `loKvDbJ7PHQ:00059, loKvDbJ7PHQ:00060` |
-| `credit_redirection` | `dKe3WbGR7Xs` / [writeups/full-context-address-68.md](writeups/full-context-address-68.md) | Personal power reflection closes with recognition for organization and power shared by all. | `dKe3WbGR7Xs:00010, dKe3WbGR7Xs:00011` |
-| `hands_off` | `A9fGG8gvE9U` / [writeups/full-context-address-119.md](writeups/full-context-address-119.md) |  | `A9fGG8gvE9U:00120, A9fGG8gvE9U:00121` |
-| `reciprocal_learning` | `KLe7Rxkrj94` / [writeups/full-context-interview-24.md](writeups/full-context-interview-24.md) | Father-to-son teaching becomes daughters-to-father learning. | `KLe7Rxkrj94:00045, KLe7Rxkrj94:00046` |
-| `self_undercut` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](writeups/full-context-address-71.md) | Career credential immediately qualified by another alumna's success. | `5mXFlne4JB8:00040, 5mXFlne4JB8:00041` |
-| `despair_to_hope` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Causation imagery gives way to spiritual identity reassurance, not measured relief. | `vPDQOB7pRRM:00266, vPDQOB7pRRM:00267` |
-| `metric_revaluation` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](writeups/full-context-address-73.md) | Celebratory count becomes motivational milestone rather than endpoint; no wholesale dismissal of measurement. | `kTw_KyXcHIc:00001, kTw_KyXcHIc:00002` |
-| `moral_to_memorial` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Many/few/one rationale followed by commemorative endorsement; memorial declines debate rather than proving ethics. | `fHAOWLhrxhQ:00028, fHAOWLhrxhQ:00029` |
-| `optional_support` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Symbols defended as aids but explicitly not necessary or compulsory for everyone. | `vPDQOB7pRRM:00488, vPDQOB7pRRM:00489` |
-| `question_redefinition` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Potential objection to timeless book answered by redefining Vedas as discovered laws and analogy. | `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045` |
-| `sorrow_and_continuation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](writeups/full-context-scene-11.md) | Sorrow juxtaposed with protected new life and later continuing-mission narration; not elimination of loss. | `fHAOWLhrxhQ:00044, fHAOWLhrxhQ:00045` |
-| `story_to_thesis` | `2u2Sd9MeFUc` / [writeups/full-context-address-72.md](writeups/full-context-address-72.md) | Grandfather's comparison becomes gifts/choices frame; kindness not proven universally harder. | `2u2Sd9MeFUc:00044, 2u2Sd9MeFUc:00045` |
-| `purpose_attention_example` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Attention examples and selection incentive | `l2ojUrbq8EM:00358, l2ojUrbq8EM:00359` |
-| `recognition_to_specific_credit` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](writeups/full-context-address-73.md) | Repeated gratitude | `kTw_KyXcHIc:00092, kTw_KyXcHIc:00093` |
-| `unfinished_work_to_commitment` | `Bxjzi6Vn-_E` / [writeups/full-context-address-70.md](writeups/full-context-address-70.md) | Outcome fails promised permanence | `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133` |
-| `familiarity_to_scope` | `gDadfh0ZdBM` / [writeups/full-context-scene-07.md](writeups/full-context-scene-07.md) | Pervasiveness through familiar settings | `gDadfh0ZdBM:00045, gDadfh0ZdBM:00046` |
-| `unity_across_scale` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Unity argument and science authority | `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405` |
-| `authority_to_service` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](writeups/full-context-historical-01.md) | Unity argument and science authority | `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405` |
-| `difficulty_to_capability` | `lJP4b36pTuw` / [writeups/full-context-address-67.md](writeups/full-context-address-67.md) | Eight: composure under difficulty | `lJP4b36pTuw:00200, lJP4b36pTuw:00201` |
-| `invitation_to_low_barrier_entry` | `dKe3WbGR7Xs` / [writeups/full-context-address-68.md](writeups/full-context-address-68.md) | Invitation and philanthropic entry | `dKe3WbGR7Xs:00041, dKe3WbGR7Xs:00042` |
-| `access_obstacle_to_support` | `4CL9gWgg6l4` / [writeups/full-context-address-66.md](writeups/full-context-address-66.md) | Unknown helper and access obstacle | `4CL9gWgg6l4:00025, 4CL9gWgg6l4:00026` |
-| `technical_explanation_and_interruption` | `ZKbZMIP4XUE` / [writeups/full-context-scene-09.md](writeups/full-context-scene-09.md) | Technical explanation interrupted | `ZKbZMIP4XUE:00000, ZKbZMIP4XUE:00001` |
-| `emotion_to_composure` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Stage emotion and evolving craft | `l2ojUrbq8EM:00317, l2ojUrbq8EM:00318` |
-| `selection_and_incentive` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Fan selection and composition start | `l2ojUrbq8EM:00080, l2ojUrbq8EM:00081` |
-| `failure_to_reframe` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Alternative career | `l2ojUrbq8EM:00407, l2ojUrbq8EM:00408` |
-| `authenticity_vs_performance` | `Bxjzi6Vn-_E` / [writeups/full-context-address-70.md](writeups/full-context-address-70.md) | Performance discovered within old goal | `Bxjzi6Vn-_E:00075, Bxjzi6Vn-_E:00076` |
-| `craft_process_over_outcome` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](writeups/full-context-interview-27.md) | Adaptable writing locations | `l2ojUrbq8EM:00246, l2ojUrbq8EM:00247` |
+| `premise_correction` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Assumed guitar naming denied and replaced by acquisition/making memories. | `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511` |
+| `scope_repair` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Generalized relationship wording corrected to one him; don't aggregate as many verified cases. | `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292` |
+| `analogy_transfer` | `NVS_rFhurgg` / [writeups/full-context-memorial-01.md](full-context-memorial-01.md) | Short flight interval becomes manageable next interval in reported grief support; not validated therapy. | `NVS_rFhurgg:00109, NVS_rFhurgg:00110` |
+| `evidence_gap` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Recall of known language does not independently demonstrate retrieval of past lives. | `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186` |
+| `expectation_reversal` | `2u2Sd9MeFUc` / [writeups/full-context-address-72.md](full-context-address-72.md) | Anticipated praise becomes narrated hurt and lesson; impact differs from intention. | `2u2Sd9MeFUc:00023, 2u2Sd9MeFUc:00024` |
+| `register_shift` | `ZKbZMIP4XUE` / [writeups/full-context-scene-09.md](full-context-scene-09.md) | Technical taxonomy becomes practical warning about unavailable negotiation responses. | `ZKbZMIP4XUE:00000, ZKbZMIP4XUE:00001` |
+| `audience_shift` | `loKvDbJ7PHQ` / [writeups/full-context-scene-06.md](full-context-scene-06.md) | Direct interpersonal rebuke precedes plural public accusation; exact on-screen addressees unverified. | `loKvDbJ7PHQ:00059, loKvDbJ7PHQ:00060` |
+| `credit_redirection` | `dKe3WbGR7Xs` / [writeups/full-context-address-68.md](full-context-address-68.md) | Personal power reflection closes with recognition for organization and power shared by all. | `dKe3WbGR7Xs:00010, dKe3WbGR7Xs:00011` |
+| `hands_off` | `A9fGG8gvE9U` / [writeups/full-context-address-119.md](full-context-address-119.md) |  | `A9fGG8gvE9U:00120, A9fGG8gvE9U:00121` |
+| `reciprocal_learning` | `KLe7Rxkrj94` / [writeups/full-context-interview-24.md](full-context-interview-24.md) | Father-to-son teaching becomes daughters-to-father learning. | `KLe7Rxkrj94:00045, KLe7Rxkrj94:00046` |
+| `self_undercut` | `5mXFlne4JB8` / [writeups/full-context-address-71.md](full-context-address-71.md) | Career credential immediately qualified by another alumna's success. | `5mXFlne4JB8:00040, 5mXFlne4JB8:00041` |
+| `despair_to_hope` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Causation imagery gives way to spiritual identity reassurance, not measured relief. | `vPDQOB7pRRM:00266, vPDQOB7pRRM:00267` |
+| `metric_revaluation` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](full-context-address-73.md) | Celebratory count becomes motivational milestone rather than endpoint; no wholesale dismissal of measurement. | `kTw_KyXcHIc:00001, kTw_KyXcHIc:00002` |
+| `moral_to_memorial` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Many/few/one rationale followed by commemorative endorsement; memorial declines debate rather than proving ethics. | `fHAOWLhrxhQ:00028, fHAOWLhrxhQ:00029` |
+| `optional_support` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Symbols defended as aids but explicitly not necessary or compulsory for everyone. | `vPDQOB7pRRM:00488, vPDQOB7pRRM:00489` |
+| `question_redefinition` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Potential objection to timeless book answered by redefining Vedas as discovered laws and analogy. | `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045` |
+| `sorrow_and_continuation` | `fHAOWLhrxhQ` / [writeups/full-context-scene-11.md](full-context-scene-11.md) | Sorrow juxtaposed with protected new life and later continuing-mission narration; not elimination of loss. | `fHAOWLhrxhQ:00044, fHAOWLhrxhQ:00045` |
+| `story_to_thesis` | `2u2Sd9MeFUc` / [writeups/full-context-address-72.md](full-context-address-72.md) | Grandfather's comparison becomes gifts/choices frame; kindness not proven universally harder. | `2u2Sd9MeFUc:00044, 2u2Sd9MeFUc:00045` |
+| `purpose_attention_example` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Attention examples and selection incentive | `l2ojUrbq8EM:00358, l2ojUrbq8EM:00359` |
+| `recognition_to_specific_credit` | `kTw_KyXcHIc` / [writeups/full-context-address-73.md](full-context-address-73.md) | Repeated gratitude | `kTw_KyXcHIc:00092, kTw_KyXcHIc:00093` |
+| `unfinished_work_to_commitment` | `Bxjzi6Vn-_E` / [writeups/full-context-address-70.md](full-context-address-70.md) | Outcome fails promised permanence | `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133` |
+| `familiarity_to_scope` | `gDadfh0ZdBM` / [writeups/full-context-scene-07.md](full-context-scene-07.md) | Pervasiveness through familiar settings | `gDadfh0ZdBM:00045, gDadfh0ZdBM:00046` |
+| `unity_across_scale` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Unity argument and science authority | `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405` |
+| `authority_to_service` | `vPDQOB7pRRM` / [writeups/full-context-historical-01.md](full-context-historical-01.md) | Unity argument and science authority | `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405` |
+| `difficulty_to_capability` | `lJP4b36pTuw` / [writeups/full-context-address-67.md](full-context-address-67.md) | Eight: composure under difficulty | `lJP4b36pTuw:00200, lJP4b36pTuw:00201` |
+| `invitation_to_low_barrier_entry` | `dKe3WbGR7Xs` / [writeups/full-context-address-68.md](full-context-address-68.md) | Invitation and philanthropic entry | `dKe3WbGR7Xs:00041, dKe3WbGR7Xs:00042` |
+| `access_obstacle_to_support` | `4CL9gWgg6l4` / [writeups/full-context-address-66.md](full-context-address-66.md) | Unknown helper and access obstacle | `4CL9gWgg6l4:00025, 4CL9gWgg6l4:00026` |
+| `technical_explanation_and_interruption` | `ZKbZMIP4XUE` / [writeups/full-context-scene-09.md](full-context-scene-09.md) | Technical explanation interrupted | `ZKbZMIP4XUE:00000, ZKbZMIP4XUE:00001` |
+| `emotion_to_composure` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Stage emotion and evolving craft | `l2ojUrbq8EM:00317, l2ojUrbq8EM:00318` |
+| `selection_and_incentive` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Fan selection and composition start | `l2ojUrbq8EM:00080, l2ojUrbq8EM:00081` |
+| `failure_to_reframe` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Alternative career | `l2ojUrbq8EM:00407, l2ojUrbq8EM:00408` |
+| `authenticity_vs_performance` | `Bxjzi6Vn-_E` / [writeups/full-context-address-70.md](full-context-address-70.md) | Performance discovered within old goal | `Bxjzi6Vn-_E:00075, Bxjzi6Vn-_E:00076` |
+| `craft_process_over_outcome` | `l2ojUrbq8EM` / [writeups/full-context-interview-27.md](full-context-interview-27.md) | Adaptable writing locations | `l2ojUrbq8EM:00246, l2ojUrbq8EM:00247` |
 
 
 ## Source material

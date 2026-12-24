@@ -13,6 +13,11 @@ OUT = ROOT / "research/expanded-pattern-llm-shortlist.json"
 MD = ROOT / "writeups/expanded-pattern-llm-shortlist.md"
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def build() -> dict:
     judge = json.loads(JUDGE.read_text())
     cards = {card["card_id"]: card for card in json.loads(CARDS.read_text())["cards"]}
@@ -77,7 +82,7 @@ def render(report: dict) -> str:
             "**Examples:**",
         ]
         for example in card["examples"][:3]:
-            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example.get('excerpt', '')} ([{example['writeup']}]({example['writeup']}))")
+            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example.get('excerpt', '')} ([{example['writeup']}]({md_href(example['writeup'])}))")
         lines += ["", "---", ""]
     return "\n".join(lines)
 

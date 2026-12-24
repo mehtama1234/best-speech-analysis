@@ -2,104 +2,126 @@
 
 ## Evidence boundary and provenance finding
 
-All 645 retained captions / 4,150 stored words of `vPDQOB7pRRM` were read in
-visible sections 0–214, 215–429 and 430–644. Review
-`full-context-20260917-158` binds the hash, sixteen episodes and eight relations.
-References below are caption ordinals, not verified playback times.
+This page is the project's reading of one video's transcript.
+A transcript is the written words of a video.
+A caption is one short, timed line of those words.
+Numbers in brackets, such as (0–34), point to caption lines in order.
+They are line numbers, not checked times in the video.
 
-Local metadata identifies an English Speeches upload lasting 1,732 seconds with
-four playlist memberships, three in one playlist. These are not four independent
-speeches. The inventory's not-requested transcript field is stale relative to the
-separate successful acquisition record and actual 645 stored captions.
+The project read all 645 kept captions of video `vPDQOB7pRRM` (Measured).
+They hold 4,150 stored words (Measured).
+The captions were read in three parts: lines 0–214, 215–429 and 430–644.
+The review record is `full-context-20260917-158`.
+It stores a fingerprint (a hash) of the text, so any later change can be detected.
+It also stores sixteen episodes and eight relations (Measured).
+An episode is one passage marked as a single move.
+A relation is a note that links two passages.
 
-Manual comparison with the published Complete Works supports a composite:
-captions 0–34 correspond to part of [Response to Welcome, dated 11 September
+The project's own record lists this as an English Speeches upload lasting 1,732 seconds (Measured).
+It appears in four playlists, and three of those are the same playlist (Measured).
+These are not four separate speeches.
+The source list says no transcript was requested.
+That field is out of date.
+A separate record shows the transcript was fetched, and 645 captions are stored.
+
+A person compared the captions by hand with the published Complete Works.
+The comparison supports a mixed text made from two speeches.
+Captions 0–34 match part of [Response to Welcome, dated 11 September
 1893](https://www.ramakrishnavivekananda.info/vivekananda/volume_1/addresses_at_the_parliament/v1_c1_response_to_welcome.htm).
-At 35 the text moves into [Paper on Hinduism, dated 19 September
+At line 35 the text moves into [Paper on Hinduism, dated 19 September
 1893](https://www.ramakrishnavivekananda.info/vivekananda/volume_1/addresses_at_the_parliament/v1_c1_paper_on_hinduism.htm).
-The first address's conclusion and portions of the second address are absent.
-This is a manual correspondence check, not exhaustive alignment. It establishes
-neither original audio nor the identity of the person whose voice is on the upload.
-The historical figure's delivery must remain unverified.
+The end of the first speech is missing.
+Parts of the second speech are missing.
+This was a hand check, not a full line-by-line match.
+It does not show that the audio is original.
+It does not show whose voice is on the upload.
+How the historical figure actually spoke must stay unchecked.
 
 ## Analyze the retained argument, not silently repaired prose
 
-The following analysis concerns the stored captions. Numerous substitutions
-damage names, concepts and ordinary words. Examples include the opening greeting,
-religious names around 41, the creation analogy around 99 and the ruler's answer
-around 350. The external text is not substituted into the raw transcript or counted
-as additional inspected upload content. Short omissions and corrupt joins also
-limit claims about smooth transitions.
+This reading is about the stored captions.
+Many wrong words damage names, ideas and ordinary words.
+Examples include the opening greeting, religious names near line 41, the creation comparison near line 99 and the ruler's answer near line 350.
+The published text is not pasted into the raw transcript.
+It is not counted as extra content read from the upload.
+Short gaps and broken joins also limit any claim about smooth links between parts.
 
 ## A common-center question organizes the exposition
 
-After thanks and tolerance claims (0–34), the text presents diverse beliefs and
-asks what common basis can contain them (35–51). The first explanatory move
-redefines a term: an objection about a timeless book receives an account of Vedas
-as accumulated spiritual laws, accompanied by a gravity analogy (52–77).
+The text opens with thanks and claims about tolerance (0–34).
+It then sets out many different beliefs and asks what common base can hold them (35–51).
+The first move of the explanation redefines a word.
+An objection says a timeless book is impossible.
+The reply describes the Vedas as spiritual laws gathered over time, and compares them with gravity (52–77).
 
-An objection about beginnings leads to an energy argument and parallel-lines
-image (78–112). Body and spirit, unequal circumstances, heredity and past actions
-then form another chain of questions and answers (113–183). These are theological
-and philosophical arguments in the source, not verified science. Historical
-demeaning descriptions of disability are not adopted, and the karmic account is
-not used to assign blame for real people's hardships.
+An objection about how things began leads to an argument about energy and an image of parallel lines (78–112).
+Body and spirit, unequal lives, heredity and past actions then form another chain of questions and answers (113–183).
+These are religious and philosophical arguments in the source.
+They are not checked science.
+The source's old, demeaning words about disability are not taken up here.
+The account of karma, meaning that past actions shape present life, is not used to blame real people for their hardships.
 
-The memory objection receives an analogy involving access to a familiar language
-(184–208). An analogy about remembering something already learned does not by
-itself establish the claimed access to past lives. The text calls for verification,
-but this review has no independent demonstration of that claim.
+The objection about memory gets a comparison with getting back a familiar language (184–208).
+A comparison with remembering something already learned does not by itself prove the claimed memory of past lives.
+The text calls for checking.
+This review has no independent proof of that claim.
 
 ## Some objections receive analogies; one retains an explicit unknown
 
-The question of how a perfect soul could mistake itself for an imperfect body is
-not resolved by another confident mechanism (209–256). The text criticizes labels
-that only rename the difficulty and admits not knowing. That local limit should
-remain beside, rather than be erased by, the stronger certainty elsewhere.
+One question asks how a perfect soul could mistake itself for an imperfect body.
+The text does not answer it with another confident explanation (209–256).
+It criticizes labels that only rename the problem, and it admits not knowing.
+That admission should stay next to the stronger certainty elsewhere in the text.
+It should not be erased by it.
 
-The next sequence shifts from causal helplessness to spiritual hope (257–316).
-Storm, boat and crushing-force images present the problem before an affirming
-identity is offered. The rhetorical change is observable; relief in actual
-listeners is not. Religious convictions are attributed respectfully rather than
-treated as measured psychological outcomes.
+The next part moves from feeling helpless about causes to spiritual hope (257–316).
+Images of a storm, a boat and a crushing force set out the problem.
+Then an affirming view of who the listener is is offered.
+The change in tone is visible in the words.
+Relief in real listeners is not.
+Religious beliefs are reported with respect.
+They are not treated as measured mental-health results.
 
 ## Stories and images carry different jobs
 
-The lotus image links involvement in the world with spiritual orientation.
-The ruler-and-queen story then distinguishes love for a return from love without
-one (317–358). The latter is preferred, but the former is not simply denied.
+The image of the lotus links living in the world with a spiritual direction.
+A story about a ruler and a queen then separates love that expects something back from love that does not (317–358).
+The second kind is preferred.
+The first kind is not simply denied.
 
-The following passage emphasizes realization over verbal assent (359–403).
-Claims of personal experience are presented as proof within the account; that
-does not supply public verification in this research. The response to an objection
-about lost individuality expands toward universal consciousness and a broad
-appeal to scientific unity (404–467). The claimed convergence is part of the
-historical argument, not a statement of current scientific consensus.
+The next passage puts direct experience above agreeing in words (359–403).
+The account presents personal experience as proof.
+That does not give public, checkable proof for this research.
+An objection says the self would be lost.
+The reply widens toward a universal consciousness and a broad appeal to the unity of science (404–467).
+That claimed agreement is part of the historical argument.
+It is not a statement of what scientists agree on today.
 
 ## Inclusion retains qualifications and tensions
 
-The defense of images compares symbolic practices across traditions and describes
-material images as aids to attention (468–499). It then uses stages and ascent
-imagery, a one-size-garment contrast, and an explicit qualification: the supports
-are not needed or compulsory for everyone (500–534).
+The defense of religious images compares symbolic practices across traditions (468–499).
+It describes physical images as aids to paying attention.
+It then uses images of stages and climbing, and a contrast with a garment made in one size (500–534).
+It also adds a clear limit: these aids are not needed or required for everyone.
 
-A concession about faults coexists with categorical claims about religious
-violence (535–552). Those generalizations are not independently established
-history. Colored glass and connecting-thread imagery then return to the opening
-question about apparent contradictions (553–599). Inclusion here is explained
-through the speaker's theological framework, not through independently recorded
-agreement by all the traditions discussed.
+The text admits faults, yet also makes sweeping claims about religious violence (535–552).
+Those general claims are not checked history.
+Images of colored glass and a connecting thread then return to the opening question about apparent contradictions (553–599).
+Here, including all traditions is explained through the speaker's own religious framework.
+It is not based on recorded agreement from all the traditions discussed.
 
-The closing universal-religion aspiration allows further development and condemns
-intolerance, but retains hierarchical and demeaning classifications of people
-(600–639). A summary of tolerance alone would omit that tension. Media labels
-occupy the tail (640–644); they establish no historical speech content.
+The closing hope for a universal religion leaves room for further growth and condemns intolerance (600–639).
+It also keeps ranked and demeaning ways of sorting people.
+A summary that mentions only tolerance would leave out that tension.
+Media labels fill the end (640–644).
+They are not part of any historical speech.
 
 ## What this source can support next
 
-The source can contribute a bounded text study of anticipated objections,
-redefinitions, analogies, explicit unknowns and optional supports. Before any
-delivery analysis, establish recording identity and continuity. Before precise
-quotation or event-level comparison, build a verified alignment that records
-omissions separately from the raw transcript. No original-voice attribution,
-scientific conclusion, general practice card or audiovisual finding is admitted.
+This source can support a limited study of the text.
+That study can cover expected objections, redefined words, comparisons, admitted unknowns and optional aids.
+Before any study of delivery, first confirm which recording this is and that it is continuous.
+Before exact quotation or comparison with the event, build a checked match against the published text.
+That match must record gaps separately from the raw transcript.
+This reading admits no claim about the original voice.
+It admits no scientific conclusion, no general practice card and no finding from audio or video.

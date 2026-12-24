@@ -83,6 +83,11 @@ UNMATCHED_CLUSTERS = [
 ]
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def evidence_sample(item: dict, review: dict, kind: str) -> dict:
     if kind == "episode":
         evidence = item.get("evidence_ids", [])
@@ -263,7 +268,7 @@ def render(report: dict) -> str:
         for item in theme["examples"][:5]:
             label = item.get("label") or item.get("relation_type")
             claim = f" — {item['claim']}" if item.get("claim") else ""
-            lines.append(f"- `{item['review_id']}` / `{item['video_id']}` / `{label}`{claim}; evidence: `{', '.join(item['evidence_ids'][:3])}`; [{item['writeup']}]({item['writeup']})")
+            lines.append(f"- `{item['review_id']}` / `{item['video_id']}` / `{label}`{claim}; evidence: `{', '.join(item['evidence_ids'][:3])}`; [{item['writeup']}]({md_href(item['writeup'])})")
         lines += ["", "Review the linked full-context writeup before converting this lead into a lesson or phrase form.", ""]
     lines += ["## Structural relation patterns", "", "These are the named relations recorded inside reviews. They are higher-level architecture leads and remain provisional until contextual and independent review.", "", "| Relation | Videos | Records | Candidate architecture |", "|---|---:|---:|---|"]
     for item in report["relation_patterns"]:
@@ -274,7 +279,7 @@ def render(report: dict) -> str:
             continue
         lines += [f"#### `{item['relation_type']}`", "", f"Candidate architecture: {item['candidate_form']}", ""]
         for example in item["examples"][:3]:
-            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['claim']}; evidence: `{', '.join(example['evidence_ids'][:3])}`; [{example['writeup']}]({example['writeup']})")
+            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['claim']}; evidence: `{', '.join(example['evidence_ids'][:3])}`; [{example['writeup']}]({md_href(example['writeup'])})")
         lines.append("")
     lines += ["## Additional clusters from previously unmatched labels", "", "These clusters are deliberately separate from the 22 broad themes. They are discovery leads mined from labels that did not match the first taxonomy pass; they need semantic review before becoming new lesson cards.", "", "| Cluster | Videos | Label hits | Candidate architecture |", "|---|---:|---:|---|"]
     for item in report["unmatched_clusters"]:
@@ -285,7 +290,7 @@ def render(report: dict) -> str:
             continue
         lines += [f"#### `{item['cluster_id']}`", "", f"Candidate architecture: {item['candidate_form']}", ""]
         for example in item["examples"][:3]:
-            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['label']}; evidence: `{', '.join(example['evidence_ids'][:3])}`; [{example['writeup']}]({example['writeup']})")
+            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['label']}; evidence: `{', '.join(example['evidence_ids'][:3])}`; [{example['writeup']}]({md_href(example['writeup'])})")
         lines.append("")
     lines += [
         "## Coverage gaps for the next mining pass", "",

@@ -2,81 +2,103 @@
 
 ## Evidence boundary
 
-All 87 retained captions / 1,028 stored words of `dKe3WbGR7Xs` were read in one
-visible output. Review `full-context-20260917-149` binds the hash, nine episodes
-and six relations. References below are caption ordinals, not verified media times.
-Metadata identifies Jennifer Aniston; the address thanks named peers and recognizes
-St. Jude. Original event identity, chronology and source claims were not independently
-verified. No patient records, medical evidence, audio or video were inspected.
+This page is the project's reading of one video's transcript.
+A transcript is the written words of a video.
+A caption is one short, timed line of those words.
+Numbers in brackets, such as (0–7), point to caption lines in order.
+They are line numbers, not checked times in the video.
+
+The project read all 87 kept captions of video `dKe3WbGR7Xs` in one pass (Measured).
+They hold 1,028 stored words (Measured).
+The review record is `full-context-20260917-149`.
+It stores a fingerprint (a hash) of the text, so any later change can be detected.
+It also stores nine episodes and six relations (Measured).
+An episode is one passage marked as a single move.
+A relation is a note that links two passages.
+
+The video's details name Jennifer Aniston.
+The speech thanks named peers and recognizes St. Jude.
+Nobody checked which event this was, the order of events, or the claims made in the speech.
+No patient records, medical evidence, audio or video were examined.
 
 ## Finding a voice is not presented as becoming fearless
 
-The opening acknowledges peers and mentions having written the speech down,
-then says decades in the industry have not made speaking easy (0–7). This is
-self-reported difficulty, not a measurement of anxiety or vocal delivery.
+She thanks her peers and says she wrote the speech down (0–7).
+She says decades in her industry have not made public speaking easy.
+That is her own report of difficulty.
+It is not a measure of anxiety or of how she used her voice.
 
-The speaker defines power through using a voice to support and connect people,
-distinguishing feeling strong from thinking of herself as powerful (8–20). A
-reference to abuse of power situates the reflection in an unspecified public
-moment; it does not establish a current-events claim.
+She defines power as using one's voice to support and connect people (8–20).
+She separates feeling strong from thinking of herself as powerful.
+She mentions abuse of power, which places her words in a public moment she does not name.
+That mention is not a claim about current events.
 
-The childhood account supplies the contrast: a parental figure dismissed her
-from a dinner conversation for having nothing interesting to add (21–30). The
-figure is not identified more specifically. The captioned age of 58 remains
-unverified rather than silently corrected from outside knowledge. Comfort giving
-voice to other people's words is contrasted with difficulty expressing her own.
-Acting experience therefore is not treated as equivalent to personal public voice.
+Her childhood story gives the contrast (21–30).
+A parent figure sent her away from a dinner conversation, saying she had nothing interesting to add.
+She does not say exactly who that was.
+The caption gives an age of 58.
+That age is left unchecked, not corrected from outside knowledge.
+She says she finds it easy to voice other people's words, and hard to express her own.
+So acting experience is not treated as the same as speaking in public as herself.
 
 ## Feedback changes the meaning of the platform, not every difficulty
 
-Reported messages from Friends viewers describe comfort during breakups or
-illness (34–39). These reports lead the speaker to reconsider the value of her
-platform. They are not independent health-outcome evidence, and the story does
-not say that every trace of speaking difficulty disappeared. The present-tense
-opening actually preserves that difficulty.
+She reports messages from viewers of Friends.
+They describe finding comfort in the show during breakups or illness (34–39).
+These messages lead her to rethink the value of her public role.
+They are not independent evidence about health.
+The story does not say that every trace of her difficulty in speaking went away.
+Her opening, spoken in the present tense, keeps that difficulty.
 
-A Marlo Thomas invitation then gives the narrative a concrete route into
-philanthropic participation (41–51). A gala film reportedly moves the speaker and
-leads to a desire to become involved. The stated twenty-five-year interval and
-other details are retained as source claims, not verified biography.
+An invitation from Marlo Thomas gives the story a concrete way into charity work (41–51).
+She says a film shown at a fundraising dinner moved her and made her want to help.
+The twenty-five years she mentions, and other details, are kept as her own claims.
+They are not checked biography.
 
 ## The child's question exposes a limit rather than supplying expertise
 
-The annual family encounter is called both the best and hardest day of the year
-(52–55), preserving mixed experience. A specific account of a child named Sawyer
-follows. After hearing a term repeated during a recorded appeal, the child asks
-what cancer is (56–64).
+She calls the yearly family day both the best and the hardest day of the year (52–55).
+That keeps a mixed experience.
+She then tells of a child named Sawyer.
+After hearing a word repeated during a recorded appeal, the child asks what cancer is (56–64).
 
-The speaker describes not feeling equipped to answer (65–70). No substantive
-answer is retained in this transcript. This is an important boundary: a vivid
-story about a question cannot be summarized as successful medical explanation.
-The narrative's interpretation of the child's understanding also remains the
-adult's account, not an independently assessed mental state.
+She says she did not feel able to answer (65–70).
+The transcript keeps no real answer.
+This limit matters.
+A vivid story about a question cannot be summed up as a successful medical explanation.
+Her reading of what the child understood is also the adult's account.
+Nobody assessed the child's state of mind.
 
-Descriptions of the children as joyful and fearless precede praise of the
-institution's care, financing and future treatments (71–79). These are advocacy
-claims. They do not establish that all children feel the same way, that the care
-is comparatively best, or that a cure will arrive. The analysis supplies no
-medical guidance or current cost assurance from this speech.
+She describes the children as joyful and fearless.
+She then praises the institution's care, its funding and future treatments (71–79).
+These are claims made to promote a cause.
+They do not show that every child feels the same way.
+They do not show that the care is the best available.
+They do not show that a cure will come.
+This reading gives no medical advice and no current promise about costs.
 
 ## The closing joins both stories through one object
 
-The table first marks exclusion: a child's contribution is treated as unworthy.
-At the close, every child deserves a seat, and every question has value even when
-adults lack an answer (80–83). This callback reverses the earlier judgment. It
-also integrates the Sawyer episode: not knowing the answer need not invalidate
-the question or the questioner.
+At first, the table marks being shut out: a child's contribution is treated as not worth hearing.
+At the close, she says every child deserves a seat, and every question has value even when adults do not have an answer (80–83).
+This return to the table reverses the earlier judgment.
+It also joins in the story about Sawyer.
+Not knowing an answer does not make the question, or the person asking it, worthless.
 
-That connection is more specific than a generic confidence message. The closing
-does not require the speaker to become all-knowing or fearless. Recognition is
-redirected toward the organization and shared power (84–86), rather than proving
-an individual transformation or audience effect.
+That link is more specific than a general message about confidence.
+The close does not need the speaker to know everything or to have no fear.
+She turns the praise toward the organization and toward shared power (84–86).
+That does not prove a personal change or an effect on the audience.
 
 ## Candidate comparison
 
-Compare delayed callbacks that reverse exclusion, distinctions between professional
-performance and personal voice, and validation of questions without an answer.
-Include cases where an evocative callback obscures unresolved claims. Test whether
-listeners retain both the inclusive message and the explicit limits of knowledge.
-No verified delivery behavior, treatment benefit or general practice card is
-established by this transcript-only reading.
+Ideas to compare across other speeches:
+
+- a story that comes back late and reverses an earlier exclusion;
+- the difference between performing as a job and speaking in one's own voice;
+- treating a question as valuable when there is no answer.
+
+Include cases where a moving return to an earlier image hides claims that were never settled.
+Test whether listeners remember both the welcoming message and the clear limits on what anyone knew.
+This reading is based on the transcript only.
+It establishes no checked delivery behavior, no treatment benefit and no general practice card.

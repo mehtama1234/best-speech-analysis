@@ -61,6 +61,11 @@ DRAFT_TEMPLATES = {
 }
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def build() -> dict:
     cards = {card["card_id"]: card for card in json.loads(CARDS.read_text())["cards"]}
     sequences = []
@@ -97,7 +102,7 @@ def render(report: dict) -> str:
             lines += [f"{number}. **{step['title']}** — {step['form']}", f"   Practice: {step['practice']}", f"   Check: {step['check']}"]
             for example in step["examples"]:
                 label = example.get("label") or example.get("relation_type") or "source example"
-                lines.append(f"   Source: `{example['review_id']}` / `{example['video_id']}` / {label}; evidence `{', '.join(example['evidence_ids'][:3])}` ([{example['writeup']}]({example['writeup']}))")
+                lines.append(f"   Source: `{example['review_id']}` / `{example['video_id']}` / {label}; evidence `{', '.join(example['evidence_ids'][:3])}` ([{example['writeup']}]({md_href(example['writeup'])}))")
         lines += ["", "Draft with these sentence stems:"]
         for number, section in enumerate(sequence["draft_template"], 1):
             label = section["section_id"].replace("_", " ").title()
