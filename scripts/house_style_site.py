@@ -153,9 +153,16 @@ def next_step(href: str, label: str, why: str, more: list[tuple[str, str]] | Non
 
 # --------------------------------------------------------------------------- figure
 
-def pipeline_figure(stations: list[tuple[str, str]], focus: int, notrun: int | None, *, title: str, caption: str, n: int = 1) -> str:
+def pipeline_figure(stations: list[tuple[str, str]], focus: int, notrun: int | None, *, title: str, caption: str, n: int = 1,
+                    label: str = "Illustrative", source: str = "") -> str:
     """Boxes in a row joined by tubes. ``stations`` holds (name, value) pairs taken from real records.
-    The box at ``focus`` is the page's one rust mark; the box at ``notrun`` is drawn as a dashed ghost."""
+    The box at ``focus`` is the page's one rust mark; the box at ``notrun`` is drawn as a dashed ghost.
+    House rule: Illustrative only when no station shows a number. A figure that shows counts takes
+    ``label="Measured"`` and names the record the counts come from in ``source``."""
+    if label == "Illustrative" and any(re.search(r"\d", v) for _n, v in stations):
+        raise ValueError(f"{title!r} shows numbers, so it cannot be labelled Illustrative")
+    if label == "Measured" and not source:
+        raise ValueError(f"{title!r} is labelled Measured but names no source")
     S = Scene(14, gp=False)
     gap = 8
     S.slab(-1, -1, gap * (len(stations) - 1) + 6, 7, .5, grid=None)
@@ -175,7 +182,10 @@ def pipeline_figure(stations: list[tuple[str, str]], focus: int, notrun: int | N
             S.callout((i * gap + 2, 2, 3.7), 0, -44, str(i + 1), name, value, state=state, side="above", phone=True)
         else:
             S.callout((i * gap + 2, 4, 1.2), -10, 56, str(i + 1), name, value, state=state, side="below", phone=True)
-    return S.figure(title, "Illustrative", n=n, caption=caption, labels_ok=LABELS)
+    fig = S.figure(title, label, n=n, caption=caption, labels_ok=LABELS)
+    if source:
+        fig = fig[: -len("</figure>")] + f'<p class="rs-figsrc">Source: {esc(source)}</p></figure>'
+    return fig
 
 
 # --------------------------------------------------------------------------- markdown

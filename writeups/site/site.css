@@ -118,3 +118,6 @@
 /* phone fit: long names (snake_case labels, file paths) wrap instead of pushing the page sideways at 390 px */
 .rs-doc h1,.rs-doc h2,.rs-doc h3,.rs-doc h4,.rs-doc summary,.rs-doc td,.rs-doc th,.rs-doc p,.rs-doc li{overflow-wrap:anywhere}
 .rs-doc summary{min-width:0}
+
+/* the source line under a figure that shows measured counts */
+.rs-figsrc{margin:var(--s1) 0 0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--quiet);overflow-wrap:anywhere}

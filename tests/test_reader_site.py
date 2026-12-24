@@ -56,6 +56,19 @@ class ReaderSiteCoverageTests(unittest.TestCase):
             self.assertIn('class="hk-figure', text, rel)
             self.assertIn("Your next step", text, rel)
 
+    def test_no_illustrative_drawing_shows_numbers(self):
+        out = subprocess.run([sys.executable, str(ROOT / "writeups/kit/check_labels.py"), str(ROOT / "writeups")], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout)
+
+    def test_figure_with_numbers_must_name_its_source(self):
+        from house_style_site import pipeline_figure
+        with self.assertRaises(ValueError):
+            pipeline_figure([("A", "3 items"), ("B", "x")], 0, None, title="t", caption="c")
+        with self.assertRaises(ValueError):
+            pipeline_figure([("A", "3 items"), ("B", "x")], 0, None, title="t", caption="c", label="Measured")
+        fig = pipeline_figure([("A", "3 items"), ("B", "x")], 0, None, title="t", caption="c", label="Measured", source="a file")
+        self.assertIn("Source: a file", fig)
+
     def test_bridge_is_built_from_the_current_kit(self):
         out = subprocess.run([sys.executable, str(ROOT / "scripts/build_kit_bridge.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stdout)
