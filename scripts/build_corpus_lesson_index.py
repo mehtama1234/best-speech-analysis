@@ -11,6 +11,10 @@ from __future__ import annotations
 import json
 from collections import Counter
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 
 def _load_registry(root: Path) -> dict[str, dict]:
@@ -208,7 +212,7 @@ function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach
 input.addEventListener('input',filter);filter();
 </script>
 """
-    (root / "writeups/corpus-lesson-index.html").write_text(html)
+    (root / "writeups/corpus-lesson-index.html").write_text(fit(html))
     return result
 
 

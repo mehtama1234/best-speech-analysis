@@ -29,7 +29,7 @@ from house_style_site import (  # noqa: E402
 
 READ = WRITEUPS / "read"
 COVERAGE = ROOT / "research/reader-site-coverage.json"
-SKIP_PREFIXES = ("writeups/house-kit/", ".github/", ".claude/")
+SKIP_PREFIXES = ("writeups/house-kit/", "writeups/kit/", ".github/", ".claude/")
 
 
 def md_files() -> list[str]:

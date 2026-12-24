@@ -6,6 +6,10 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "research/external-review-gate-index.json"
@@ -51,7 +55,7 @@ def write_outputs() -> dict:
     lines += ["", "## Operating rule", "", "Use the form only after reading its claim boundary. Validate every export, compare independent exports where a comparator is supplied, preserve disagreements, and adjudicate before changing any research denominator or lesson status.", ""]
     OUT_MD.write_text("\n".join(lines))
     rows = "".join(f"<tr><td><code>{html.escape(g['gate_id'])}</code></td><td>{html.escape(g['title'])}</td><td>{html.escape(g['status'])}</td><td>{g['item_count']}</td><td><a href='../{html.escape(g['form'], quote=True)}'>form</a></td><td><code>{html.escape(g['validator'])}</code></td><td><code>{html.escape(g['comparator_or_summarizer'])}</code></td></tr>" for g in index["gates"])
-    OUT_HTML.write_text(f"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>External review gate index</title><style>body{{font:15px/1.45 system-ui,sans-serif;max-width:1200px;margin:2rem auto;padding:0 1rem}}table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #ccd3da;padding:.45rem;text-align:left;vertical-align:top}}.notice{{background:#fff6d6;border-left:4px solid #b8860b;padding:1rem}}</style><h1>External review and data-collection gate index</h1><div class='notice'>{html.escape(index['claim_boundary'])}</div><table><thead><tr><th>Gate</th><th>Purpose</th><th>Status</th><th>Items/tasks</th><th>Form</th><th>Validator</th><th>Comparator/summary</th></tr></thead><tbody>{rows}</tbody></table><p>Validate every export; preserve disagreement; adjudicate before promotion.</p>")
+    OUT_HTML.write_text(fit(f"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>External review gate index</title><style>body{{font:15px/1.45 system-ui,sans-serif;max-width:1200px;margin:2rem auto;padding:0 1rem}}table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #ccd3da;padding:.45rem;text-align:left;vertical-align:top}}.notice{{background:#fff6d6;border-left:4px solid #b8860b;padding:1rem}}</style><h1>External review and data-collection gate index</h1><div class='notice'>{html.escape(index['claim_boundary'])}</div><table><thead><tr><th>Gate</th><th>Purpose</th><th>Status</th><th>Items/tasks</th><th>Form</th><th>Validator</th><th>Comparator/summary</th></tr></thead><tbody>{rows}</tbody></table><p>Validate every export; preserve disagreement; adjudicate before promotion.</p>"))
     print(json.dumps({"output": str(OUT_JSON.relative_to(ROOT)), "gate_count": len(index["gates"])}, indent=2))
     return index
 
