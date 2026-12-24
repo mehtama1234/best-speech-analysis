@@ -177,7 +177,7 @@ def render(report: dict) -> str:
 
 
 def render_html(report: dict) -> str:
-    from house_style_site import WRITEUPS, counts, esc, hero, labels_key, next_step, page, pipeline_figure
+    from house_style_site import WRITEUPS, counts, esc, hero, labels_key, next_step, numlabel, page, pipeline_figure
 
     coverage = report["coverage"]
     layers = report["discovery_layers"]
@@ -198,8 +198,9 @@ def render_html(report: dict) -> str:
         source="research/presentation-pattern-atlas.json (coverage and discovery layers)",
     )
     open_ = [
-        "This page is a map of every speaking pattern the project found, and every tool for practising them.",
-        "It is for anyone getting ready to give a talk. You will learn which of six talk shapes to start from, and where to practise each step.",
+        "This page lists every speaking pattern the project found, and every tool for practising them.",
+        "It is for anyone getting ready to give a talk. A talk shape is a full order of steps for a whole talk."
+        " You will learn which of six talk shapes to start from, and where to practise each step." + numlabel("Measured"),
     ]
     numbers = counts(
         [

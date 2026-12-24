@@ -81,9 +81,11 @@ details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); } a 
 </head>
 <body><main>
 <h1>Amazing presentation patterns</h1>
-<p class="muted">55 source-linked candidate patterns across the fixed 480-video inventory: 395 project-generated single-pass full-context transcript reviews (not independent human validation), 71 direct recovered transcript candidates, 11 alternate-source candidates, and 1 external transcript candidate.</p>
-<p class="muted"><a href="all-55-pattern-evidence.md">Open the all-55 evidence matrix</a> · <a href="recovered-pattern-candidate-cards.md">Open recovered candidate cards</a> · <a href="recovered-pattern-independent-review.html">Open blinded review</a> · <a href="corpus-coverage-audit.md">Open the coverage audit</a></p>
-<p class="boundary">These are drafting structures and discovery candidates. They are not proof of speaker intent, universal effectiveness, or listener outcomes. Adapt the structure to your own evidence, audience and voice.</p>
+<p class="muted">This page lets you search all 55 possible speaking patterns the project found. They come from a fixed list of 480 videos. <span class="tag">Measured</span></p>
+<p class="muted">For 395 of those videos, the project read the full transcript once, on its own. Nobody outside the project has checked those readings. <span class="tag">Measured</span></p>
+<p class="muted">The project also recovered 71 transcripts directly, 11 from other sources and 1 from an outside transcript. These are possible matches that nobody has checked by hand. <span class="tag">Measured</span></p>
+<p class="muted"><a href="all-55-pattern-evidence.md">See the evidence for all 55 patterns</a> · <a href="recovered-pattern-candidate-cards.md">See the cards for recovered transcripts</a> · <a href="recovered-pattern-independent-review.html">See the blind review</a> · <a href="corpus-coverage-audit.md">See the coverage check</a></p>
+<p class="boundary">Use these patterns to help you draft a talk. They do not show what a speaker meant. They do not show that a pattern works for every audience, or how listeners responded. Change each pattern to fit your own facts, audience and voice.</p>
 <div class="controls"><input id="search" type="search" placeholder="Search themes, forms, or source labels…"><select id="category"><option value="">All categories</option>__OPTIONS__</select><input id="topic" type="text" placeholder="Presentation topic"><input id="audience" type="text" placeholder="Audience"><input id="outcome" type="text" placeholder="Desired outcome"></div>
 <p id="count" class="muted"></p><section id="cards" class="grid"></section><p id="empty" class="empty" hidden>No patterns match that search.</p>
 </main>

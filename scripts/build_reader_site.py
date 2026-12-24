@@ -24,7 +24,8 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from house_style_site import (  # noqa: E402
-    ROOT, WRITEUPS, counts, esc, fold_sections, hero, labels_key, next_step, page, pipeline_figure, rel, render_markdown,
+    ROOT, WRITEUPS, counts, esc, fold_sections, hero, labels_key, next_step, numlabel, page, pipeline_figure, rel,
+    render_markdown,
 )
 
 READ = WRITEUPS / "read"
@@ -216,8 +217,9 @@ class Site:
                            f'<div class="hk-fold__body"><ul>{lis}</ul></div></details>')
             first = False
         body = f"""<main id="main" class="rs-main">
-{hero(kicker=["Library", f"{len(rows)} write-ups"], title_html="Every write-up, <em>as a readable page.</em>",
-      opening=["This library lists every Markdown write-up in the project, each shown as a page. It is for readers who want one topic in full. You will find guides for learners first and project records last.",
+{hero(kicker=["Library", "All write-ups"], title_html="Every write-up, <em>as a readable page.</em>",
+      opening=[f"This library lists all {len(rows)} written reports in the project, each shown as a page." + numlabel("Measured")
+               + " It is for readers who want one topic in full. Guides for learners come first and project records come last.",
                "Each group opens when you press its name."],
       figure_html=self.library_figure(by_group))}
 {''.join(shelves)}
@@ -260,43 +262,49 @@ class Site:
         out = WRITEUPS / "index.html"
         r = lambda p: rel(out, p)  # noqa: E731
         routes = [
-            ("Write a talk", "A fieldbook with seven speaking problems, 55 entries, an exercise for each and a full sample talk.", "speaking-patterns-fieldbook.html", "Open the fieldbook"),
-            ("Learn the method", "One lesson, step by step: from a real example to your own words, a practice run and a listener check.", r(self.pages["writeups/start-here.md"]), "Start here"),
-            ("Choose a talk shape", "Six full talk shapes and the tools for practising each move.", "presentation-pattern-atlas.html", "Open the pattern atlas"),
-            ("Explain the project to others", "A plain tour for people who will review or share this work.", "stakeholder-tutorial.html", "Read the tutorial"),
-            ("Browse every pattern", "Search all 55 patterns, with source examples and uses.", "amazing-presentation-patterns.html", "Open the pattern browser"),
-            ("Read every write-up", f"All {n_docs} Markdown write-ups, each as a page.", r(READ / "index.html"), "Open the library"),
+            ("Write a talk", "A practice book with seven speaking problems and 55 entries. Each entry has an exercise. The book ends with a full sample talk.",
+             "Measured", "speaking-patterns-fieldbook.html", "Open the practice book"),
+            ("Learn the method", "One lesson, step by step. You start from a real example and put it in your own words. Then you practise it and ask a listener what they heard.",
+             "", r(self.pages["writeups/start-here.md"]), "Start here"),
+            ("Choose a talk shape", "Six talk shapes, each a full order of steps for a whole talk. Each step has a tool to practise it.",
+             "Measured", "presentation-pattern-atlas.html", "Open the pattern atlas"),
+            ("Explain the project to others", "A plain guide for people who will review or share this work.", "", "stakeholder-tutorial.html", "Read the guide"),
+            ("Browse every pattern", "Search all 55 patterns. Each one has examples from the sources and ways to use it.",
+             "Measured", "amazing-presentation-patterns.html", "Open the pattern browser"),
+            ("Read every write-up", f"All {n_docs} written reports from the project, each shown as a page.", "Measured", r(READ / "index.html"), "Open the library"),
         ]
-        cards = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p><a href="{esc(h)}">{esc(a)} &rarr;</a></li>' for t, d, h, a in routes)
+        cards = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}{numlabel(lab) if lab else ""}</p><a href="{esc(h)}">{esc(a)} &rarr;</a></li>'
+                        for t, d, lab, h, a in routes)
         figure = pipeline_figure(
-            [("Source list", "480 videos"), ("Transcripts", "395 with words"), ("Project reviews", "395, one pass each"),
-             ("Patterns", "55 candidates"), ("Independent check", "Not run")],
-            focus=2, notrun=4, title="From a list of videos to candidate speaking patterns",
-            caption="How 480 listed videos became 55 candidate patterns; no independent check yet", label="Measured",
+            [("Source list", "480 videos"), ("Transcripts", "395 with words"), ("Project reviews", "395, read once each"),
+             ("Patterns", "55 possible"), ("Outside check", "Not run")],
+            focus=2, notrun=4, title="From a list of videos to possible speaking patterns",
+            caption="How 480 listed videos led to 55 possible patterns. Nobody outside the project has checked them yet.", label="Measured",
             source="research/corpus-overview.json (videos listed, transcripts with words) and research/all-55-pattern-evidence.json (reviews, patterns)",
         )
         numbers = counts([
-            ("Videos listed", "480", "in the source list", "Measured"),
-            ("Reviewed", "395", "full transcripts, read once by the project", "Measured"),
-            ("Patterns", "55", "candidates found in the reviews", "Measured"),
-            ("Jobs promoted", "0 of 18", "speaking jobs passed every check", "Measured"),
+            ("Videos listed", "480", "videos in the source list", "Measured"),
+            ("Reviewed", "395", "full transcripts, each read once by the project", "Measured"),
+            ("Patterns", "55", "possible patterns found in the reviews", "Measured"),
+            ("Jobs passed", "0 of 18", "speaking jobs have passed every check", "Measured"),
             ("Audience effect", "Not known", "no audience test yet", "Not known"),
         ], "The study in numbers")
         body = f"""<main id="main" class="rs-main">
-{hero(kicker=["Speech study", "Home"], title_html="How talks are built, <em>read from 395 transcripts.</em>",
-      opening=["This site holds one project's study of public speeches, interviews and conversations. It is for anyone who plans, gives or reviews a talk. You will find ways to open, explain, answer and close, each with a real example and a short exercise.",
-               "The patterns are leads, not proven rules. The project read each transcript once by itself. No independent person has checked those readings. No audience test has been run."],
-      figure_html=figure, meta=["candidate patterns", "independent check: not run"])}
+{hero(kicker=["Speech study", "Home"], title_html="How talks are built, <em>read from real transcripts.</em>",
+      opening=["This site holds one project's study of public speeches, interviews and conversations. It is for anyone who plans, gives or reviews a talk. You will find ways to open, explain, answer and close a talk. Each comes with a real example and a short exercise.",
+               "The patterns are early findings, not proven rules. The project read each transcript once, on its own. Nobody outside the project has checked those readings. Nobody has tested the patterns on an audience."],
+      figure_html=figure, meta=["possible patterns", "outside check: not run"])}
 {numbers}
 {labels_key()}
 <section aria-labelledby="routes-h"><h2 id="routes-h">Where to go</h2><ul class="rs-routes">{cards}</ul></section>
 <section class="rs-limits" aria-labelledby="limits-h"><h2 id="limits-h">What this study cannot tell you yet</h2>
 <ul><li>It cannot show that a pattern works for every audience.</li>
 <li>It cannot show what a speaker meant to do.</li>
-<li>Timing and body measures cannot show feelings, confidence or honesty.</li>
-<li>No learner or listener test has been run.</li></ul>
-<p>The checks that are still open are listed in the <a href="{esc(r(self.pages["writeups/validation-handoff.md"]))}">validation handoff</a>.</p></section>
-{next_step(r(self.pages["writeups/start-here.md"]), "Start here", "The start page takes one lesson from the evidence to your own practice attempt, in about five minutes.", [(r(READ / "index.html"), "See all write-ups")])}
+<li>Measures of timing and body movement cannot show what a speaker felt. They cannot show how sure a speaker was, or whether they were honest.</li>
+<li>Nobody has yet tested the patterns with learners or listeners.</li></ul>
+<p>The checks still to be done are listed on the page of open checks, the <a href="{esc(r(self.pages["writeups/validation-handoff.md"]))}">validation handoff</a>.</p></section>
+{next_step(r(self.pages["writeups/start-here.md"]), "Start here", "", [(r(READ / "index.html"), "See all write-ups")],
+           why_html="The start page takes you through one lesson, from a real example to your own practice attempt. It takes about five minutes." + numlabel("Planning estimate"))}
 </main>"""
         out.write_text(page(out, title="Speech patterns: study notes", description="A study of how public talks are built, with practice guides and honest limits.", body=body, nav_current="home"), encoding="utf-8")
 
@@ -356,24 +364,26 @@ def _tutorial_counts() -> str:
 
 SPECIAL = {
     "writeups/start-here.md": {
-        "kicker": ["Start here", "5 min route"],
+        "kicker": ["Start here", "Practice guide"],
         "title_html": "Start here: <em>one lesson, from example to practice.</em>",
         "opening": [
-            "This page shows the shortest way to use the study. It is for anyone who wants to try one speaking pattern this week. You will pick a real example, put its steps into your own words, try it, and ask a listener what they heard.",
-            "The patterns are leads, not proven rules. No independent person has checked them yet.",
+            "This page shows the shortest way to use the study. It is for anyone who wants to try one speaking pattern this week. It takes about 5 minutes." + numlabel("Planning estimate"),
+            "You pick a real example and put its steps into your own words. Then you try it and ask a listener what they heard.",
+            "The patterns are early findings, not proven rules. Nobody outside the project has checked them yet.",
         ],
         "figure": _start_figure,
-        "meta": ["practice guide", "independent check: not run"],
+        "meta": ["practice guide", "outside check: not run"],
         "next": lambda out: ("../speaking-patterns-fieldbook.html", "Open the fieldbook",
                              "Pick one of its seven speaking problems and do its first exercise.",
                              [("../stakeholder-tutorial.html", "Read the stakeholder tutorial"), ("index.html", "See all write-ups")]),
     },
     "writeups/stakeholder-tutorial.md": {
         "kicker": ["Tutorial", "For reviewers"],
-        "title_html": "Speech Learning System: <em>a tour for reviewers.</em>",
+        "title_html": "Speech Learning System: <em>a guide for reviewers.</em>",
         "opening": [
-            "This tutorial explains what the study is, what it has covered and how a learner uses it. It is for people who will review, fund or share the work. You will learn what the evidence can show, what it cannot show, and what you can check.",
-            "The counts describe coverage. They do not show that any pattern works.",
+            "This guide explains what the study is, how much it has covered and how a learner uses it. It is for people who will review, fund or share the work.",
+            "You will learn what the evidence can show and what it cannot. You will also learn what you can check yourself.",
+            "The counts show how much material the study covered. They do not show that any pattern works.",
         ],
         "figure": _tutorial_figure,
         "counts": _tutorial_counts,

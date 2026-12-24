@@ -141,11 +141,17 @@ def labels_key() -> str:
     )
 
 
-def next_step(href: str, label: str, why: str, more: list[tuple[str, str]] | None = None) -> str:
+def numlabel(label: str) -> str:
+    """The evidence label for a number in running text, set after the sentence that holds it."""
+    return f' <span class="rs-numlabel">{esc(label)}</span>'
+
+
+def next_step(href: str, label: str, why: str, more: list[tuple[str, str]] | None = None, why_html: str = "") -> str:
+    """``why`` is plain text; ``why_html`` replaces it when the reason holds a labelled number."""
     links = "".join(f'<li><a href="{esc(h)}">{esc(t)}</a></li>' for h, t in (more or []))
     return f"""<section class="rs-next" aria-labelledby="next-h">
   <h2 id="next-h">Your next step</h2>
-  <p>{esc(why)}</p>
+  <p>{why_html or esc(why)}</p>
   <p><a class="hk-btn" href="{esc(href)}">{esc(label)}</a></p>
   {f'<ul class="rs-next__more">{links}</ul>' if links else ''}
 </section>"""
