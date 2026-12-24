@@ -37,7 +37,7 @@ class ReaderSiteCoverageTests(unittest.TestCase):
     def test_every_tracked_markdown_file_has_a_page(self):
         report = json.loads((ROOT / "research/reader-site-coverage.json").read_text())
         tracked = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-        tracked = sorted(p for p in tracked if not p.startswith(("writeups/house-kit/", ".github/", ".claude/")))
+        tracked = sorted(p for p in tracked if not p.startswith(("writeups/house-kit/", "writeups/kit/", ".github/", ".claude/")))
         self.assertEqual(sorted(r["md"] for r in report["pages"]), tracked)
         for row in report["pages"]:
             page = ROOT / row["page"]
@@ -49,10 +49,16 @@ class ReaderSiteCoverageTests(unittest.TestCase):
         for rel in ("writeups/index.html", "writeups/read/start-here.html", "writeups/stakeholder-tutorial.html",
                     "writeups/presentation-pattern-atlas.html", "writeups/read/index.html"):
             text = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("house-kit/tokens.css", text, rel)
+            self.assertIn("kit/tokens.css", text, rel)
+            self.assertIn("site/bridge.css", text, rel)
+            self.assertNotIn("house-kit/tokens.css", text, rel)
             self.assertEqual(text.count("<h1"), 1, rel)
             self.assertIn('class="hk-figure', text, rel)
             self.assertIn("Your next step", text, rel)
+
+    def test_bridge_is_built_from_the_current_kit(self):
+        out = subprocess.run([sys.executable, str(ROOT / "scripts/build_kit_bridge.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stdout)
 
 
 if __name__ == "__main__":

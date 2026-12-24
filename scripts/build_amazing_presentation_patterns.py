@@ -6,6 +6,10 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "research/exhaustive-pattern-inventory.json"
@@ -150,5 +154,5 @@ render();
 
 if __name__ == "__main__":
     cards = load_cards()
-    OUTPUT.write_text(render(cards))
+    OUTPUT.write_text(fit(render(cards)))
     print("amazing presentation patterns: " + str(len(cards)) + " cards written to " + str(OUTPUT))

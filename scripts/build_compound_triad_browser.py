@@ -6,6 +6,10 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "research/compound-pattern-triads.json"
@@ -21,5 +25,5 @@ def build() -> str:
 
 
 if __name__ == "__main__":
-    OUT.write_text(build().replace("status.textContent", "document.getElementById('status').textContent"))
+    OUT.write_text(fit(build().replace("status.textContent", "document.getElementById('status').textContent")))
     print(f"compound triad browser: {len(json.loads(SOURCE.read_text())['triads'])} triads")

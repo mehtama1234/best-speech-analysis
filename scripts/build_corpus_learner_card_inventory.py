@@ -14,6 +14,10 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "research/corpus-lesson-index.json"
@@ -411,7 +415,7 @@ def build() -> dict:
     page = page.replace("<span id='study-status' class='muted'></span><br>", "<span id='study-status' class='muted'></span>" + practice_html + "<br>")
     practice_js = ";const practiceLog=[];function currentCard(){return document.querySelector('.card.selected')}function field(id){return document.querySelector('#'+id).value.trim()}function clearPractice(){['practice-wording','listener-restatement','practice-nonfit','practice-revision'].forEach(id=>document.querySelector('#'+id).value='')}document.querySelector('#save-practice').onclick=()=>{const c=currentCard();if(!c){document.querySelector('#practice-status').textContent=' Select a practice card first.';return}practiceLog.push({record_type:'local_learner_practice',schema_version:'1.0',created_at:new Date().toISOString(),card_id:c.dataset.cardId,video_id:c.dataset.videoId,title:c.dataset.title,canonical_job:c.dataset.job,source_evidence_ids:c.dataset.sourceEvidence.split(',').filter(Boolean),delivery_mode:document.querySelector('#practice-mode').value,adapted_wording:field('practice-wording'),listener_restatement:field('listener-restatement'),non_fit_or_safety_note:field('practice-nonfit'),revision:field('practice-revision'),claim_boundary:'Learner practice record; not independent validation or proof of listener effectiveness.'});document.querySelector('#practice-status').textContent=' Saved '+practiceLog.length+' practice record(s).';clearPractice()};document.querySelector('#download-practice').onclick=()=>{if(!practiceLog.length){document.querySelector('#practice-status').textContent=' Save a practice record first.';return}const blob=new Blob([JSON.stringify({schema_version:'1.0',record_type:'local_learner_practice_log',claim_boundary:'Learner practice records are not independent validation or proof of effectiveness.',records:practiceLog},null,2)+'\\n'],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='corpus-learner-practice-log.json';a.click();URL.revokeObjectURL(u)}"
     page = page.replace("</script>", practice_js + "</script>", 1)
-    HTML.write_text(page.replace("__JOBS__", jobs_select).replace("__RELATIONS__", relation_select).replace("__CARDS__", "\n".join(articles)))
+    HTML.write_text(fit(page.replace("__JOBS__", jobs_select).replace("__RELATIONS__", relation_select).replace("__CARDS__", "\n".join(articles))))
     return report
 
 
