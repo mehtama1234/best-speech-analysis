@@ -15,6 +15,11 @@ OUT = ROOT / "research/compound-pattern-triads.json"
 MD = ROOT / "writeups/compound-pattern-triads.md"
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def build() -> dict:
     inventory = json.loads(IN.read_text())
     evidence = {}
@@ -83,7 +88,7 @@ def render(report: dict) -> str:
     for triad in report["triads"]:
         lines += [f"## {triad['triad_id']}", "", f"**Co-occurrence:** {triad['cooccurrence_review_count']} reviews", "", f"**Candidate form:** {triad['candidate_form']}", "", f"**Practice:** {triad['practice_prompt']}", "", f"**Self-check:** {triad['self_check']}", "", f"**Non-fit:** {triad['non_fit_warning']}", "", "**Source examples:**"]
         for example in triad["examples"]:
-            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {' + '.join(example['pattern_labels'])}; evidence `{example['evidence_ids'][0][0]}`, `{example['evidence_ids'][1][0]}`, `{example['evidence_ids'][2][0]}` ([source]({example['writeup']}))")
+            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {' + '.join(example['pattern_labels'])}; evidence `{example['evidence_ids'][0][0]}`, `{example['evidence_ids'][1][0]}`, `{example['evidence_ids'][2][0]}` ([source]({md_href(example['writeup'])}))")
             for index, excerpt in enumerate(example["excerpts"], 1):
                 if excerpt:
                     lines.append(f"  > Move {index}: {excerpt}")

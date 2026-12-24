@@ -15,6 +15,11 @@ OUT = ROOT / "research/compound-pattern-bundles.json"
 MD = ROOT / "writeups/compound-pattern-bundles.md"
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def build() -> dict:
     inventory = json.loads(IN.read_text())
     evidence_map = {}
@@ -104,7 +109,7 @@ def render(report: dict) -> str:
     for bundle in report["bundles"]:
         lines += [f"## {bundle['bundle_id']}", "", f"**Co-occurrence:** {bundle['cooccurrence_review_count']} reviews / {bundle['cooccurrence_video_count']} videos", "", f"**Candidate form:** {bundle['candidate_form']}", "", f"**Practice:** {bundle['practice_prompt']}", "", f"**Self-check:** {bundle['self_check']}", "", f"**Non-fit:** {bundle['non_fit_warning']}", "", "**Source examples:**"]
         for example in bundle["examples"]:
-            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['left_label']} + {example['right_label']} ([source]({example['writeup']})); evidence: `{example['left_evidence_ids'][0]}`, `{example['right_evidence_ids'][0]}`")
+            lines.append(f"- `{example['review_id']}` / `{example['video_id']}` — {example['left_label']} + {example['right_label']} ([source]({md_href(example['writeup'])})); evidence: `{example['left_evidence_ids'][0]}`, `{example['right_evidence_ids'][0]}`")
             if example.get("left_excerpt") or example.get("right_excerpt"):
                 lines.append(f"  > First move: {example.get('left_excerpt', '')}  ")
                 lines.append(f"  > Second move: {example.get('right_excerpt', '')}")

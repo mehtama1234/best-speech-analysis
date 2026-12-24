@@ -12,8 +12,8 @@ communication jobs, repeatable verbal forms, delivery/nonverbal inspection,
 practice loop, validation gates and honest definition of done.
 
 The broader YouTube channel and curriculum atlas is being joined through the
-[unified integration plan](../speaking-humor-and-communication-concepts-research/analysis/unified-integration-plan.md)
-and its [machine-readable integration manifest](../speaking-humor-and-communication-concepts-research/analysis/unified-integration-manifest.json).
+unified integration plan
+and its machine-readable integration manifest (both kept in the separate speaking-humor-and-communication-concepts-research repository).
 That bridge keeps this repository's stricter evidence and validation boundary
 separate from transcript-derived channel findings.
 The current Ali Siddiq and Dry Bar wave-2 handoffs are recorded in

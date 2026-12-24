@@ -17,6 +17,11 @@ MD = ROOT / "writeups/expanded-pattern-candidate-cards.md"
 HTML = ROOT / "writeups/expanded-pattern-candidate-cards.html"
 
 
+
+def md_href(path: str) -> str:
+    """Links in writeups/*.md are relative to writeups/, so drop the folder prefix."""
+    return path[len("writeups/"):] if path.startswith("writeups/") else path
+
 def card(source: dict, card_id: str, title: str, form_key: str, form: str, examples: list[dict], count: int, video_count: int, evidence_map: dict[str, dict], shortlisted: bool = False) -> dict:
     enriched_examples = []
     for example in examples[:8]:
@@ -128,7 +133,7 @@ def render(report: dict) -> str:
         for e in c["examples"][:5]:
             label = e.get("label") or e.get("relation_type")
             claim = f" — {e['claim']}" if e.get("claim") else ""
-            lines.append(f"- `{e['review_id']}` / `{e['video_id']}` / `{label}`{claim}; evidence `{', '.join(e['evidence_ids'][:4])}`; [{e['writeup']}]({e['writeup']})")
+            lines.append(f"- `{e['review_id']}` / `{e['video_id']}` / `{label}`{claim}; evidence `{', '.join(e['evidence_ids'][:4])}`; [{e['writeup']}]({md_href(e['writeup'])})")
             if e.get("excerpt"):
                 lines.append(f"  > {e['excerpt']}")
         lines += ["", "---", ""]

@@ -2,41 +2,58 @@
 
 ## Evidence boundary
 
-All 277 retained captions / 3,012 stored words of `lJP4b36pTuw` were read in
-consecutive visible outputs 0–139 and 140–276. Review
-`full-context-20260917-148` binds the hash, fifteen episodes and eight relations.
-References are caption ordinals, not verified media times. The text addresses
-UT's class of 2014; metadata identifies McRaven. Original media, event completeness
-and factual claims were not independently checked.
+This page is the project's reading of one video's transcript.
+A transcript is the written words of a video.
+A caption is one short, timed line of those words.
+Numbers in brackets, such as (0–11), point to caption lines in order.
+They are line numbers, not checked times in the video.
 
-A lowercase ASCII-alphanumeric sliding twelve-word search found no matching
-windows in other canonical transcripts. This is a limited exact-text check, not
-proof of independent original events: paraphrase, transcription differences and
-missing sources can conceal reuse.
+The project read all 277 kept captions of video `lJP4b36pTuw` (Measured).
+They hold 3,012 stored words (Measured).
+The captions were read in two parts: lines 0–139 and 140–276.
+The review record is `full-context-20260917-148`.
+It stores a fingerprint (a hash) of the text, so any later change can be detected.
+It also stores fifteen episodes and eight relations (Measured).
+An episode is one passage marked as a single move.
+A relation is a note that links two passages.
+
+The text speaks to UT's class of 2014.
+The video's details name McRaven.
+Nobody checked the original video, whether it shows the whole event, or the facts it states.
+
+The project also searched the other main transcripts for any run of twelve words in a row that matches this one.
+Before searching, it turned all letters to lower case and kept only plain letters and digits.
+It found no matching runs.
+This is a limited check for exact copies.
+It does not prove the stories describe separate, original events.
+Rewording, transcription differences and missing sources can hide reuse.
 
 ## The opening gives the audience a role before giving advice
 
-The speaker remembers his own graduation but not its commencement speaker,
-then promises at least brevity if memorability fails (0–11). This creates a
-self-deprecating opening in the wording; no laughter or actual retention is measured.
+He says he remembers his own graduation but not who spoke at it (0–11).
+He promises to be brief, at least, if he is not memorable.
+The words make a modest, self-mocking start.
+No laughter and no real memory of the speech were measured.
 
-The university slogan introduces a multiplication model: roughly 8,000 graduates,
-each affecting ten people, repeated through five generations (12–24).
-The arithmetic, 8,000 × 10^5 = 800 million, is internally correct. Actual reach
-would require untested assumptions about unique recipients, transmission, overlap,
-timing and beneficial effects. The later recap's next-century phrasing differs
-from the opening's 125 years. Neither is a measured impact forecast.
+The university's slogan leads to a model of spreading change (12–24).
+About 8,000 graduates each affect ten people, and that repeats over five generations (the speaker's figures).
+The sum is right inside the speech: 8,000 × 10^5 = 800 million.
+Real reach would depend on untested assumptions.
+These include whether each person is new, whether the change passes on, overlap, timing and whether the effect is good.
+The closing summary says "the next century", while the opening said 125 years.
+Neither is a measured forecast of impact.
 
-Reported military rescue decisions make the model concrete, but expanding those
-decisions to descendants is counterfactual reasoning, not direct observation
-(25–43). The question of what the changed world will look like adds direction:
-change should be for the better, not merely large in scale.
+He reports rescue decisions from his military career to make the model concrete (25–43).
+Extending those decisions to the rescued people's descendants is reasoning about what might have happened.
+It is not something anyone observed.
+He then asks what the changed world will look like.
+That adds a direction: the change should be for the better, not only large.
 
 ## The ten-lesson roadmap is actually completed
 
-The speaker states that military lessons apply equally across backgrounds, then
-promises ten lessons (44–62). That broad transfer claim is not proven by the
-selected anecdotes. The structural promise, however, is fulfilled:
+He says military lessons apply equally to people of every background, and promises ten lessons (44–62).
+The chosen stories do not prove that broad claim.
+He does deliver the ten lessons he promised:
 
 | Captions | Concrete story | Proposed broader lesson |
 | --- | --- | --- |
@@ -51,59 +68,67 @@ selected anecdotes. The structural promise, however, is fulfilled:
 | 220–250 | Singing during a mud-flat ordeal | Offer hope to others |
 | 251–259 | Bell signaling withdrawal | Refuse to quit |
 
-Each story terminates in a change-the-world cue. Concrete nouns such as bed,
-paddle, flippers, sugar cookie and bell can serve as retrieval cues for the
-abstract lessons. That is a plausible mechanism to test, not measured evidence
-that this audience remembered all ten.
+Each story ends with a line about changing the world.
+Concrete words such as bed, paddle, flippers, sugar cookie and bell may help listeners recall the general lessons.
+That is a possible effect worth testing.
+There is no measured evidence that this audience remembered all ten.
 
 ## The stories contain qualifications that a slogan-only summary would lose
 
-The first lesson links completing a task with momentum but also offers a made
-bed as comfort after a bad day. Later, the uniform story explicitly says excellent
-preparation may still receive a failing judgment (116–138). Effort therefore does
-not consistently guarantee reward even within the address.
+The first lesson links finishing a task with building momentum.
+It also offers a made bed as comfort after a bad day.
+Later, the uniform story says outright that excellent preparation can still be judged a failure (116–138).
+So even inside the speech, effort does not always bring reward.
 
-The boat lesson requires coordinated contribution and assistance from others.
-The smaller-crew example challenges appearance-based judgment, but the surrounding
-numbers conflict: 35 remaining trainees cannot straightforwardly form six crews
-of seven (98–104). The inconsistency is retained rather than explained away.
+The boat lesson needs everyone to paddle together and needs help from others.
+The smaller-crew story challenges judging people by how they look.
+But the numbers around it do not fit.
+The speech gives 35 remaining trainees, who cannot simply form six crews of seven (98–104).
+This mismatch is kept, not explained away.
 
-The extra-training account first describes accumulating fatigue, then claims
-improved strength (139–161). It does not establish that punitive exertion always
-builds resilience or that everyone benefits. Similarly, the obstacle story
-explicitly acknowledges injury risk (162–181). The favorable selected outcome
-cannot make the described maneuver a safe recommendation.
+The extra-training story first describes growing tiredness, then claims he got stronger (139–161).
+It does not show that punishing exercise always builds resilience.
+It does not show that everyone benefits.
+The obstacle story also admits the risk of injury (162–181).
+One good outcome cannot make that move a safe thing to recommend.
 
 ## Literal hazards become metaphors, without becoming practical instructions
 
-The shark and underwater-task passages transfer physical danger into broader
-advice about confrontation and composure (182–219). The analysis does not endorse
-the literal wildlife or tactical instructions. Their safe applicability cannot
-be inferred from rhetorical effectiveness.
+The shark story and the underwater task turn physical danger into general advice about facing problems and staying calm (182–219).
+This reading does not endorse the literal advice about wild animals or military tactics.
+A story that works well in a speech does not show that its advice is safe to follow.
 
-In the mud-flat story, one singer becomes a group, and conditions reportedly
-seem less harsh (220–250). This is a narrated change in experience, not a measured
-temperature change or verified treatment effect. The example also depends on
-collective uptake: the one-person theme is not evidence that others are unnecessary.
-The historical figures named afterward are associative examples, not equivalent
-cases with independently demonstrated mechanisms.
+In the mud-flat story, one person starts singing and then the whole group sings (220–250).
+Conditions reportedly feel less harsh.
+That is a change in experience as he tells it.
+No temperature change or treatment effect was measured.
+The example also depends on the group joining in.
+The theme of "one person" is not evidence that other people are unneeded.
+The historical figures he names afterward are linked examples.
+They are not matching cases with a proven common cause.
 
 ## The final lesson is more absolute than the evidence
 
-Repeated invitations to ring the bell build a list of relief from training,
-then reverse into a categorical instruction never to do so (251–259). No stopping
-criteria, injury exceptions or alternative goals are supplied. A general lesson
-about persistence would need cases where leaving is responsible or necessary,
-not only an account from someone who completed the course.
+He repeats that trainees may ring a bell to leave.
+He lists the relief that leaving would bring.
+Then he reverses it into a flat rule: never ring the bell (251–259).
+He gives no rules for when stopping is right.
+He gives no exceptions for injury and no other goals.
+A general lesson about persistence would need cases where leaving is responsible or necessary.
+It cannot rest only on someone who finished the course.
 
-The close acknowledges difficulty, compresses earlier stories into imperatives
-and returns to the institutional slogan (260–276). Its conditional promise of a
-better world remains an exhortation, not a demonstrated social outcome.
+The close admits the difficulty, turns the earlier stories into short commands and returns to the university's slogan (260–276).
+Its promise of a better world, if listeners act, stays an appeal.
+It is not a shown social result.
 
 ## Candidate comparison
 
-Compare complete roadmap–story–refrain–recap structures with incomplete or overloaded
-lists. Test immediate recall, delayed retention and understanding separately from
-inspiration. Preserve collective assistance, uncertainty, hazards and legitimate
-stopping conditions when translating examples into practice. No delivery finding,
-universal resilience rule or general practice card is admitted by this reading.
+Ideas to compare across other addresses:
+
+- speeches that promise a list, tell each story, repeat a line, then sum up;
+- lists that are left unfinished or are too long.
+
+Test immediate recall, recall after a delay, and understanding.
+Test each of those apart from how inspired listeners feel.
+When turning these examples into practice, keep the help from others, the doubts, the dangers and the good reasons to stop.
+This reading admits no finding about delivery, no universal rule about resilience and no general practice card.

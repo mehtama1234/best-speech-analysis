@@ -12,18 +12,18 @@ Use this order:
 1. **Premise Correction** — acknowledge the starting premise → identify the missing distinction → answer the corrected question
    Practice: Write a 60-second version of your own situation using: acknowledge the starting premise → identify the missing distinction → answer the corrected question
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / premise_correction; evidence `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511, l2ojUrbq8EM:00512` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-143` / `CZfp0ZUsBdM` / premise_correction; evidence `CZfp0ZUsBdM:00055, CZfp0ZUsBdM:00056, CZfp0ZUsBdM:00057` ([writeups/full-context-interview-25.md](writeups/full-context-interview-25.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / premise_correction; evidence `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511, l2ojUrbq8EM:00512` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-143` / `CZfp0ZUsBdM` / premise_correction; evidence `CZfp0ZUsBdM:00055, CZfp0ZUsBdM:00056, CZfp0ZUsBdM:00057` ([writeups/full-context-interview-25.md](full-context-interview-25.md))
 2. **Analogy Transfer** — name the source image → map the relevant relation → state where the analogy stops
    Practice: Write a 60-second version of your own situation using: name the source image → map the relevant relation → state where the analogy stops
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-132` / `NVS_rFhurgg` / analogy_transfer; evidence `NVS_rFhurgg:00109, NVS_rFhurgg:00110, NVS_rFhurgg:00111` ([writeups/full-context-memorial-01.md](writeups/full-context-memorial-01.md))
-   Source: `full-context-20260917-106` / `s_vZ5lMRkpA` / analogy_transfer; evidence `s_vZ5lMRkpA:00023, s_vZ5lMRkpA:00024, s_vZ5lMRkpA:00025` ([writeups/full-context-interview-19.md](writeups/full-context-interview-19.md))
+   Source: `full-context-20260917-132` / `NVS_rFhurgg` / analogy_transfer; evidence `NVS_rFhurgg:00109, NVS_rFhurgg:00110, NVS_rFhurgg:00111` ([writeups/full-context-memorial-01.md](full-context-memorial-01.md))
+   Source: `full-context-20260917-106` / `s_vZ5lMRkpA` / analogy_transfer; evidence `s_vZ5lMRkpA:00023, s_vZ5lMRkpA:00024, s_vZ5lMRkpA:00025` ([writeups/full-context-interview-19.md](full-context-interview-19.md))
 3. **Scope Repair** — identify where the claim was too broad → narrow it → preserve the valid core
    Practice: Write a 60-second version of your own situation using: identify where the claim was too broad → narrow it → preserve the valid core
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](writeups/full-context-interview-23.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](full-context-interview-23.md))
 
 Draft with these sentence stems:
 1. **Premise Correction** (Orient) — `You may be wondering ____. The distinction that matters is ____.`
@@ -46,22 +46,22 @@ Use this order:
 1. **Purpose Attention Example** — state why the exchange matters → select one concrete example → return to the purpose
    Practice: Write a 60-second version of your own situation using: state why the exchange matters → select one concrete example → return to the purpose
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / Attention examples and selection incentive; evidence `l2ojUrbq8EM:00358, l2ojUrbq8EM:00359, l2ojUrbq8EM:00360` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-144` / `Xn1adsMTIVU` / Peers and platform purpose; evidence `Xn1adsMTIVU:00052, Xn1adsMTIVU:00053, Xn1adsMTIVU:00054` ([writeups/full-context-compilation-03.md](writeups/full-context-compilation-03.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / Attention examples and selection incentive; evidence `l2ojUrbq8EM:00358, l2ojUrbq8EM:00359, l2ojUrbq8EM:00360` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-144` / `Xn1adsMTIVU` / Peers and platform purpose; evidence `Xn1adsMTIVU:00052, Xn1adsMTIVU:00053, Xn1adsMTIVU:00054` ([writeups/full-context-compilation-03.md](full-context-compilation-03.md))
 2. **Question Redefinition** — repeat the surface question → explain why it is insufficient → ask the decision-relevant question
    Practice: Write a 60-second version of your own situation using: repeat the surface question → explain why it is insufficient → ask the decision-relevant question
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / question_redefinition; evidence `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045, vPDQOB7pRRM:00046` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / question_redefinition; evidence `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045, vPDQOB7pRRM:00046` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
 3. **Evidence Gap** — state the claim → name the missing evidence → specify the next test
    Practice: Write a 60-second version of your own situation using: state the claim → name the missing evidence → specify the next test
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / evidence_gap; evidence `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186, vPDQOB7pRRM:00187` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
-   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / evidence_gap; evidence `bv20ZoBcdO8:00022, bv20ZoBcdO8:00024, bv20ZoBcdO8:00025` ([writeups/full-context-scene-10.md](writeups/full-context-scene-10.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / evidence_gap; evidence `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186, vPDQOB7pRRM:00187` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
+   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / evidence_gap; evidence `bv20ZoBcdO8:00022, bv20ZoBcdO8:00024, bv20ZoBcdO8:00025` ([writeups/full-context-scene-10.md](full-context-scene-10.md))
 4. **Hands Off** — state what you cannot control → identify the decision owner → offer the information or support you can provide
    Practice: Write a 60-second version of your own situation using: state what you cannot control → identify the decision owner → offer the information or support you can provide
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-220` / `A9fGG8gvE9U` / hands_off; evidence `A9fGG8gvE9U:00120, A9fGG8gvE9U:00121, A9fGG8gvE9U:00122` ([writeups/full-context-address-119.md](writeups/full-context-address-119.md))
-   Source: `full-context-20260917-235` / `MME0I87oiJI` / hands_off; evidence `MME0I87oiJI:00071, MME0I87oiJI:00072, MME0I87oiJI:00073` ([writeups/full-context-address-134.md](writeups/full-context-address-134.md))
+   Source: `full-context-20260917-220` / `A9fGG8gvE9U` / hands_off; evidence `A9fGG8gvE9U:00120, A9fGG8gvE9U:00121, A9fGG8gvE9U:00122` ([writeups/full-context-address-119.md](full-context-address-119.md))
+   Source: `full-context-20260917-235` / `MME0I87oiJI` / hands_off; evidence `MME0I87oiJI:00071, MME0I87oiJI:00072, MME0I87oiJI:00073` ([writeups/full-context-address-134.md](full-context-address-134.md))
 
 Draft with these sentence stems:
 1. **Purpose Attention Example** (Name Purpose) — `The problem we are trying to solve is ____. The smallest useful outcome is ____.`
@@ -87,23 +87,23 @@ Use this order:
 1. **Failure To Reframe** — state the failed outcome → distinguish it from identity → choose the next experiment
    Practice: Write a 60-second version of your own situation using: state the failed outcome → distinguish it from identity → choose the next experiment
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / Alternative career; evidence `l2ojUrbq8EM:00407, l2ojUrbq8EM:00408, l2ojUrbq8EM:00409` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-154` / `Bxjzi6Vn-_E` / Outcome fails promised permanence; evidence `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133, Bxjzi6Vn-_E:00134` ([writeups/full-context-address-70.md](writeups/full-context-address-70.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / Alternative career; evidence `l2ojUrbq8EM:00407, l2ojUrbq8EM:00408, l2ojUrbq8EM:00409` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-154` / `Bxjzi6Vn-_E` / Outcome fails promised permanence; evidence `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133, Bxjzi6Vn-_E:00134` ([writeups/full-context-address-70.md](full-context-address-70.md))
 2. **Expectation Reversal** — name what the audience expects → show the observed turn → explain the consequence
    Practice: Write a 60-second version of your own situation using: name what the audience expects → show the observed turn → explain the consequence
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-157` / `2u2Sd9MeFUc` / expectation_reversal; evidence `2u2Sd9MeFUc:00023, 2u2Sd9MeFUc:00024, 2u2Sd9MeFUc:00025` ([writeups/full-context-address-72.md](writeups/full-context-address-72.md))
-   Source: `full-context-20260917-156` / `5mXFlne4JB8` / expectation_reversal; evidence `5mXFlne4JB8:00225, 5mXFlne4JB8:00226, 5mXFlne4JB8:00227` ([writeups/full-context-address-71.md](writeups/full-context-address-71.md))
+   Source: `full-context-20260917-157` / `2u2Sd9MeFUc` / expectation_reversal; evidence `2u2Sd9MeFUc:00023, 2u2Sd9MeFUc:00024, 2u2Sd9MeFUc:00025` ([writeups/full-context-address-72.md](full-context-address-72.md))
+   Source: `full-context-20260917-156` / `5mXFlne4JB8` / expectation_reversal; evidence `5mXFlne4JB8:00225, 5mXFlne4JB8:00226, 5mXFlne4JB8:00227` ([writeups/full-context-address-71.md](full-context-address-71.md))
 3. **Scope Repair** — identify where the claim was too broad → narrow it → preserve the valid core
    Practice: Write a 60-second version of your own situation using: identify where the claim was too broad → narrow it → preserve the valid core
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](writeups/full-context-interview-23.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](full-context-interview-23.md))
 4. **Unfinished Work To Commitment** — acknowledge what is unfinished → name the commitment → state the next accountable step
    Practice: Write a 60-second version of your own situation using: acknowledge what is unfinished → name the commitment → state the next accountable step
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-154` / `Bxjzi6Vn-_E` / Outcome fails promised permanence; evidence `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133, Bxjzi6Vn-_E:00134` ([writeups/full-context-address-70.md](writeups/full-context-address-70.md))
-   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / Renewed offer via kinship and destiny; evidence `bv20ZoBcdO8:00029, bv20ZoBcdO8:00030, bv20ZoBcdO8:00031` ([writeups/full-context-scene-10.md](writeups/full-context-scene-10.md))
+   Source: `full-context-20260917-154` / `Bxjzi6Vn-_E` / Outcome fails promised permanence; evidence `Bxjzi6Vn-_E:00132, Bxjzi6Vn-_E:00133, Bxjzi6Vn-_E:00134` ([writeups/full-context-address-70.md](full-context-address-70.md))
+   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / Renewed offer via kinship and destiny; evidence `bv20ZoBcdO8:00029, bv20ZoBcdO8:00030, bv20ZoBcdO8:00031` ([writeups/full-context-scene-10.md](full-context-scene-10.md))
 
 Draft with these sentence stems:
 1. **Failure To Reframe** (State Event) — `At ____, ____ happened. The immediate impact was ____. We have contained ____.`
@@ -129,23 +129,23 @@ Use this order:
 1. **Credit Redirection** — receive or name praise → widen the causal chain → identify the people and conditions that made it possible
    Practice: Write a 60-second version of your own situation using: receive or name praise → widen the causal chain → identify the people and conditions that made it possible
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / credit_redirection; evidence `dKe3WbGR7Xs:00010, dKe3WbGR7Xs:00011, dKe3WbGR7Xs:00012` ([writeups/full-context-address-68.md](writeups/full-context-address-68.md))
-   Source: `full-context-20260917-144` / `Xn1adsMTIVU` / credit_redirection; evidence `Xn1adsMTIVU:00030, Xn1adsMTIVU:00031, Xn1adsMTIVU:00032` ([writeups/full-context-compilation-03.md](writeups/full-context-compilation-03.md))
+   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / credit_redirection; evidence `dKe3WbGR7Xs:00010, dKe3WbGR7Xs:00011, dKe3WbGR7Xs:00012` ([writeups/full-context-address-68.md](full-context-address-68.md))
+   Source: `full-context-20260917-144` / `Xn1adsMTIVU` / credit_redirection; evidence `Xn1adsMTIVU:00030, Xn1adsMTIVU:00031, Xn1adsMTIVU:00032` ([writeups/full-context-compilation-03.md](full-context-compilation-03.md))
 2. **Authority To Service** — name the authority or role → show its responsibility → return agency to the people affected
    Practice: Write a 60-second version of your own situation using: name the authority or role → show its responsibility → return agency to the people affected
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / Unity argument and science authority; evidence `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405, vPDQOB7pRRM:00406` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
-   Source: `full-context-20260917-151` / `dTHloCrFB90` / Pandemic leadership narrative; evidence `dTHloCrFB90:00080, dTHloCrFB90:00081, dTHloCrFB90:00082` ([writeups/full-context-address-69.md](writeups/full-context-address-69.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / Unity argument and science authority; evidence `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405, vPDQOB7pRRM:00406` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
+   Source: `full-context-20260917-151` / `dTHloCrFB90` / Pandemic leadership narrative; evidence `dTHloCrFB90:00080, dTHloCrFB90:00081, dTHloCrFB90:00082` ([writeups/full-context-address-69.md](full-context-address-69.md))
 3. **Unity Across Scale** — name the shared value → bridge personal and collective scale → preserve disagreement within the unity
    Practice: Write a 60-second version of your own situation using: name the shared value → bridge personal and collective scale → preserve disagreement within the unity
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / Unity argument and science authority; evidence `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405, vPDQOB7pRRM:00406` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
-   Source: `full-context-20260917-125` / `e6_spMLKR6c` / Effort and unexpected opportunity; evidence `e6_spMLKR6c:00044, e6_spMLKR6c:00045, e6_spMLKR6c:00046` ([writeups/full-context-address-56.md](writeups/full-context-address-56.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / Unity argument and science authority; evidence `vPDQOB7pRRM:00404, vPDQOB7pRRM:00405, vPDQOB7pRRM:00406` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
+   Source: `full-context-20260917-125` / `e6_spMLKR6c` / Effort and unexpected opportunity; evidence `e6_spMLKR6c:00044, e6_spMLKR6c:00045, e6_spMLKR6c:00046` ([writeups/full-context-address-56.md](full-context-address-56.md))
 4. **Invitation To Low Barrier Entry** — make the invitation concrete → offer a low-barrier entry → state the role and limit
    Practice: Write a 60-second version of your own situation using: make the invitation concrete → offer a low-barrier entry → state the role and limit
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / Invitation and philanthropic entry; evidence `dKe3WbGR7Xs:00041, dKe3WbGR7Xs:00042, dKe3WbGR7Xs:00043` ([writeups/full-context-address-68.md](writeups/full-context-address-68.md))
-   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / Recurring involvement and specific child; evidence `dKe3WbGR7Xs:00052, dKe3WbGR7Xs:00053, dKe3WbGR7Xs:00054` ([writeups/full-context-address-68.md](writeups/full-context-address-68.md))
+   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / Invitation and philanthropic entry; evidence `dKe3WbGR7Xs:00041, dKe3WbGR7Xs:00042, dKe3WbGR7Xs:00043` ([writeups/full-context-address-68.md](full-context-address-68.md))
+   Source: `full-context-20260917-149` / `dKe3WbGR7Xs` / Recurring involvement and specific child; evidence `dKe3WbGR7Xs:00052, dKe3WbGR7Xs:00053, dKe3WbGR7Xs:00054` ([writeups/full-context-address-68.md](full-context-address-68.md))
 
 Draft with these sentence stems:
 1. **Credit Redirection** (Locate Room) — `We are here because ____. The work already contributed by ____ makes ____ possible.`
@@ -171,22 +171,22 @@ Use this order:
 1. **Question Redefinition** — repeat the surface question → explain why it is insufficient → ask the decision-relevant question
    Practice: Write a 60-second version of your own situation using: repeat the surface question → explain why it is insufficient → ask the decision-relevant question
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / question_redefinition; evidence `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045, vPDQOB7pRRM:00046` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / question_redefinition; evidence `vPDQOB7pRRM:00044, vPDQOB7pRRM:00045, vPDQOB7pRRM:00046` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
 2. **Premise Correction** — acknowledge the starting premise → identify the missing distinction → answer the corrected question
    Practice: Write a 60-second version of your own situation using: acknowledge the starting premise → identify the missing distinction → answer the corrected question
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / premise_correction; evidence `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511, l2ojUrbq8EM:00512` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-143` / `CZfp0ZUsBdM` / premise_correction; evidence `CZfp0ZUsBdM:00055, CZfp0ZUsBdM:00056, CZfp0ZUsBdM:00057` ([writeups/full-context-interview-25.md](writeups/full-context-interview-25.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / premise_correction; evidence `l2ojUrbq8EM:00510, l2ojUrbq8EM:00511, l2ojUrbq8EM:00512` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-143` / `CZfp0ZUsBdM` / premise_correction; evidence `CZfp0ZUsBdM:00055, CZfp0ZUsBdM:00056, CZfp0ZUsBdM:00057` ([writeups/full-context-interview-25.md](full-context-interview-25.md))
 3. **Evidence Gap** — state the claim → name the missing evidence → specify the next test
    Practice: Write a 60-second version of your own situation using: state the claim → name the missing evidence → specify the next test
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / evidence_gap; evidence `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186, vPDQOB7pRRM:00187` ([writeups/full-context-historical-01.md](writeups/full-context-historical-01.md))
-   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / evidence_gap; evidence `bv20ZoBcdO8:00022, bv20ZoBcdO8:00024, bv20ZoBcdO8:00025` ([writeups/full-context-scene-10.md](writeups/full-context-scene-10.md))
+   Source: `full-context-20260917-158` / `vPDQOB7pRRM` / evidence_gap; evidence `vPDQOB7pRRM:00185, vPDQOB7pRRM:00186, vPDQOB7pRRM:00187` ([writeups/full-context-historical-01.md](full-context-historical-01.md))
+   Source: `full-context-20260917-153` / `bv20ZoBcdO8` / evidence_gap; evidence `bv20ZoBcdO8:00022, bv20ZoBcdO8:00024, bv20ZoBcdO8:00025` ([writeups/full-context-scene-10.md](full-context-scene-10.md))
 4. **Scope Repair** — identify where the claim was too broad → narrow it → preserve the valid core
    Practice: Write a 60-second version of your own situation using: identify where the claim was too broad → narrow it → preserve the valid core
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](writeups/full-context-interview-23.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](full-context-interview-23.md))
 
 Draft with these sentence stems:
 1. **Question Redefinition** (Answer First) — `The direct answer is ____. The reason it is difficult is ____.`
@@ -212,20 +212,20 @@ Use this order:
 1. **Story To Thesis** — bounded scene → explicit lesson → what the scene cannot prove
    Practice: Write a 60-second version of your own situation using: bounded scene → explicit lesson → what the scene cannot prove
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-157` / `2u2Sd9MeFUc` / story_to_thesis; evidence `2u2Sd9MeFUc:00044, 2u2Sd9MeFUc:00045, 2u2Sd9MeFUc:00046` ([writeups/full-context-address-72.md](writeups/full-context-address-72.md))
+   Source: `full-context-20260917-157` / `2u2Sd9MeFUc` / story_to_thesis; evidence `2u2Sd9MeFUc:00044, 2u2Sd9MeFUc:00045, 2u2Sd9MeFUc:00046` ([writeups/full-context-address-72.md](full-context-address-72.md))
 2. **Metric Revaluation** — show the familiar measure → expose what it misses → propose the human-relevant measure
    Practice: Write a 60-second version of your own situation using: show the familiar measure → expose what it misses → propose the human-relevant measure
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-159` / `kTw_KyXcHIc` / metric_revaluation; evidence `kTw_KyXcHIc:00001, kTw_KyXcHIc:00002, kTw_KyXcHIc:00003` ([writeups/full-context-address-73.md](writeups/full-context-address-73.md))
+   Source: `full-context-20260917-159` / `kTw_KyXcHIc` / metric_revaluation; evidence `kTw_KyXcHIc:00001, kTw_KyXcHIc:00002, kTw_KyXcHIc:00003` ([writeups/full-context-address-73.md](full-context-address-73.md))
 3. **Sorrow And Continuation** — name the loss → refuse false resolution → identify what care or work continues
    Practice: Write a 60-second version of your own situation using: name the loss → refuse false resolution → identify what care or work continues
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-160` / `fHAOWLhrxhQ` / sorrow_and_continuation; evidence `fHAOWLhrxhQ:00044, fHAOWLhrxhQ:00045, fHAOWLhrxhQ:00046` ([writeups/full-context-scene-11.md](writeups/full-context-scene-11.md))
+   Source: `full-context-20260917-160` / `fHAOWLhrxhQ` / sorrow_and_continuation; evidence `fHAOWLhrxhQ:00044, fHAOWLhrxhQ:00045, fHAOWLhrxhQ:00046` ([writeups/full-context-scene-11.md](full-context-scene-11.md))
 4. **Scope Repair** — identify where the claim was too broad → narrow it → preserve the valid core
    Practice: Write a 60-second version of your own situation using: identify where the claim was too broad → narrow it → preserve the valid core
    Check: Can a listener identify the move, the evidence or condition, and what remains open?
-   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](writeups/full-context-interview-27.md))
-   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](writeups/full-context-interview-23.md))
+   Source: `full-context-20260917-155` / `l2ojUrbq8EM` / scope_repair; evidence `l2ojUrbq8EM:00291, l2ojUrbq8EM:00292, l2ojUrbq8EM:00293` ([writeups/full-context-interview-27.md](full-context-interview-27.md))
+   Source: `full-context-20260917-124` / `DBMYqkuHvew` / scope_repair; evidence `DBMYqkuHvew:00107, DBMYqkuHvew:00108, DBMYqkuHvew:00109` ([writeups/full-context-interview-23.md](full-context-interview-23.md))
 
 Draft with these sentence stems:
 1. **Story To Thesis** (Set Scene) — `At ____, I was ____. The detail that matters is ____.`

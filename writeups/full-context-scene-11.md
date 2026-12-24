@@ -2,57 +2,75 @@
 
 ## Evidence boundary
 
-All 76 retained captions / 303 stored words of `fHAOWLhrxhQ` were read in one
-visible output. Review `full-context-20260917-160` binds the hash, eight episodes
-and three relations. References are caption ordinals, not verified media times.
-Metadata identifies the Spock death excerpt from Star Trek II. The untagged
-dialogue is substantially corrupted, especially in the emergency, compartment
-and farewell passages. No original media, exact speaker assignments or edit
-continuity were verified. Famous dialogue is not restored from memory.
+This page is the project's reading of one video's transcript.
+A transcript is the written words of a video.
+A caption is one short, timed line of those words.
+Numbers in brackets, such as (0–4), point to caption lines in order.
+They are line numbers, not checked times in the video.
+
+The project read all 76 kept captions of video `fHAOWLhrxhQ` in one pass (Measured).
+They hold 303 stored words (Measured).
+The review record is `full-context-20260917-160`.
+It stores a fingerprint (a hash) of the text, so any later change can be detected.
+It also stores eight episodes and three relations (Measured).
+An episode is one passage marked as a single move.
+A relation is a note that links two passages.
+
+The video's details name it as the scene of Spock's death from Star Trek II.
+The captions do not say who is speaking.
+Many words are badly damaged, most of all in the emergency, the compartment and the farewell passages.
+Nobody checked the original video, who says each line, or whether the clip was cut.
+Famous lines are not filled in from memory.
 
 ## The practical exchange is only partly recoverable
 
-The opening requests propulsion under urgent conditions (0–4). A radiation warning
-then receives a reply distinguishing the speaker from humans (5–8). The exchange
-includes an objection, a question about another person's condition, an interruption
-and a remember cue (9–15). It does not establish the precise physical actions
-between those lines.
+The opening asks for the ship's power to move under urgent conditions (0–4).
+A warning about radiation gets a reply that sets the speaker apart from humans (5–8).
+The exchange includes an objection, a question about another person's condition, an interruption and a cue to remember (9–15).
+It does not show the exact physical actions between those lines.
 
-A systems-restored report precedes damaged compartment and death-related wording
-(16–23). The transcript alone cannot reconstruct the engineering intervention,
-exposure mechanism or staging. No real-world radiation or emergency instruction
-is inferred from this fictional scene.
+A report that systems are restored comes before damaged words about a compartment and about death (16–23).
+The transcript alone cannot rebuild the repair, how the exposure happened, or how the scene was staged.
+This reading takes no real-world advice about radiation or emergencies from this fictional scene.
 
 ## Moral explanation gives way to farewell and commemoration
 
-A question about safety receives an affirmative response, then a many/few/one
-comparison supplies an apparent moral rationale (24–33). The test reference,
-solution question and friendship language that follow are incomplete (34–43).
-Their familiar cinematic form must not substitute for what was actually retained.
+A question about safety gets a "yes".
+Then a comparison of the many, the few and the one gives an apparent moral reason (24–33).
+The mention of a test, a question about a solution, and the words about friendship that follow are incomplete (34–43).
+Their familiar film form must not stand in for what the captions actually kept.
 
-The memorial section is clearer. It acknowledges sorrow, connects the death with
-protected new life and treats the sacrifice as meaningful (44–54). It also says
-the proceedings will not debate the deceased's wisdom. That is a commemorative
-stance, not an argument that proves the decision ethically correct or recommends
-self-sacrifice to listeners.
+The memorial part is clearer (44–54).
+It admits sorrow.
+It links the death with new life that was protected.
+It treats the sacrifice as meaningful.
+It also says the ceremony will not debate whether the dead man's choice was wise.
+That is a stance taken to honor him.
+It is not an argument that proves the decision was right.
+It does not recommend self-sacrifice to listeners.
 
 ## Human changes meaning across the excerpt
 
-The closing personal tribute describes the deceased as most human (55–59).
-Earlier, not human marked a claimed difference in physical susceptibility
-(6–8). The later use is evaluative rather than a literal classification. The
-semantic reversal links the tribute to an earlier contrast without requiring us
-to invent missing dialogue.
+The closing personal tribute calls the dead man the most human (55–59).
+Earlier, "not human" marked a claimed difference in how his body was affected (6–8).
+The later use is praise, not a literal category.
+This change of meaning links the tribute to the earlier contrast.
+It does so without anyone needing to invent the missing lines.
 
-Music markers and mission narration follow (60–75). Continuing exploration sits
-beside the memorial's loss, but it is a new narrative layer, not proof that grief
-has ended. The captions do not measure actors' emotion, viewers' response, pauses
-or musical effect.
+Music markers and narration about the mission follow (60–75).
+Exploring onward sits beside the loss marked by the memorial.
+It is a new layer of the story.
+It does not prove that grief is over.
+The captions do not measure the actors' emotion, the viewers' response, pauses or the effect of the music.
 
 ## Candidate comparison
 
-Compare repeated category words whose meaning changes and commemorations that
-affirm versus debate a sacrifice. Keep fictional sources separate from real-world
-effectiveness claims. This source particularly needs verified media alignment
-before delivery analysis: too much wording is damaged for precise turn-taking or
-action reconstruction. No practice card or audiovisual finding is admitted.
+Ideas to compare across other sources:
+
+- a category word that comes back with a changed meaning;
+- tributes that affirm a sacrifice, against tributes that question it.
+
+Keep fictional sources apart from claims about what works in real life.
+This source most needs a checked match against the video before any study of delivery.
+Too many words are damaged to rebuild who speaks when, or what happens.
+This reading admits no practice card and no finding from audio or video.
