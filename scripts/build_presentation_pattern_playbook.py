@@ -10,6 +10,10 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "research/exhaustive-pattern-inventory.json"
@@ -124,7 +128,7 @@ def main() -> int:
     assert len(items) == 55, len(items)
     JSON_OUT.write_text(json.dumps({"schema_version": "1.0", "status": "source_linked_drafting_playbook_not_validated", "card_count": len(items), "cards": items, "claim_boundary": "These are provisional drafting structures, not effectiveness evidence."}, ensure_ascii=False, indent=2) + "\n")
     MD_OUT.write_text(render_markdown(items))
-    (ROOT / "writeups/presentation-pattern-playbook.html").write_text(render_html(items))
+    (ROOT / "writeups/presentation-pattern-playbook.html").write_text(fit(render_html(items)))
     print(f"presentation playbook: {len(items)} cards written")
     return 0
 

@@ -8,6 +8,10 @@ import itertools
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "research/corpus-evidence-bank.json"
@@ -75,7 +79,7 @@ def main() -> int:
     lines += ["", "## Limits", ""] + [f"- {limit}" for limit in report["limitations"]]
     OUT_MD.write_text("\n".join(lines) + "\n")
     rows_html = "".join(f"<tr><td><code>{html.escape(r['canonical_job'])}</code></td><td>{r['function_record_count']}</td><td>{r['caption_segment_count']}</td><td>{r['video_count']}</td><td>{r['train_video_count']}</td><td>{r['holdout_video_count']}</td><td>{r['unassigned_video_count']}</td></tr>" for r in job_rows)
-    OUT_HTML.write_text(f'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Communication-job cross-comparison</title><style>body{{font:15px/1.45 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem}}table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #ccd3da;padding:.4rem;text-align:left}}.notice{{background:#fff6d6;padding:.8rem}}</style><h1>Communication-job cross-comparison</h1><div class="notice">{html.escape(report["claim_boundary"])}</div><p>{len(jobs)} jobs · {len(pairs)} pairs · {atlas["eligible_video_count"]} eligible videos.</p><table><thead><tr><th>Job</th><th>Records</th><th>Segments</th><th>Videos</th><th>Train</th><th>Holdout</th><th>Unassigned</th></tr></thead><tbody>{rows_html}</tbody></table><h2>Limits</h2><ul>{''.join(f'<li>{html.escape(x)}</li>' for x in report['limitations'])}</ul>''')
+    OUT_HTML.write_text(fit(f'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Communication-job cross-comparison</title><style>body{{font:15px/1.45 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem}}table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #ccd3da;padding:.4rem;text-align:left}}.notice{{background:#fff6d6;padding:.8rem}}</style><h1>Communication-job cross-comparison</h1><div class="notice">{html.escape(report["claim_boundary"])}</div><p>{len(jobs)} jobs · {len(pairs)} pairs · {atlas["eligible_video_count"]} eligible videos.</p><table><thead><tr><th>Job</th><th>Records</th><th>Segments</th><th>Videos</th><th>Train</th><th>Holdout</th><th>Unassigned</th></tr></thead><tbody>{rows_html}</tbody></table><h2>Limits</h2><ul>{''.join(f'<li>{html.escape(x)}</li>' for x in report['limitations'])}</ul>'''))
     print(f"wrote communication-job cross-comparison ({len(jobs)} jobs, {len(pairs)} pairs)")
     return 0
 

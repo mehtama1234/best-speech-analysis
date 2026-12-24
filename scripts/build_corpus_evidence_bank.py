@@ -11,6 +11,10 @@ import html
 import json
 import math
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 
 def load_registry(root: Path) -> dict[str, dict]:
@@ -143,7 +147,7 @@ input{width:100%;box-sizing:border-box;padding:.7rem;font:inherit;margin:1rem 0 
 code{overflow-wrap:anywhere}
 </style><main><h1>Corpus exact-caption evidence bank</h1><div class="notice"><strong>Transcript-only evidence.</strong> Caption wording is retained as stored and may contain recognition errors. This bank does not establish delivery, intent, effectiveness or listener outcomes.</div><p>Search exact words, video IDs, raw labels or provisional canonical jobs.</p><label for="search">Search evidence</label><input id="search" type="search" placeholder="e.g. question, contrast, video ID, phrase"><p id="count" aria-live="polite"></p><section id="records">""" + "\n".join(cards) + """</section></main><script>
 const input=document.querySelector('#search'),records=[...document.querySelectorAll('.record')],count=document.querySelector('#count');function filter(){const q=input.value.trim().toLowerCase();let n=0;records.forEach(r=>{const show=!q||r.dataset.search.includes(q);r.hidden=!show;if(show)n++});count.textContent=`Showing ${n} of ${records.length} records`;}input.addEventListener('input',filter);filter();</script>"""
-    (root / "writeups/corpus-evidence-bank.html").write_text(browser)
+    (root / "writeups/corpus-evidence-bank.html").write_text(fit(browser))
     return result
 
 

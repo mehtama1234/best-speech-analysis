@@ -3,10 +3,11 @@
 
 This module holds three things that the page builders share:
 
-1. ``page()``: the page frame. It links the vendored house kit in
-   ``writeups/house-kit`` (warm paper and ink, one rust mark, dark mode by the
-   reader's system setting, a self-hosted serif) and the small project sheet
-   ``writeups/site/site.css``.
+1. ``page()``: the page frame. It links the current house kit, vendored in
+   ``writeups/kit`` (tokens, fonts, board and course styles, theme button), then
+   ``writeups/site/bridge.css`` (built from the kit's tokens by
+   ``scripts/build_kit_bridge.py``), the older layout parts still kept in
+   ``writeups/house-kit`` and the small project sheet ``writeups/site/site.css``.
 2. ``render_markdown()``: a small Markdown renderer written with the standard
    library only. It handles headings, paragraphs, nested lists, tables, fenced
    code, block quotes, rules, links, images, emphasis and inline code. Raw HTML
@@ -27,7 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WRITEUPS = ROOT / "writeups"
-KIT = WRITEUPS / "house-kit"
+KIT = WRITEUPS / "house-kit"          # older layout parts and drawkit
+HOUSE_KIT = WRITEUPS / "kit"          # the current house kit (vendored, see kit/VENDORED)
 sys.path.insert(0, str(KIT))
 
 from drawkit.scene import Scene, defs  # noqa: E402  (vendored house kit, standard library only)
@@ -58,7 +60,9 @@ def rel(from_file: Path, to_file: Path) -> str:
 
 def page(out: Path, *, title: str, description: str, body: str, nav_current: str = "", extra_head: str = "") -> str:
     """Wrap a page body in the shared frame. ``out`` is where the page will be written."""
-    kit = rel(out, KIT / "tokens.css").rsplit("/", 1)[0]
+    kit = rel(out, KIT / "components.css").rsplit("/", 1)[0]
+    hk = rel(out, HOUSE_KIT / "tokens.css").rsplit("/", 1)[0]
+    bridge = rel(out, WRITEUPS / "site/bridge.css")
     site_css = rel(out, WRITEUPS / "site/site.css")
     home = rel(out, WRITEUPS / "index.html")
     start = rel(out, WRITEUPS / "read/start-here.html")
@@ -73,8 +77,11 @@ def page(out: Path, *, title: str, description: str, body: str, nav_current: str
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="stylesheet" href="{kit}/fonts.css">
-<link rel="stylesheet" href="{kit}/tokens.css">
+<link rel="stylesheet" href="{hk}/tokens.css">
+<link rel="stylesheet" href="{hk}/boards.css">
+<link rel="stylesheet" href="{hk}/course.css">
+<link rel="stylesheet" href="{hk}/slides.css">
+<link rel="stylesheet" href="{bridge}">
 <link rel="stylesheet" href="{kit}/components.css">
 <link rel="stylesheet" href="{kit}/drawkit/drawkit.css">
 <link rel="stylesheet" href="{kit}/premium.css">
@@ -86,9 +93,11 @@ def page(out: Path, *, title: str, description: str, body: str, nav_current: str
 <a class="hk-skip" href="#main">Skip to the page</a>
 <header class="hk-appbar">
   <a class="hk-appbar__brand" href="{home}"><b>{BRAND}</b><span>{BRAND_SUB}</span></a>
-  <nav class="hk-appbar__nav rs-nav" aria-label="Site">{nav}</nav>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site">{nav}<button type="button" class="ck-theme rs-theme">Theme: auto</button></nav>
 </header>
 {body}
+<script src="{hk}/charts.js"></script>
+<script src="{hk}/course.js"></script>
 </body>
 </html>
 """
@@ -99,16 +108,16 @@ def hero(*, kicker: list[str], title_html: str, opening: list[str], figure_html:
     k = "".join(f"<span>{esc(x)}</span>" for x in kicker)
     flags = "".join(f'<span class="hk-flag">{esc(m)}</span>' for m in (meta or []))
     paras = "".join(f"<p>{x}</p>" for x in opening)
-    return f"""<section class="rs-hero" aria-labelledby="page-h">
-  <div class="rs-hero__top">
+    return f"""<section class="rs-opening" aria-labelledby="page-h">
+  <div class="rs-opening__top">
     <div>
       <p class="hk-kicker">{k}</p>
-      <h1 id="page-h" class="rs-hero__h">{title_html}</h1>
+      <h1 id="page-h" class="rs-opening__h">{title_html}</h1>
     </div>
     {f'<div class="hk-board__meta">{flags}</div>' if flags else ''}
   </div>
-  <div class="rs-hero__open">{paras}</div>
-  {f'<div class="rs-hero__fig">{figure_html}</div>' if figure_html else ''}
+  <div class="rs-opening__open">{paras}</div>
+  {f'<div class="rs-opening__fig">{figure_html}</div>' if figure_html else ''}
 </section>"""
 
 

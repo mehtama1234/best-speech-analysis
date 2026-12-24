@@ -5,6 +5,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +46,7 @@ function snapshot(){{capture();return {{schema_version:'1.0',record_type:'recove
 el('save').onclick=()=>{{localStorage.setItem(key,JSON.stringify(snapshot()));status('Draft saved locally.')}};el('restore').onclick=()=>{{const raw=localStorage.getItem(key);if(!raw)return status('No local draft found.');const data=JSON.parse(raw);Object.assign(state.responses,data.responses||{{}});for(const [id,value] of Object.entries({{reviewer_code:data.reviewer?.reviewer_code||'',reviewer_role:data.reviewer?.reviewer_role||'',review_date:data.reviewer?.review_date||'',conflict_statement:data.reviewer?.conflict_statement||''}}))el(id).value=value;el('independent_attestation').checked=Boolean(data.reviewer?.independent_attestation);render();status('Draft restored locally.')}};
 el('download').onclick=()=>{{const data=snapshot();if(!data.reviewer.independent_attestation)return status('Independent attestation is required.');const blob=new Blob([JSON.stringify(data,null,2)+'\\n'],{{type:'application/json'}}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='recovered-pattern-priority-review.json';a.click();URL.revokeObjectURL(url);status('Export downloaded. Run the validator to see decision and note coverage; missing fields are not inferred.')}};render();
 </script></body></html>"""
-    OUT.write_text(html)
+    OUT.write_text(fit(html))
     print(json.dumps({"output": str(OUT.relative_to(ROOT)), "item_count": len(packet["items"]), "pattern_count": packet["pattern_count"]}, indent=2))
     return 0
 

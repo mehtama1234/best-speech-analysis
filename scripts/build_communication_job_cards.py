@@ -9,6 +9,10 @@ import math
 import re
 from collections import defaultdict
 from pathlib import Path
+try:  # house rule: no sideways scroll at 390 px
+    from phone_fit import fit
+except ModuleNotFoundError:  # imported as scripts.<name> by the tests
+    from scripts.phone_fit import fit
 
 
 CARD_CONTENT = {
@@ -331,7 +335,7 @@ def write_outputs(root: Path | None = None) -> dict:
         forms = ", ".join(html.escape(form["phrase_form"]) for form in card["phrase_forms"]) or "No direct exact-form family match indexed."
         cards_html.append(f"<article class='card' data-search='{html.escape((card['canonical_job']+' '+card['problem']).lower(), quote=True)}'><h2>{html.escape(card['canonical_job'])}</h2><p><strong>Problem:</strong> {html.escape(card['problem'])}</p><p><strong>Mechanism hypothesis:</strong> {html.escape(card['mechanism'])}</p><p><strong>Repeatable form:</strong> {html.escape(card['form'])}</p><p><strong>Indexed exact forms:</strong> {forms} <small>({html.escape(card['phrase_form_coverage_status'])})</small></p><p><strong>Inventory:</strong> {card['recurrence']['function_record_count']} records / {card['recurrence']['video_count']} videos</p><p><strong>Practice:</strong> {html.escape(card['practice'])}</p><p><strong>Self-check:</strong> {html.escape(card['self_check'])}</p><p><strong>When not to use:</strong> {html.escape(card['non_fit'])}</p><details><summary>Exact examples</summary><ol>{examples}</ol></details><details><summary>Internal delivery observations ({len(card['delivery_observations'])})</summary><ul>{delivery or '<li>No aligned internal sample.</li>'}</ul></details></article>")
     browser = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Communication job cards</title><style>body{font:16px system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;color:#17202a}input{width:100%;box-sizing:border-box;padding:.7rem;font:inherit;margin:1rem 0 1.5rem}.notice{background:#fff4ce;padding:1rem;border-left:4px solid #b8860b}.card{border:1px solid #ccd3da;border-radius:8px;padding:1rem;margin:1rem 0}.card h2{margin:.1rem 0}blockquote{background:#f5f7f9;padding:.7rem;margin:.5rem 0}code{overflow-wrap:anywhere}</style><main><h1>Provisional communication-job cards</h1><div class="notice"><strong>Practice hypotheses, not proven best practices.</strong> All examples are transcript-derived; delivery, independent review, learner and listener gates remain visible.</div><label for="search">Search cards</label><input id="search" type="search" placeholder="e.g. question, contrast, story"><p id="count" aria-live="polite"></p>""" + "\n".join(cards_html) + """</main><script>const i=document.querySelector('#search'),c=[...document.querySelectorAll('.card')],n=document.querySelector('#count');function f(){let q=i.value.toLowerCase(),x=0;c.forEach(a=>{let s=!q||a.dataset.search.includes(q);a.hidden=!s;if(s)x++});n.textContent=`Showing ${x} of ${c.length} cards`}i.oninput=f;f()</script>"""
-    (root / "writeups/communication-job-cards.html").write_text(browser)
+    (root / "writeups/communication-job-cards.html").write_text(fit(browser))
     return result
 
 
