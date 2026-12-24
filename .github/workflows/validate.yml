@@ -40,4 +40,5 @@ jobs:
             tests/test_validate_pilot_submission.py \
             tests/test_reader_site.py \
             tests/test_phone_fit.py
+          python3 writeups/kit/check_labels.py writeups
           git diff --exit-code

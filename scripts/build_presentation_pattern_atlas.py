@@ -194,6 +194,8 @@ def render_html(report: dict) -> str:
         notrun=5,
         title="From transcript reviews to six talk shapes",
         caption="How the reviews became six talk shapes; no audience test yet",
+        label="Measured",
+        source="research/presentation-pattern-atlas.json (coverage and discovery layers)",
     )
     open_ = [
         "This page is a map of every speaking pattern the project found, and every tool for practising them.",

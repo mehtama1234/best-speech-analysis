@@ -231,7 +231,8 @@ class Site:
                  "Checks, reviews and open gates": "Checks", "Transcript reviews, one video each": "Video reviews"}
         stations = [(names[g], f"{len(by_group.get(g, []))} files") for g in names]
         return pipeline_figure(stations, focus=0, notrun=None, title="The groups of write-ups in this library",
-                               caption="Five of the library's groups, with how many files each holds")
+                               caption="Five of the library's groups, with how many files each holds", label="Measured",
+                               source="counted from the tracked Markdown files listed on this page (research/reader-site-coverage.json)")
 
     def stakeholder_html(self) -> None:
         """The standalone tutorial page next to its Markdown file (it keeps the same relative links)."""
@@ -271,7 +272,8 @@ class Site:
             [("Source list", "480 videos"), ("Transcripts", "395 with words"), ("Project reviews", "395, one pass each"),
              ("Patterns", "55 candidates"), ("Independent check", "Not run")],
             focus=2, notrun=4, title="From a list of videos to candidate speaking patterns",
-            caption="How 480 listed videos became 55 candidate patterns; no independent check yet",
+            caption="How 480 listed videos became 55 candidate patterns; no independent check yet", label="Measured",
+            source="research/corpus-overview.json (videos listed, transcripts with words) and research/all-55-pattern-evidence.json (reviews, patterns)",
         )
         numbers = counts([
             ("Videos listed", "480", "in the source list", "Measured"),
@@ -337,7 +339,8 @@ def _tutorial_figure() -> str:
         [("Transcripts", "395 reviewed"), ("Jobs", "18 provisional"), ("Lessons", "practice prompts"),
          ("Practice", "with a listener"), ("Outcome test", "Not run")],
         focus=2, notrun=4, title="How the study turns transcripts into lessons",
-        caption="From reviewed transcripts to lessons; the outcome test is not run",
+        caption="From reviewed transcripts to lessons; the outcome test is not run", label="Measured",
+        source="research/all-55-pattern-evidence.json (reviews) and research/communication-job-promotion-readiness.json (jobs)",
     )
 
 
