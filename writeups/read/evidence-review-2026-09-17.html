@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resumption evidence review — 17 September 2026</title>
+<meta name="description" content="Resumption evidence review — 17 September 2026: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Other write-ups</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Resumption evidence review — 17 September 2026</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/EVIDENCE-REVIEW-2026-09-17.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../EVIDENCE-REVIEW-2026-09-17.md">writeups/EVIDENCE-REVIEW-2026-09-17.md</a> · 402 words · in writeups</p>
+
+<article class="rs-doc">
+<p>This is a code/provenance audit by the assistant, not a new human annotation,
+audio listening session, visual review or effectiveness study.</p>
+<h2 id="corrected-evidence-loss">Corrected evidence loss</h2>
+<p>The delivery-report builder obtained transcript text and timestamps from the
+smaller media-feature sample rather than the full segment registry. Eleven of
+62 supported annotation examples consequently appeared without transcript text
+or timestamped links, even though their source segments were present.</p>
+<p>The builder now obtains text, start/end time and source-transcript path from
+the segment registry independently of audio feature availability. All 62
+examples now resolve to text and timestamps; the 11 without aligned features
+retain null measurements and an explicit status. No measurements were invented.
+The delivery and provisional-practice JSON/Markdown reports were regenerated.</p>
+<p>Regression tests cover absent media, conflicting cached feature text/time,
+zero timestamps, missing registry segments and published example provenance.</p>
+<h2 id="interpretation-gaps-exposed-not-resolved">Interpretation gaps exposed, not resolved</h2>
+<ul><li>Practice-card eligibility counts reviewed transcript-label support, not
+successful delivery or audience outcomes. The six-card count is unchanged.</li><li>Audio summaries use smaller, metric-specific samples. Cards now disclose
+those counts and baseline example/video denominators.</li><li>The existing baseline includes all usable segments, including the target
+examples. It is not a disjoint control or a matched speech-function control.
+Its arithmetic was not changed in this pass; its description is now explicit.</li><li>Videos and uploaders are not verified distinct speakers. Cross-speaker
+recurrence remains unestablished.</li><li>Legacy annotations have a single support boolean for potentially multiple
+candidate labels. Support for one label must not automatically validate all
+labels. Contextual per-label re-review is needed before stronger findings.</li><li>Legacy records say “reviewed” but lack reviewer identity, review modality and
+review date. This audit cannot establish that a human, rather than an assistant,
+produced those judgments. Preserve the records without upgrading their provenance.</li><li>Sparse visual samples cannot establish timed gesture or facial-expression
+semantics. No new video/voice claims have been made.</li></ul>
+<h2 id="next-research-work">Next research work</h2>
+<p>Introduce an explicit per-label contextual review record with reviewer type,
+modality, source versions, context bounds and independent judgments. Re-review
+multi-label records first, then balance further sampling across known formats
+and verified speaker metadata. Preserve historical judgments and report changed
+eligibility rather than targeting a desired card count. After language evidence
+is sound, use localized audio/video review and disjoint matched controls to test
+delivery hypotheses. The full saved research goal remains unfinished.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

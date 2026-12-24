@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared client contracts</title>
+<meta name="description" content="Shared client contracts: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Project records</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Shared client contracts</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>clients/README.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../../clients/README.md">clients/README.md</a> · 420 words · in clients</p>
+
+<article class="rs-doc">
+<p>The generated files in <code>clients/generated/</code> are projections of
+<code>research/shared-evidence-model.json</code>:</p>
+<ul><li><code>shared_evidence_contract.ts</code> is the web/TypeScript contract.</li><li><code>SharedEvidenceContract.kt</code> is the Android/Kotlin contract.</li><li><code>SharedEvidenceContract.swift</code> is the iOS/Swift contract.</li></ul>
+<p><code>clients/examples/practice_record_helpers.ts</code> shows the shared record builder
+and revision diff used by client integrations. It does not upload records or
+score learner performance.</p>
+<p>Regenerate and validate them with:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/build_native_client_contracts.py
+python3 scripts/validate_native_client_contracts.py
+python3 scripts/build_native_practice_fixture.py</code></pre>
+<p>When the platform toolchains are installed, compile the generated files as
+part of the client build. The TypeScript projection can be checked directly:</p>
+<pre class="rs-code"><code class="language-text">npx --yes -p typescript@5.7.2 tsc --noEmit --target ES2020 --strict clients/generated/shared_evidence_contract.ts
+npx --yes -p typescript@5.7.2 tsc --noEmit --target ES2020 --strict clients/examples/practice_record_helpers.ts</code></pre>
+<p>These types carry entity fields, provenance and claim-level structure. They do
+not turn provisional research into validated evidence or participant outcomes.</p>
+<p>Local practice records use the shared JSON schema at
+<code>research/practice-record.schema.json</code> and are checked with
+<code>python3 scripts/validate_practice_record.py PATH</code>. The schema requires exact
+transcript and delivery sample IDs so a saved attempt remains linked to the
+lesson evidence it used.</p>
+<p><code>clients/examples/practice_record_fixture.json</code> is a synthetic cross-client
+fixture. The native contract validator checks it with the same practice-record
+validator used for browser exports; it contains no participant evidence.</p>
+<p><code>clients/examples/mobile_lesson_fixture.json</code> is a current provisional lesson
+payload. The native contract validator checks its required pattern, evidence,
+step, safety and validation fields before client projections are accepted.
+<code>clients/examples/mobile_lesson_fixtures.json</code> applies the same check to all 18
+current communication-job lessons.</p>
+<p><code>clients/examples/mobile_lesson_helpers.ts</code> selects a bounded lesson step and
+returns linked evidence IDs while enforcing the provisional claim and safety
+boundary at the client boundary.</p>
+<p><code>clients/examples/MobileLessonHelpers.kt</code> and
+<code>clients/examples/MobileLessonHelpers.swift</code> expose the same bounded step
+selection and exact-evidence-link behavior for Android and iOS integrations.
+They reject promoted or unbounded lesson payloads at the client boundary; they
+do not score practice or imply learner validation. They also build the same
+consent-bearing local practice record and response-diff shape used by the web
+helper.</p>
+<p>Run <code>python3 scripts/validate_practice_record.py --audit-lessons</code> to check all
+18 provisional lessons' evidence links without creating participant records.
+To honor withdrawal of one local record, run
+<code>python3 scripts/ingest_local_practice_records.py --ledger PATH --forget-hash HASH</code>.
+To produce a metadata-only research summary, run
+<code>python3 scripts/summarize_local_practice_ledger.py PATH --output SUMMARY.json</code>.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

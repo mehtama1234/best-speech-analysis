@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Successful requests are not necessarily usable transcripts</title>
+<meta name="description" content="Successful requests are not necessarily usable transcripts: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Checks, reviews and open gates</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Successful requests are not necessarily usable transcripts</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/transcript-availability-reconciliation.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../transcript-availability-reconciliation.md">writeups/transcript-availability-reconciliation.md</a> · 526 words · in writeups</p>
+
+<article class="rs-doc">
+<p>The saved corpus has <strong>395 videos with nonempty transcript lists out of 480</strong>.
+The earlier headline “474 successes, 395 nonempty and 82 empty” mixed request-log
+and cache counts. A revised <a href="../../data/metadata/transcript-coverage.json">coverage audit</a>
+now exposes their intersection, video-level states and input hashes.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Latest corpus-log state</th><th scope="col">Cache evidence</th><th scope="col">Videos</th></tr></thead><tbody><tr><td data-label="Latest corpus-log state">Success</td><td data-label="Cache evidence">Nonempty transcript list</td><td data-label="Videos">392</td></tr><tr><td data-label="Latest corpus-log state">Success</td><td data-label="Cache evidence"><code>transcript: null</code></td><td data-label="Videos">79</td></tr><tr><td data-label="Latest corpus-log state">Success</td><td data-label="Cache evidence"><code>notFound: true</code>, no transcript field</td><td data-label="Videos">3</td></tr><tr><td data-label="Latest corpus-log state">No corpus-log record</td><td data-label="Cache evidence">Nonempty cached pilot transcript</td><td data-label="Videos">3</td></tr><tr><td data-label="Latest corpus-log state">Failed</td><td data-label="Cache evidence">No cached response</td><td data-label="Videos">3</td></tr><tr><td data-label="Latest corpus-log state"><strong>Total</strong></td><td data-label="Cache evidence"></td><td data-label="Videos"><strong>480</strong></td></tr></tbody></table></div>
+<p>Thus 474 logged successes comprise 392 usable-list responses plus 82 responses
+without segments. The three separately cached pilot videos bring nonempty
+coverage to 395 and total cached responses to 477. There are no actual empty
+transcript lists and no malformed payloads under the audit's shape checks.
+The three cached <code>notFound</code> IDs are <code>tWhHf7IeFmo</code>, <code>y0oWA2yVB3s</code> and
+<code>oMZZGzPg254</code>; these are different from the three HTTP-failure IDs.</p>
+<p>The current corpus status file records a latest result for 477 videos. It is
+not a complete request/retry ledger, so do not label 477 as the total number of
+API calls. Cached pilots <code>5i0u4jFmE78</code>, <code>fBnAMUkNM2k</code> and <code>qOwYULOPuPs</code> must not
+be described as unrequested simply because this particular status file lacks
+their records. Original responses and logs remain unchanged.</p>
+<h2 id="a-concrete-recovery-lead">A concrete recovery lead</h2>
+<p>Of the 82 cached responses without segments, <strong>32 list caption tracks</strong>. None
+of their listed track language codes is English: observed codes are Arabic,
+Hindi, Indonesian, Portuguese, Punjabi, Spanish and Vietnamese; nine listed
+Hindi tracks are marked automatic speech recognition. These are metadata about
+available tracks, <strong>not verified identification of the spoken language</strong>.
+All 82 lack alternate <code>transcript_only_text</code> content.</p>
+<p>The corpus downloader requests English by default and skips any video with an
+existing cache file. Together, these facts identify a recovery path to test:
+inspect language availability and try supported track acquisition explicitly,
+preserving original-language evidence and marking any later translation.
+They do not yet prove that the language request caused every null response or
+that the listed track URLs are currently usable. No tracks were fetched in
+this audit; language support and source accuracy remain unverified.</p>
+<p>Before recovery, preserve the current response, record the selected language
+and retrieval attempt separately, and compare the new result with the old
+state. A null response should not be an eternal “already complete” cache hit.
+The remaining 47 null responses without listed tracks, three cached notFound
+responses and three failed requests require separate availability checks.</p>
+<h2 id="meaning-and-compatibility-of-the-counts">Meaning and compatibility of the counts</h2>
+<p><code>successful_transcript_count</code> remains the count of latest logged <code>success</code>
+states for compatibility, not a semantic availability measure.
+<code>empty_transcript_count</code> now strictly means an empty list; the old report
+collapsed null and missing-field responses into that label. Use
+<code>cached_without_segments_count</code> for that historical 82-file category.
+The audit's schema version is now 0.2. A nonempty list still does not prove
+correct words, reliable timestamps, complete source coverage or deep review.</p>
+<p>Rebuild with <code>python3 scripts/audit_transcript_coverage.py</code>. This is a read-only
+inspection of source files followed by a derived-report write; it makes no API
+calls and changes no source transcripts, features or annotations.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

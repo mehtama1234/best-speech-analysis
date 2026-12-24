@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovered pattern candidate cards</title>
+<meta name="description" content="Recovered pattern candidate cards: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Patterns and the source collection</span><span>1 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Recovered pattern candidate cards</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/recovered-pattern-candidate-cards.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../recovered-pattern-candidate-cards.md">writeups/recovered-pattern-candidate-cards.md</a> · 153 words · in writeups</p>
+
+<article class="rs-doc">
+<p>This is the per-video evidence layer for recovered transcripts. Each card
+connects one candidate pattern to exact transcript segments while preserving
+source, quality and human-review boundaries.</p>
+<ul><li>Source transcript rows: <strong>83</strong></li><li>Candidate cards: <strong>2431</strong></li><li>Patterns represented: <strong>55/55</strong></li><li>Cards by evidence layer: <strong>{'alternate_source': 182, 'direct_audio': 2223, 'external_transcript': 26}</strong></li></ul>
+<h2 id="how-to-use">How to use</h2>
+<p>Use a card to open the exact excerpt, read its surrounding context, and
+decide whether the words actually perform the candidate function. Treat the
+candidate form as a drafting hypothesis, not a rule. Keep the quality flags
+and source-review status attached when exporting a card into a lesson.</p>
+<h2 id="claim-boundary">Claim boundary</h2>
+<p>Cards are regex-assisted retrieval candidates from direct machine, alternate-source machine, and one external transcript layer. They do not establish semantic accuracy, source identity, recurrence, speaker intent, delivery meaning, or effectiveness. Exact excerpts require human context review before promotion.</p>
+<h2 id="reproducibility">Reproducibility</h2>
+<pre class="rs-code"><code class="language-bash">python3 scripts/build_recovered_pattern_candidate_cards.py</code></pre>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

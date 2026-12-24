@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a pause measurement can and cannot establish</title>
+<meta name="description" content="What a pause measurement can and cannot establish: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Voice, timing and body</span><span>4 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">What a pause measurement can and cannot establish</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/pause-evidence-boundaries.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../pause-evidence-boundaries.md">writeups/pause-evidence-boundaries.md</a> · 792 words · in writeups</p>
+<details class="hk-fold rs-toc" open><summary><span>On this page</span></summary><div class="hk-fold__body"><ol><li><a href="#three-different-observations">Three different observations</a></li><li><a href="#a-contradicted-legacy-statement">A contradicted legacy statement</a></li><li><a href="#new-local-audio-screen">New local-audio screen</a></li><li><a href="#next-evidentiary-step">Next evidentiary step</a></li></ol></div></details>
+<article class="rs-doc">
+<p>17 September 2026. This pass separates caption timing, acoustic energy and
+speech-function interpretation for the seven legacy pause candidates.
+It does not promote any candidate to a verified rhetorical-pause example.</p>
+<h2 id="three-different-observations">Three different observations</h2>
+<ol><li>A <strong>caption gap</strong> is time not covered by adjacent provider caption intervals.
+Speech can occur during it; overlapping captions can also span actual silence.</li><li>A <strong>low-energy interval</strong> is a run of audio samples whose frame RMS falls
+below a chosen threshold. It can contain quiet speech, or reflect editing,
+gain changes or a break in background sound. Music can mask speech pauses.</li><li>A <strong>rhetorical pause</strong> is an interpretation of a localized break in a speaker's
+delivery in context. Energy and text alone do not establish its intention,
+function or effect on an audience.</li></ol>
+<p>The existing one-second audio analysis measured a coarse low-energy proxy.
+Some legacy annotation prose calls it a gap without keeping those definitions
+separate. Legacy reviewer identity and listening modality are not established.</p>
+<h2 id="a-contradicted-legacy-statement">A contradicted legacy statement</h2>
+<p><code>review-060</code> (<code>gDadfh0ZdBM:00036</code>) says a ten-second transcript gap follows the
+target. The saved feature row records zero before and zero after. The registry
+also contradicts a gap at this location: the target is 133.12–136.72 seconds;
+caption 37 begins at 134.48 and caption 38 at 136.72. These intervals overlap
+or touch. This is not evidence of a ten-second pause or an edit here.</p>
+<p>The legacy record is preserved for traceability. Its explanation must not be
+used as a measured fact. Contradicting that explanation does not establish
+continuous speech or settle whether a shorter acoustic pause occurred.</p>
+<details class="hk-fold rs-sec"><summary><h2 id="new-local-audio-screen">New local-audio screen</h2></summary><div class="hk-fold__body">
+<p>Run <code>python3 scripts/audit_local_pause_audio.py</code> to generate the
+<a href="local-pause-audio-audit.html">acoustic audit</a> and
+<a href="../../research/local-pause-audio-audit.json">machine-readable evidence</a>.
+The script decodes existing local audio; it makes no download or API request.</p>
+<p>It measures 20 ms mono RMS frames and locates runs of at least 200 ms below
+-50, -40 and -30 dBFS. These are exploratory sensitivity settings, not validated
+voice-activity thresholds or recommended speaking pauses. Each target window
+includes the caption and three seconds either side. The report keeps:</p>
+<ul><li>all local energy frames;</li><li>absolute run boundaries and durations for each threshold;</li><li>distances from each run to the caption start and end;</li><li>flags for runs cut off by the inspection window;</li><li>source-caption timing and the older feature-file caption gaps;</li><li>input hashes for audio, features, registry, annotations and analysis script;</li><li>explicit missing/decode-error status without zero-filling measurements.</li></ul>
+<p>A run anywhere in that window is not necessarily a pause immediately before
+the target words. Caption timing is not validated word timing. Threshold
+agreement alone does not resolve these alignment and interpretation problems.
+Synthetic tests check measurement mechanics, not speech recognition accuracy.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="next-evidentiary-step">Next evidentiary step</h2></summary><div class="hk-fold__body">
+<p>The first run decoded local audio for all seven targets. At -40 dBFS:</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Target</th><th scope="col">Nearby low-energy interval</th><th scope="col">Relation to provider caption start</th></tr></thead><tbody><tr><td data-label="Target"><code>2fWJh-_UG5s:00035</code></td><td data-label="Nearby low-energy interval">93.12–94.62 s (1.50 s)</td><td data-label="Relation to provider caption start">Spans the 94.479 s caption start</td></tr><tr><td data-label="Target"><code>fBnAMUkNM2k:00021</code></td><td data-label="Nearby low-energy interval">196.94–197.88 s (0.94 s)</td><td data-label="Relation to provider caption start">Ends 0.229 s before the 198.109 s caption start</td></tr><tr><td data-label="Target"><code>gDadfh0ZdBM:00036</code></td><td data-label="Nearby low-energy interval">132.24–133.50 s (1.26 s)</td><td data-label="Relation to provider caption start">Spans the 133.12 s caption start despite zero caption gap</td></tr></tbody></table></div>
+<p>These directly measured energy intervals offer localized examples to inspect;
+they do not repair the legacy semantic judgments automatically. In particular,
+the third example illustrates why zero caption gap does not imply no quiet
+audio. Two other targets (<code>aXmM0VZv810:00269</code> and <code>qM-gZintWDc:00055</code>) have
+no qualifying runs at -40 or -50 dBFS but have runs at -30 dBFS. Threshold
+sensitivity therefore matters. Run counts need not increase with a more
+permissive threshold because adjacent quiet intervals can merge.</p>
+<p>Verification: 31 tests passed in 14.249 seconds, including four new synthetic
+acoustic-measurement tests. Whitespace checks passed; source transcripts,
+original annotations and raw feature files have no diff. No human listening
+or visual validation occurred. The implementation currently decodes whole
+audio files before selecting local frames, so reruns can be memory-intensive;
+a bounded/streaming implementation is a useful efficiency follow-up.</p>
+<p>Inspect localized listening/video evidence for each candidate and identify
+speaker turns, edits, music and word boundaries. Record actual review modality
+and leave unavailable judgments unresolved. Then compare like-for-like speech
+functions with non-target examples, separating speaker, format and recording
+conditions. Do not infer emotion or causal communication benefit from silence.</p>
+<p>The semantic review checkpoint remains 77/87. Seven pause candidates and three
+unclassified cases still need appropriate adjudication; a new numeric screen
+does not count as completion of their semantic review or of the project.</p></div></details>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

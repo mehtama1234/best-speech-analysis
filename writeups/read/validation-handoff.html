@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation handoff</title>
+<meta name="description" content="Validation handoff: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Checks, reviews and open gates</span><span>6 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Validation handoff</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/validation-handoff.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../validation-handoff.md">writeups/validation-handoff.md</a> · 1,325 words · in writeups</p>
+<details class="hk-fold rs-toc" open><summary><span>On this page</span></summary><div class="hk-fold__body"><ol><li><a href="#fieldbook-to-learning-boundary">Fieldbook-to-learning boundary</a></li><li><a href="#independent-review-gates">Independent review gates</a></li><li><a href="#learning-and-outcome-gates">Learning and outcome gates</a></li><li><a href="#procedure">Procedure</a></li></ol></div></details>
+<article class="rs-doc">
+<p>Status: <strong>instruments ready; no human records received</strong>.</p>
+<p>These are operational instruments and instructions, not validation results. No reviewer, learner or listener judgment is included.</p>
+<p>Reproduce the repository checkpoint with <code>python3 scripts/run_autonomous_release_audit.py --full-tests</code>. The latest release audit passed <strong>17/17</strong> steps and <strong>27/27</strong> aggregate checks; the current core browser smoke passed <strong>17/17</strong> paths.</p>
+<p>Run <code>python3 scripts/check_promotion_readiness.py</code> before any promotion decision; it fails closed while human requirements remain open.</p>
+<p>Start with the <a href="learner-7-day-path.html">seven-day learner path</a> for practical drills. The <a href="corpus-findings-catalog.html">corpus findings catalog</a> currently routes 207 of 395 videos to one or more provisional practice jobs; 188 remain explicitly unclassified. This routing is heuristic discovery support, not proof that a pattern works.</p>
+<p>For multimodal review, use the <a href="delivery-proxy-candidate-atlas.html">delivery proxy candidate atlas</a> or its <a href="../delivery-proxy-candidate-atlas.html">searchable browser surface</a>: 1505 transcript-linked clips across 188 videos. These are proxy-backed review candidates, not delivery scores or effectiveness evidence. Validate exports with <code>scripts/validate_delivery_proxy_local_reviews.py</code> and summarize them with <code>scripts/summarize_delivery_proxy_local_reviews.py</code>; neither establishes independence.</p>
+<p>For label-blinded transcript review, send the <a href="../blinded-review-packet.html">browser packet</a> or machine packet <code>research/blinded-review-packet.json</code> without the private key. It contains 187 function, 192 recurrence and 50 phrase-form items. Validate a returned export with <code>scripts/validate_blinded_review_export.py</code>, then use <code>scripts/reduce_blinded_review_export.py</code> for adjudication input and <code>scripts/build_blinded_adjudication_form.py</code> for the adjudicator browser; validate the final adjudicator export with <code>scripts/validate_blinded_adjudication_export.py</code>. No step promotes a finding automatically.</p>
+<p>For the first presentation-pattern review pass, use the <a href="../recovered-pattern-priority-review.html">162-item priority browser</a> or send the portable <a href="../../deliverables/recovered-pattern-priority-reviewer-pack.zip">reviewer pack</a>. The blinded batch spans all 55 patterns; validate any return with <code>scripts/validate_recovered_pattern_priority_review_export.py</code>. Keep the internal key private; this packet is a review instrument, not pattern validation.</p>
+<p>Before selecting examples, use the <a href="../corpus-lesson-index.html">corpus lesson inventory</a>, <a href="../corpus-phrase-form-inventory.html">exact phrase-form inventory</a>, <a href="../corpus-evidence-bank.html">evidence bank</a>, <a href="../communication-job-cards.html">provisional cards</a>, <a href="communication-job-delivery-inventory.html">delivery inventory</a> and <a href="shared-evidence-model.html">shared evidence model</a>. These are discovery and routing surfaces; none is proof that a pattern works.</p>
+<h2 id="fieldbook-to-learning-boundary">Fieldbook-to-learning boundary</h2>
+<p>The current learner and listener protocols cover provisional communication-job cards, not the 55 fieldbook lessons. No exact pattern IDs overlap. Do not attribute their results to fieldbook patterns without a separately recorded, justified mapping; otherwise create pattern-specific tasks and stimuli for surviving lessons.</p>
+<p>Verified IDs: 55 fieldbook patterns, 18 learner cards, 18 listener patterns; exact ID overlap is 0 for learner and 0 for listener.</p>
+<h2 id="independent-review-gates">Independent review gates</h2>
+<h3 id="corpus_identity--395-items">corpus_identity — 395 items</h3>
+<p>Verify speaker, event, upload correspondence, source provenance and duplication status before recurrence denominators are used.</p>
+<ul><li>Workbook: <code>research/corpus-identity-review-workbook.json</code></li><li>Browser form: <code>writeups/corpus-identity-review-workbook.html</code></li><li>Validator: <code>scripts/validate_corpus_identity_review.py</code></li><li>Summarizer: <code>scripts/summarize_corpus_identity_reviews.py</code></li><li>Independence: Reviewer must not be the person who created the transcript corpus, labels or identity candidate groups.</li><li>Does not establish: function, delivery effectiveness, listener outcomes</li></ul>
+<h3 id="corpus_function--187-items">corpus_function — 187 items</h3>
+<p>Check heuristic speech-function labels in surrounding transcript context.</p>
+<ul><li>Workbook: <code>research/corpus-function-independent-review-workbook.json</code></li><li>Browser form: <code>writeups/corpus-function-independent-review-workbook.html</code></li><li>Validator: <code>scripts/validate_corpus_function_review.py</code></li><li>Summarizer: <code>scripts/summarize_corpus_function_review.py</code></li><li>Independence: Reviewer must not have created the atlas, candidate labels or review queue.</li><li>Does not establish: delivery effectiveness, speaker intent, listener outcomes</li></ul>
+<h3 id="phrase_recurrence--192-items">phrase_recurrence — 192 items</h3>
+<p>Check whether phrase-form hits support the proposed function family in context.</p>
+<ul><li>Workbook: <code>research/corpus-recurrence-independent-review-workbook.json</code></li><li>Browser form: <code>writeups/corpus-recurrence-independent-review-workbook.html</code></li><li>Validator: <code>scripts/validate_corpus_recurrence_review.py</code></li><li>Summarizer: <code>scripts/summarize_corpus_recurrence_review.py</code></li><li>Independence: Reviewer must not have created the atlas, phrase queue or candidate labels.</li><li>Does not establish: effectiveness, causality, universal recurrence</li></ul>
+<h3 id="exact_phrase_form--50-items">exact_phrase_form — 50 items</h3>
+<p>Check retrieved word forms in sampled train/holdout contexts before using exact wording or recurrence counts.</p>
+<ul><li>Workbook: <code>research/corpus-phrase-form-independent-review-workbook.json</code></li><li>Browser form: <code>writeups/corpus-phrase-form-independent-review-workbook.html</code></li><li>Validator: <code>scripts/validate_corpus_phrase_form_review.py</code></li><li>Summarizer: <code>scripts/summarize_corpus_phrase_form_reviews.py</code></li><li>Independence: Reviewer must not have created the phrase inventory, regex families, candidate mechanisms or workbook.</li><li>Does not establish: delivery effectiveness, speaker intent, listener outcomes, causality</li></ul>
+<h3 id="delivery--36-items">delivery — 36 items</h3>
+<p>Complete manual observations for transcript alignment, vocal timing, visual action, setting, editing, identity and accessibility across the two-sample-per-job queue.</p>
+<ul><li>Workbook: <code>research/communication-job-delivery-sampling.json</code></li><li>Browser form: <code>writeups/communication-job-delivery-sampling.html</code></li><li>Validator: <code>scripts/validate_communication_job_delivery_review.py</code></li><li>Independence: A reviewer code and conflict statement are required; an export is not independent merely because those fields are present.</li><li>Does not establish: emotion, intent, audience response, effectiveness</li></ul>
+<h3 id="counterexamples--90-items">counterexamples — 90 items</h3>
+<p>Check absence, failure, alternate function, confound/setting and misuse limits for every provisional job.</p>
+<ul><li>Workbook: <code>research/communication-job-counterexample-workbook.json</code></li><li>Browser form: <code>writeups/communication-job-counterexample-workbook.html</code></li><li>Validator: <code>scripts/validate_communication_job_counterexample_review.py</code></li><li>Independence: Reviewer must not be the person who created the original card interpretation or candidate counterexample selection.</li><li>Does not establish: effectiveness, causality, universal failure</li></ul>
+<h3 id="multimodal--21-items">multimodal — 21 items</h3>
+<p>Check transcript alignment, speaker/setting observations, modality limits and safety boundaries.</p>
+<ul><li>Workbook: <code>research/multimodal-independent-review-workbook.json</code></li><li>Browser form: <code>writeups/multimodal-independent-review-workbook.html</code></li><li>Validator: <code>scripts/validate_multimodal_independent_review.py</code></li><li>Independence: Reviewer must not be the internal review author or packet creator.</li><li>Does not establish: emotion, intent, audience response, effectiveness</li></ul>
+<h3 id="vertical_slice--50-items">vertical_slice — 50 items</h3>
+<p>Review the five linked lesson packets and their evidence boundaries.</p>
+<ul><li>Workbook: <code>research/vertical-slice-01-independent-review-workbook.json</code></li><li>Browser form: <code>writeups/vertical-slice-01-independent-review-workbook.html</code></li><li>Validator: <code>scripts/validate_vertical_slice_review_record.py</code></li><li>Independence: Reviewer must not be the packet creator or original interpreter.</li><li>Does not establish: listener outcomes, causal communication effects</li></ul>
+<h3 id="recovered_pattern_priority--162-items">recovered_pattern_priority — 162 items</h3>
+<p>Run a bounded label-blinded first review over representative recovered-pattern cards spanning every 55 presentation candidates.</p>
+<ul><li>Workbook: <code>research/recovered-pattern-priority-review.json</code></li><li>Browser form: <code>writeups/recovered-pattern-priority-review.html</code></li><li>Validator: <code>scripts/validate_recovered_pattern_priority_review_export.py</code></li><li>Comparator: <code>scripts/compare_recovered_pattern_priority_reviews.py</code></li><li>Adjudicator packet builder: <code>scripts/build_recovered_pattern_priority_adjudication.py</code></li><li>Independence: Reviewer must not have created the candidate cards or labels, must not have seen the internal key or another reviewer's decisions, and must attest to independent review.</li><li>Does not establish: semantic validation, recurrence, delivery meaning, learner transfer, listener outcomes, effectiveness</li></ul>
+<details class="hk-fold rs-sec"><summary><h2 id="learning-and-outcome-gates">Learning and outcome gates</h2></summary><div class="hk-fold__body">
+<h3 id="listener_stimulus_review--18-tasks">listener_stimulus_review — 18 tasks</h3>
+<p>Review proposition equivalence, readability, accessibility, safety and blinding before locking listener pairs; then preserve an explicit adjudicator decision.</p>
+<ul><li>Protocol: <code>research/communication-job-listener-stimuli-draft.json</code></li><li>Form: <code>writeups/communication-job-listener-stimulus-review-workbook.html</code></li><li>Validator: <code>scripts/validate_listener_stimulus_review.py</code></li><li>Adjudication form: <code>writeups/communication-job-listener-stimulus-adjudication.html</code></li><li>Adjudication validator: <code>scripts/validate_listener_stimulus_adjudication.py</code></li><li>Status: <code>manual_equivalence_review_pending</code></li><li>Does not establish: listener comprehension, real-world effectiveness</li></ul>
+<h3 id="learner_teachability--72-tasks">learner_teachability — 72 tasks</h3>
+<p>Test whether learners can recognize, explain, transfer and safely bound all 18 provisional communication-job cards.</p>
+<ul><li>Protocol: <code>research/communication-job-learner-check.json</code></li><li>Form: <code>writeups/communication-job-learner-check.html</code></li><li>Validator: <code>scripts/validate_communication_job_learner_record.py</code></li><li>Status: <code>protocol_drafted_not_run</code></li><li>Does not establish: original pattern effectiveness, population learning effects</li></ul>
+<h3 id="listener_outcomes--6-tasks">listener_outcomes — 6 tasks</h3>
+<p>Test comprehension, recall and reported cognitive load for matched control versus pattern-informed versions of the 18 provisional communication-job cards.</p>
+<ul><li>Protocol: <code>research/communication-job-listener-outcome-protocol.json</code></li><li>Form: <code>writeups/communication-job-listener-record.html</code></li><li>Validator: <code>scripts/validate_communication_job_listener_record.py</code></li><li>Status: <code>design_complete_not_run</code></li><li>Does not establish: universal effectiveness, speaker intent</li></ul>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="procedure">Procedure</h2></summary><div class="hk-fold__body">
+<ol><li>Use a reviewer code and record conflicts; do not use the original analyst for an independent judgment.</li><li>Inspect full surrounding context and source media where available; use indeterminate when evidence is insufficient.</li><li>Export the browser form without hand-editing judgment fields.</li><li>Run the named validator before returning the export.</li><li>Preserve disagreements; do not silently adjudicate them in the original analysis.</li><li>Do not send credentials, raw recordings or identifying participant information through these forms.</li></ol>
+<p>No gate may be marked complete merely because its workbook or form exists. Independent review records must come from a distinct reviewer; learner and listener records must be consented, pseudonymous and validated.</p></div></details>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

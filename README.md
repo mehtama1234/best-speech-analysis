@@ -1,5 +1,11 @@
 # Best Speech Analysis
 
+This project studies how public speeches, interviews and conversations are built.
+It turns what it finds into practice guides for anyone who plans, gives or reviews a talk.
+To read it as a website, open [writeups/index.html](writeups/index.html).
+Every Markdown file in the project is also shown as a page in the [library](writeups/read/index.html).
+The pages are rebuilt with `python3 scripts/build_reader_site.py`.
+
 The complete project objective is written in the [master speech-learning system
 goal](writeups/master-speech-learning-system.md). It defines the 18
 communication jobs, repeatable verbal forms, delivery/nonverbal inspection,

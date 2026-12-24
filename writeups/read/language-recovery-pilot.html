@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language recovery works—but availability is not accuracy</title>
+<meta name="description" content="Language recovery works—but availability is not accuracy: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Other write-ups</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Language recovery works—but availability is not accuracy</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/language-recovery-pilot.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../language-recovery-pilot.md">writeups/language-recovery-pilot.md</a> · 514 words · in writeups</p>
+
+<article class="rs-doc">
+<p>Two explicit Hindi requests returned <strong>502 timestamped caption records</strong> from
+videos whose original English-request responses had <code>transcript: null</code>.
+Both original responses remain byte-for-byte unchanged. The new evidence is
+stored separately and <strong>neither candidate is promoted to the canonical corpus</strong>.</p>
+<p>The provider documents that a requested language unavailable for a video can
+produce a null transcript. That supports testing listed languages; it does not
+guarantee caption accuracy or explain every missing transcript.
+<a href="https://docs.scrapecreators.com/v1/youtube/video/transcript/">ScrapeCreators transcript API</a></p>
+<div class="rs-table"><table><thead><tr><th scope="col">Candidate</th><th scope="col">Listed track</th><th scope="col">Returned segments</th><th scope="col">Spot-check result</th></tr></thead><tbody><tr><td data-label="Candidate"><code>05RW7gx-gG4</code></td><td data-label="Listed track">Hindi, ASR marker</td><td data-label="Returned segments">259</td><td data-label="Spot-check result">Samples look largely like English expressions rendered phonetically in Devanagari, with uncertain or broken words.</td></tr><tr><td data-label="Candidate"><code>2rmRzAdLgWk</code></td><td data-label="Listed track">Hindi, no ASR marker</td><td data-label="Returned segments">243</td><td data-label="Spot-check result">Samples contain Hindi sentence structure but awkward wording; translation status and accuracy remain unverified.</td></tr></tbody></table></div>
+<p>These are two purposive tests, not an estimate of recovery success across the
+32 available-track cases. One HTTP request was made per case, without automatic
+retries. Cached provider responses are kept in ignored local cache; sanitized
+candidate transcripts and separate attempt records retain hashes and language
+metadata without copying account balances or signed caption URLs into reports.</p>
+<h2 id="why-automatic-promotion-would-be-a-mistake">Why automatic promotion would be a mistake</h2>
+<p>The first result has valid timestamp fields and nonempty text, yet those checks
+do not establish a useful transcription. A translation pipeline treating its
+phonetic Devanagari as ordinary Hindi could compound errors. Audio comparison
+or independently reviewed original-language evidence is needed.</p>
+<p>The second result is more sentence-like in Hindi, but absence of an ASR marker
+does not prove human authorship or faithful translation. Opening and closing
+samples also repeat closely related wording. This could be an edited teaser,
+reused footage or genuine repetition; the collection-style title and text alone
+do not settle it. Do not count it as a rhetorical return without inspecting
+the source boundaries.</p>
+<p>The assistant inspected ordinals 0–17, 120–127 and 249–258 of the first candidate,
+and 0–17, 116–123 and 233–242 of the second: <strong>36 records per candidate</strong>.
+It did not read all 502 records or listen to either source. Exact inspected
+ordinals, source hashes, reasons and dispositions are in the
+<a href="../../research/recovery-quality-reviews.json">quality spot-check ledger</a>.</p>
+<h2 id="reproducible-recovery-without-overwriting-evidence">Reproducible recovery without overwriting evidence</h2>
+<pre class="rs-code"><code class="language-bash">python3 scripts/recover_transcript_language.py 05RW7gx-gG4 --language hi
+python3 scripts/recover_transcript_language.py 2rmRzAdLgWk --language hi</code></pre>
+<p>These commands now find their existing attempt records and make no new request.
+<code>--retry</code> explicitly permits a new attempt, with a separate ID. A prepared or
+interrupted attempt is not silently retried. Credentials are loaded through the
+existing helper, never printed or saved in the attempt record. Each HTTP call
+has a 45-second timeout. Timestamp validation checks shape and boundaries, not
+speech quality, translation, word alignment or complete source coverage.</p>
+<p>The original registry remains at 395 nonempty transcripts; recovery candidates
+are a separate pool until language, quality and lineage requirements are met.
+Next: compare candidate excerpts with source audio and translation evidence,
+then define language-aware registry integration and review gates before scale-up.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timing artifact diagnosis: a caption is not a spoken-word interval</title>
+<meta name="description" content="Timing artifact diagnosis: a caption is not a spoken-word interval: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Voice, timing and body</span><span>3 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Timing artifact diagnosis: a caption is not a spoken-word interval</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/timing-artifact-diagnosis.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../timing-artifact-diagnosis.md">writeups/timing-artifact-diagnosis.md</a> · 645 words · in writeups</p>
+<details class="hk-fold rs-toc" open><summary><span>On this page</span></summary><div class="hk-fold__body"><ol><li><a href="#source-to-result-trace">Source-to-result trace</a></li><li><a href="#what-changed">What changed</a></li><li><a href="#correction-to-the-earlier-delivery-finding">Correction to the earlier delivery finding</a></li><li><a href="#evidence-and-next-work">Evidence and next work</a></li></ol></div></details>
+<article class="rs-doc">
+<p>17 September 2026. This is a stored-data and code audit, not audio listening,
+forced alignment or a new human annotation study.</p>
+<h2 id="source-to-result-trace">Source-to-result trace</h2>
+<p>The source transcript for AwA0Jnfj3ao ends with an interval from 1,028,260 ms to
+1,028,264 ms for “Sachin Tendulkar:Thank you.” The extractor copies that four-
+millisecond interval and counts three whitespace tokens, including speaker-label
+text. Dividing by the interval yields a stored rate proxy of 750 words/second.
+This is a timing/tokenization artifact, not a measurement of how fast the person
+spoke. It is already present in the provider transcript, not introduced by the
+latest report join. The recording would need inspection to establish true timing.</p>
+<p>Among 239 captions in that video, the raw mean caption-rate proxy is 5.632.
+Removing that single rate value yields 2.504. This is an equal-caption average,
+not total spoken words divided by recording duration.</p>
+<h2 id="what-changed">What changed</h2>
+<p>A shared screening helper now returns no rate value for invalid/nonfinite rates
+or caption durations below a provisional 0.25-second floor. It does not cap 750
+to a convenient number, alter source timestamps or overwrite raw feature files.
+Current delivery reports, individual cards, ordinary baselines and disjoint
+comparisons use the same rule on both targets and references. Acoustic values
+are unchanged and remain coarse window summaries, not validated fine alignment.</p>
+<p>The audit covers all 5,059 stored segments across 36 videos. Exactly one caption
+rate fails this screen; 3,741 captions overlap their immediate predecessors.
+All segments intersect at least one audio window, but that does not validate the
+caption words or their timing. Three raw rates exceed eight words/second and
+remain review flags; only the four-millisecond case is excluded by this rule.
+The 0.25-second floor is an explicit exploratory quality guard, not a biological
+rate limit. Valid short speech could exist, so exclusion is not a repair or truth label.</p>
+<details class="hk-fold rs-sec"><summary><h2 id="correction-to-the-earlier-delivery-finding">Correction to the earlier delivery finding</h2></summary><div class="hk-fold__body">
+<p>The earlier <a href="summary-context-review.html">summary review</a> reported a story-rate
+sign reversal after removing reviewed context from the reference pool. The tiny
+final caption was inside that context/guard-band exclusion. Once its invalid
+rate is removed consistently, the like-for-like results are:</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Label</th><th scope="col">Screened all-usable reference delta</th><th scope="col">Screened disjoint-reference delta</th><th scope="col">Videos</th></tr></thead><tbody><tr><td data-label="Label">Personal story</td><td data-label="Screened all-usable reference delta">+0.168</td><td data-label="Screened disjoint-reference delta">+0.200</td><td data-label="Videos">6</td></tr><tr><td data-label="Label">Conclusion/summary</td><td data-label="Screened all-usable reference delta">-0.184</td><td data-label="Screened disjoint-reference delta">-0.190</td><td data-label="Videos">3</td></tr></tbody></table></div>
+<p>The historical story sign reversal is therefore superseded, not a current
+finding about delivery. These small, selected, caption-derived comparisons still
+do not justify advice to speed up stories or slow conclusions. The reference
+segments remain unmatched for speech function, scene and topic; speaker identity
+and independent observations are not established.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="evidence-and-next-work">Evidence and next work</h2></summary><div class="hk-fold__body">
+<p>The <a href="timing-quality-audit.html">timing audit</a> links to raw-preserving exclusions,
+per-video means and source hashes. The <a href="disjoint-delivery-comparison.html">current disjoint comparison</a>
+records target/control IDs and per-metric denominators. Reproduce with:</p>
+<pre class="rs-code"><code class="language-bash">python3 scripts/audit_timing_quality.py
+python3 scripts/build_reviewed_delivery_report.py
+python3 scripts/compare_reviewed_delivery_baselines.py
+python3 scripts/build_provisional_practice_patterns.py
+python3 scripts/build_reviewed_pattern_cards.py
+python3 scripts/compare_disjoint_delivery.py
+python3 -m unittest discover -s tests -v</code></pre>
+<p>No raw media or feature files were changed. Next, audit attribution tokens and
+caption overlap, inspect localized audio, and establish a reliable segment/word
+alignment method before upgrading rate/pause claims. Eighteen contextual reviews
+and five admitted language-practice cards remain; this pass adds measurement
+quality evidence, not new semantic review coverage.</p>
+<p>Verification: all six rebuild commands succeeded; 20 tests passed in 11.266
+seconds, including the preserved 750 raw value and its exclusion from the
+238-value reference pool. <code>git diff --check</code> passed. Git shows no changes to
+transcripts, raw feature files or the original annotation ledger. These checks
+verify screening consistency and provenance, not actual spoken-word alignment.</p></div></details>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>
