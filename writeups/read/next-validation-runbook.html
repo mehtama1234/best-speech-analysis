@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next validation runbook</title>
+<meta name="description" content="Next validation runbook: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Checks, reviews and open gates</span><span>8 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Next validation runbook</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/next-validation-runbook.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../next-validation-runbook.md">writeups/next-validation-runbook.md</a> · 1,664 words · in writeups</p>
+<details class="hk-fold rs-toc" open><summary><span>On this page</span></summary><div class="hk-fold__body"><ol><li><a href="#promotion-target">Promotion target</a></li><li><a href="#dependency-order">Dependency order</a></li><li><a href="#export-discipline">Export discipline</a></li><li><a href="#first-presentation-pattern-review-pass">First presentation-pattern review pass</a></li><li><a href="#first-bounded-human-session">First bounded human session</a></li><li><a href="#nineteen-newer-crosswalk-candidates">Nineteen newer crosswalk candidates</a></li><li><a href="#slice-completion-rule">Slice completion rule</a></li><li><a href="#commands">Commands</a></li></ol></div></details>
+<article class="rs-doc">
+<p>Status: <strong>ready for external execution; no human validation records received</strong>.</p>
+<p>This is the next end-to-end operating sequence for promoting a five-job
+vertical slice. It is intentionally operational: a workbook, protocol or
+passing validator is not counted as completed evidence until a distinct person
+has completed the record and the export has been validated and compared.</p>
+<h2 id="promotion-target">Promotion target</h2>
+<p>Start with these five provisional jobs, which already have linked examples,
+practice tasks and delivery samples:</p>
+<p>Use the <a href="vertical-slice-01-reviewer-start-here.html">reviewer start-here handoff</a>
+as the single entry point for the packet files, source/media audits, workbook,
+export commands and current status.</p>
+<ol><li><code>contrast_or_disagreement</code> — packet <code>provisional-contrast_or_disagreement</code></li><li><code>example_or_case</code> — packet <code>provisional-example</code></li><li><code>story_or_personal_experience</code> — packet <code>provisional-story_or_personal_experience</code></li><li><code>uncertainty_or_qualification</code> — packet <code>provisional-uncertainty_or_qualification</code></li><li><code>conclusion_or_summary</code> — packet <code>provisional-conclusion_or_summary</code></li></ol>
+<p>These names intentionally match the five entries in
+<code>research/vertical-slice-01.json</code>. The broader curriculum uses the canonical
+communication-job names <code>admit_uncertainty_or_set_a_boundary</code> and
+<code>close_with_a_clear_takeaway</code>; those are the jobs being tested by the fourth
+and fifth slice packets, respectively.</p>
+<p>All five correspond to the existing vertical-slice packet. Keep the remaining
+13 jobs provisional while this slice is tested.</p>
+<h2 id="dependency-order">Dependency order</h2>
+<div class="rs-table"><table><thead><tr><th scope="col">Order</th><th scope="col">Operation</th><th scope="col">Current input</th><th scope="col">Completion evidence</th><th scope="col">Promotion effect</th></tr></thead><tbody><tr><td data-label="Order">1</td><td data-label="Operation">Identity and event review</td><td data-label="Current input">395-item identity workbook; slice sources</td><td data-label="Completion evidence">Independent reviewer export, validator pass, disagreement report and adjudication</td><td data-label="Promotion effect">Allows recurrence denominators to be used</td></tr><tr><td data-label="Order">2</td><td data-label="Operation">Function review</td><td data-label="Current input">187-item candidate-function workbook</td><td data-label="Completion evidence">Independent function decisions, validator pass and adjudication</td><td data-label="Promotion effect">Confirms the communication-job labels</td></tr><tr><td data-label="Order">3</td><td data-label="Operation">Phrase and recurrence review</td><td data-label="Current input">50 phrase forms; 192 recurrence items</td><td data-label="Completion evidence">Independent exports, validators, comparator reports and adjudication</td><td data-label="Promotion effect">Confirms exact forms and cross-event recurrence</td></tr><tr><td data-label="Order">4</td><td data-label="Operation">Delivery observation</td><td data-label="Current input">36 aligned samples, prioritizing the 10 slice samples</td><td data-label="Completion evidence">Manual observations with modality-specific missingness and validator pass</td><td data-label="Promotion effect">Adds vocal, temporal, visual and setting evidence</td></tr><tr><td data-label="Order">5</td><td data-label="Operation">Counterexample review</td><td data-label="Current input">90 slots, five per job</td><td data-label="Completion evidence">Completed absence/failure/alternate/confound/misuse checks with sources</td><td data-label="Promotion effect">Prevents universal or unsafe teaching claims</td></tr><tr><td data-label="Order">6</td><td data-label="Operation">Multimodal independent review</td><td data-label="Current input">21 internal observations</td><td data-label="Completion evidence">Independent review export, comparator and adjudication</td><td data-label="Promotion effect">Separates observation from internal interpretation</td></tr><tr><td data-label="Order">7</td><td data-label="Operation">Lesson review</td><td data-label="Current input">Five linked vertical-slice packets</td><td data-label="Completion evidence">Independent review of evidence, interpretation, limits and safety</td><td data-label="Promotion effect">Permits a packet to be considered promotion-ready</td></tr><tr><td data-label="Order">8</td><td data-label="Operation">Learner check</td><td data-label="Current input">72-task protocol; use the five slice jobs first</td><td data-label="Completion evidence">Consented records, facilitator scores, safety flags, validator and summary</td><td data-label="Promotion effect">Tests teachability, not original effectiveness</td></tr><tr><td data-label="Order">9</td><td data-label="Operation">Stimulus review</td><td data-label="Current input">18 draft listener pairs; use five slice jobs first</td><td data-label="Completion evidence">Independent equivalence/readability/accessibility/safety review and lock decision</td><td data-label="Promotion effect">Permits listener study stimuli</td></tr><tr><td data-label="Order">10</td><td data-label="Operation">Listener outcome study</td><td data-label="Current input">Locked matched pairs and six-task protocol</td><td data-label="Completion evidence">Blinded listener records, missingness/accessibility fields, validator and summary</td><td data-label="Promotion effect">Adds bounded comprehension/recall evidence only</td></tr></tbody></table></div>
+<details class="hk-fold rs-sec"><summary><h2 id="export-discipline">Export discipline</h2></summary><div class="hk-fold__body">
+<p>For every independent operation:</p>
+<ol><li>Use a reviewer or facilitator code that is not the original analyst.</li><li>Read the form's claim boundary before reviewing.</li><li>Inspect the full surrounding transcript and available source media.</li><li>Use <code>indeterminate</code> or <code>not_available</code> when evidence is insufficient; never
+infer a missing observation.</li><li>Export without hand-editing judgment fields.</li><li>Run the named validator.</li><li>Compare independent exports when a comparator exists.</li><li>Preserve disagreements and record adjudication separately.</li></ol>
+<p>Do not send credentials, raw recordings or identifying participant information
+through repository forms. Store only the minimum pseudonymous learner/listener
+fields needed for the protocol.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="first-presentation-pattern-review-pass">First presentation-pattern review pass</h2></summary><div class="hk-fold__body">
+<p>Use the <a href="../recovered-pattern-priority-review.html">162-item priority browser</a>,
+which covers all 55 proposed moves. Each item states the move to check in plain
+words, while hiding the internal pattern name, category and card ID. The batch uses all 83 linked source videos in the
+candidate pool, with no more than three items per linked source or original
+catalog video. A source may still appear under multiple candidate patterns, so
+162 items are not 162 independent video-level replications. The source layers
+are also not sampled in their original proportions: all 26 external-transcript
+candidates come from one video and the capped batch includes only one of them.
+Keep the internal key private.</p>
+<p>For a portable handoff, build and send
+<code>deliverables/recovered-pattern-priority-reviewer-pack.zip</code>. It contains only
+the reviewer instructions, blinded packet and browser; the packager verifies
+that the private key and internal label fields are absent and checks the
+archive checksums. Rebuild it with
+<code>python3 scripts/package_recovered_pattern_priority_review.py</code> after changing
+the packet or browser.</p>
+<p>Each export must contain valid reviewer metadata and at least one item decision.
+Every decided item must also include the requested function, alternate
+explanation, context, identity/accessibility and uncertainty notes. Undecided
+items may remain missing rather than being forced into “indeterminate.” The
+validator checks record shape and coverage; it does not validate reviewer
+independence or any pattern claim. Validate each return:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/validate_recovered_pattern_priority_review_export.py &lt;reviewer-a.json&gt;</code></pre>
+<p>Obtain a second independent return and compare them:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/compare_recovered_pattern_priority_reviews.py reviewer-a.json reviewer-b.json --output priority-comparison.json</code></pre>
+<p>If disagreements exist, route the comparison to adjudication:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/build_recovered_pattern_priority_adjudication.py priority-comparison.json --output priority-adjudication.json</code></pre>
+<p>The comparison preserves every reviewer response, missing decision, blank note
+and reviewer explanation. Agreement is calculated only where at least two
+reviewers supplied a nonblank value; missing values are never counted as
+agreement, disagreement or negative findings. Adjudication receives all
+reviewer responses for disputed items, while missing coverage stays explicit
+and unresolved. These steps do not promote a pattern, establish recurrence, or
+measure learner/listener outcomes.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="first-bounded-human-session">First bounded human session</h2></summary><div class="hk-fold__body">
+<p>The first session is a two-reviewer, label-blinded review of the 162-item
+presentation-pattern packet. It gives every one of the 55 candidate patterns
+one to three reviewed examples. Because source videos recur across patterns,
+do not interpret those items as 162 independent replications or use this pass
+to estimate corpus prevalence or recurrence.</p>
+<h3 id="before-the-session">Before the session</h3>
+<ol><li>Give each reviewer a different reviewer code. Neither reviewer may have
+created the recovered cards, candidate labels or private key.</li><li>Give each reviewer the <a href="../recovered-pattern-priority-review.html">browser form</a>
+and <a href="recovered-pattern-priority-review.html">packet instructions</a>, or the
+<a href="../../deliverables/recovered-pattern-priority-reviewer-pack.zip">portable reviewer ZIP</a>.
+Do <strong>not</strong> distribute <code>research/recovered-pattern-priority-review-key.json</code>.</li><li>Ask each reviewer to save a separate JSON export, for example
+<code>reviewer-a.json</code> and <code>reviewer-b.json</code>. Do not merge or edit the judgment
+fields by hand.</li></ol>
+<h3 id="after-the-session">After the session</h3>
+<p>Run these commands from the repository root:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/validate_recovered_pattern_priority_review_export.py reviewer-a.json
+python3 scripts/validate_recovered_pattern_priority_review_export.py reviewer-b.json
+python3 scripts/compare_recovered_pattern_priority_reviews.py reviewer-a.json reviewer-b.json --output priority-comparison.json
+python3 scripts/build_recovered_pattern_priority_adjudication.py priority-comparison.json --output priority-adjudication.json</code></pre>
+<p>Preserve all reviewer exports, the comparison, and the adjudication packet as
+separate records. A disagreement is a result, not a validator failure. The
+adjudicator may retain, revise, reject or mark a candidate indeterminate, but
+may not promote a pattern on recurrence or effectiveness grounds that were not
+reviewed.</p>
+<p>The review-processing pass is complete when both exports validate and a
+comparison record preserves their coverage. Full item-level agreement review
+is <strong>not complete</strong> while either reviewer has missing decisions; follow up or
+keep those items explicitly unresolved. The comparison/adjudication files do
+not close the broader
+identity, function, delivery, counterexample, learner or listener gates.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="nineteen-newer-crosswalk-candidates">Nineteen newer crosswalk candidates</h2></summary><div class="hk-fold__body">
+<p>Keep the 19 newer candidates separate from the 55-pattern review. There are
+seven Ali Siddiq candidates, six Dry Bar Comedy candidates and six TED
+candidates. They are still unconfirmed. Read the <a href="https://github.com/mehtama1234/speaking-humor-and-communication-concepts-research/blob/main/analysis/wave-2-context-review-request.md">review request</a>
+and use the <a href="https://github.com/mehtama1234/speaking-humor-and-communication-concepts-research/blob/main/site/pattern-review-wave-2.html">focused 19-item review page</a>
+or <a href="https://github.com/mehtama1234/speaking-humor-and-communication-concepts-research/blob/main/deliverables/wave-2-full-context-reviewer-pack.zip">portable review pack</a>.
+The focused page links to 56 source passages, 43 full transcripts and cue
+files, and the original videos. Review the full transcript and video, not only
+the short excerpts.</p>
+<p>The focused page can export only completed items. A return containing the 19 target
+decisions is a valid partial 19/107 queue export; the other 88 IDs are listed
+as unreviewed, not imputed or silently dropped. Validate it with
+<code>python3 scripts/validate_source_pattern_review_export.py &lt;reviewer.json&gt;</code>;
+the report must show wave-2 coverage 19/19 before the contextual pass is
+considered covered. The browser’s local runtime smoke test passed, including
+this partial-export path, but it used disposable synthetic decisions and is
+not human evidence. Preserve actual reviewer exports separately. A contextual
+pass does not itself establish recurrence, transfer, learner benefit, listener
+outcomes or effectiveness; do not merge the 19 candidates into the 55-pattern
+fieldbook or validated release before the remaining gates.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="slice-completion-rule">Slice completion rule</h2></summary><div class="hk-fold__body">
+<p>A slice packet is promotion-ready only when its identity, function, exact-form
+and recurrence evidence are independently reviewed; its delivery evidence is
+manually observed and independently checked; its five counterexample checks
+are completed; its lesson review is adjudicated; and its learner protocol has
+at least one validated record per required task. Listener data remain a
+separate outcome gate and must not be substituted with learner feedback.</p>
+<p>Current state: <strong>0/5 packets promotion-ready, 0 learner records, 0 locked
+listener pairs, and 0 listener records</strong>.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="commands">Commands</h2></summary><div class="hk-fold__body">
+<p>Run from the repository root after each export:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/validate_corpus_identity_review.py &lt;export.json&gt;
+python3 scripts/validate_corpus_function_review.py &lt;export.json&gt;
+python3 scripts/validate_corpus_phrase_form_review.py &lt;export.json&gt;
+python3 scripts/validate_corpus_recurrence_review.py &lt;export.json&gt;
+python3 scripts/validate_communication_job_delivery_review.py &lt;export.json&gt;
+python3 scripts/validate_communication_job_counterexample_review.py &lt;export.json&gt;
+python3 scripts/validate_multimodal_independent_review.py &lt;export.json&gt;
+python3 scripts/validate_communication_job_learner_record.py &lt;export.json&gt;
+python3 scripts/validate_listener_stimulus_review.py &lt;export.json&gt;
+python3 scripts/validate_communication_job_listener_record.py &lt;export.json&gt;
+python3 scripts/validate_end_to_end_status.py
+python3 scripts/build_communication_job_promotion_readiness.py</code></pre>
+<p>The final two checks report repository state; they do not manufacture missing
+human records. The promotion-readiness builder is intentionally a report
+generator rather than a pass/fail validator.</p></div></details>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

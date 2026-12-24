@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New frames expose false text, not just spelling errors</title>
+<meta name="description" content="New frames expose false text, not just spelling errors: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Other write-ups</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">New frames expose false text, not just spelling errors</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/subtitle-ocr-new-frame-check.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../subtitle-ocr-new-frame-check.md">writeups/subtitle-ocr-new-frame-check.md</a> · 500 words · in writeups</p>
+
+<article class="rs-doc">
+<p>The frozen OCR method matched <strong>four of five visible subtitles</strong>, misread one,
+and produced <strong>false text on all three frames without subtitles in its region</strong>.
+It should not become an unattended transcript builder on this evidence.</p>
+<p>Eight timestamps were fixed before recognition or viewing: 0, 20, 160, 300,
+440, 580, 720 and 843 seconds. Six span the interior at 140-second spacing;
+the other two probe opening/ending material. Settings, pilot script, runtime
+and source hashes were checked before processing. No failed frame was removed
+and no OCR setting was changed after these results.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Requested time</th><th scope="col">Subtitle inside fixed region?</th><th scope="col">Observed outcome</th></tr></thead><tbody><tr><td data-label="Requested time">0 s</td><td data-label="Subtitle inside fixed region?">No</td><td data-label="Observed outcome">Background/clothing produces false tokens.</td></tr><tr><td data-label="Requested time">20 s</td><td data-label="Subtitle inside fixed region?">Yes</td><td data-label="Observed outcome">Exact text match, but the surrounding label marks a preview.</td></tr><tr><td data-label="Requested time">160 s</td><td data-label="Subtitle inside fixed region?">Yes</td><td data-label="Observed outcome">Exact visible-subtitle match.</td></tr><tr><td data-label="Requested time">300 s</td><td data-label="Subtitle inside fixed region?">Yes</td><td data-label="Observed outcome">First line matches; second line is corrupted. Scene shows an attendee.</td></tr><tr><td data-label="Requested time">440 s</td><td data-label="Subtitle inside fixed region?">No</td><td data-label="Observed outcome">Scene texture produces false tokens; speaker label is outside the region.</td></tr><tr><td data-label="Requested time">580 s</td><td data-label="Subtitle inside fixed region?">Yes</td><td data-label="Observed outcome">Exact visible-subtitle match.</td></tr><tr><td data-label="Requested time">720 s</td><td data-label="Subtitle inside fixed region?">Yes</td><td data-label="Observed outcome">Exact match across two visible lines.</td></tr><tr><td data-label="Requested time">843 s</td><td data-label="Subtitle inside fixed region?">No</td><td data-label="Observed outcome">End-card graphics produce false tokens. Promotional text exists elsewhere in the frame.</td></tr></tbody></table></div>
+<p>The <a href="../../research/subtitle-ocr-new-frames.json">machine report</a> retains all outputs,
+word boxes, engine scores, exact decoded timestamps and PNG hashes. The separate
+<a href="../../research/subtitle-ocr-new-frame-review.json">assistant review</a> records direct
+inspection of all eight frames. This is a new-frame check on the <strong>same upload</strong>,
+not a random sample, independent reviewer assessment or corpus-wide accuracy
+estimate. Images were inspected after the OCR results were seen.</p>
+<h2 id="three-separate-decisions">Three separate decisions</h2>
+<ol><li><strong>Is there subtitle text?</strong> A recognizer can invent word-like output from
+clothing or background lines. Nonempty OCR output does not answer this.</li><li><strong>Was the visible text recognized correctly?</strong> A frame can contain subtitles
+while one of its lines is corrupted. Correct neighboring words do not repair it.</li><li><strong>Whose material is it?</strong> A preview subtitle can be read perfectly and still
+not belong to the featured speech. A speaker label can persist over an
+attendee shot, so visible faces must not inherit the caption's attribution.</li></ol>
+<p>These decisions precede treating text as language evidence. Frame timestamps
+still do not establish subtitle intervals, spoken-word boundaries or a pause.
+No psychological state is inferred from the attendee image; no audio was heard.</p>
+<h2 id="why-not-immediately-add-a-confidence-cutoff">Why not immediately add a confidence cutoff?</h2>
+<p>On these eight frames, the false detections and corrupted line have lower OCR
+scores than the correctly read material. That is a useful development lead,
+not a validated threshold. Choosing a cutoff after seeing these labels and
+then reporting accuracy on the same frames would overstate the evidence.</p>
+<p>Freeze any proposed gate first, then evaluate new timestamps and other layouts,
+including previews, promotional cards and subtitle-free intervals. Preserve
+the present failures as development cases. Until those checks pass, maintain
+reviewed editorial-text observations separately from the canonical transcript
+corpus. Both language-recovery candidates remain unpromoted.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 OUT = ROOT / "research/presentation-pattern-atlas.json"
 MD = ROOT / "writeups/presentation-pattern-atlas.md"
 HTML = ROOT / "writeups/presentation-pattern-atlas.html"
@@ -65,59 +67,199 @@ def build() -> dict:
     }
 
 
+SEQUENCE_NAMES = {
+    "explain_an_unfamiliar_idea": "Explain an unfamiliar idea",
+    "make_a_proposal": "Make a proposal",
+    "report_an_incident": "Report an incident",
+    "lead_a_room": "Lead a room",
+    "answer_a_hard_question": "Answer a hard question",
+    "tell_a_story_with_a_point": "Tell a story with a point",
+}
+
+SURFACE_TEXT = {
+    "expanded_pattern_browser": ("Practice cards for single moves", "Pick one move and draft each of its sentences."),
+    "compound_pattern_browser": ("Two-move practice", "Rehearse two moves that often appear together."),
+    "compound_triad_browser": ("Three-move practice", "Rehearse three moves that often appear together."),
+    "sequence_library": ("Talk shapes", "Read the six full talk shapes, with sentence starters."),
+    "cli_speech_worksheet": ("Draft worksheet program", "A small program that prints a draft worksheet for one talk shape."),
+    "local_llm_draft_judge": ("Draft screen by a local language model", "A model on the project's own computer checks a draft's layout. It does not judge if the talk works."),
+}
+
+GLOSSARY = [
+    ("Transcript", "the written words of a video."),
+    ("Caption", "one short, timed line of those words."),
+    ("Full-context review", "the project read the whole transcript of one video, not only short parts of it."),
+    ("Pattern", "a way of speaking that turns up again and again, such as giving the answer first and the reason second."),
+    ("Move", "one step inside a pattern, such as \"name the earlier view\"."),
+]
+
+
+def surface_href(path: str) -> str:
+    """Links on the atlas pages are relative to writeups/."""
+    return path.split("/", 1)[1] if path.startswith("writeups/") else "../" + path
+
+
 def render(report: dict) -> str:
     coverage = report["coverage"]
     layers = report["discovery_layers"]
     lines = [
         "# Presentation pattern atlas",
         "",
-        f"Status: **{report['status']}**.",
+        "This page is a map of every speaking pattern the project found and every tool for practising them.",
+        "It is for anyone who is getting ready to give a talk.",
+        "You will learn which talk shape to start from, and where to practise each step.",
         "",
-        report["claim_boundary"],
+        "## Words used on this page",
         "",
-        "## Corpus coverage",
+    ]
+    lines.extend(f"- **{term}**: {meaning}" for term, meaning in GLOSSARY)
+    lines += [
         "",
-        f"- **{coverage['unique_inventory_videos']}** unique inventory videos; **{coverage['nonempty_transcript_videos']}** have non-empty canonical transcripts",
-        f"- **{coverage['full_context_reviews']}** full-context reviews",
-        f"- **{coverage['inspected_captions']}** inspected captions",
-        f"- **{coverage['episode_records']}** episode records",
-        f"- **{coverage['relation_records']}** relation records",
+        "## What the patterns come from",
         "",
-        "## Discovery layers",
+        "Every number here is counted from the project's saved records (label: Measured).",
         "",
-        f"- **{layers['broad_themes']}** broad themes + **{layers['relation_architectures']}** relation architectures + **{layers['unmatched_clusters']}** unmatched clusters",
-        f"- **{layers['expanded_cards']}** source-linked expanded cards",
-        f"- **{layers['all_compound_bundles']}** recurring compound pairings; top **{layers['practice_compound_bundles']}** surfaced for rehearsal",
-        f"- **{layers['all_compound_triads']}** recurring three-move triads; top **{layers['practice_compound_triads']}** retained as practice candidates",
-        f"- **{layers['presentation_sequences']}** presentation sequences",
-        f"- **{layers['llm_shortlist_cards']}** local-LLM-prioritized cards",
+        f"- **{coverage['unique_inventory_videos']}** videos are in the project's list of sources.",
+        f"- **{coverage['nonempty_transcript_videos']}** of them have a transcript with words in it.",
+        f"- **{coverage['full_context_reviews']}** full-context reviews were written by the project, one pass each.",
+        f"- **{coverage['inspected_captions']}** captions were read.",
+        f"- **{coverage['episode_records']}** passages were marked as one move each. The project calls these episode records.",
+        f"- **{coverage['relation_records']}** notes link one passage to another. The project calls these relation records.",
+        "",
+        "## What the project found",
+        "",
+        "Each line counts one kind of finding (label: Measured).",
+        "",
+        f"- **{layers['broad_themes']}** broad themes: kinds of move that recur across many talks.",
+        f"- **{layers['relation_architectures']}** common orders in which two linked moves appear.",
+        f"- **{layers['unmatched_clusters']}** groups of notes that fit none of the themes.",
+        f"- **{layers['expanded_cards']}** practice cards, each for one move, each linked to its sources.",
+        f"- **{layers['all_compound_bundles']}** pairs of moves that appear together in at least three different reviews. The top **{layers['practice_compound_bundles']}** are set up for practice.",
+        f"- **{layers['all_compound_triads']}** groups of three moves that recur. The top **{layers['practice_compound_triads']}** are kept as practice candidates.",
+        f"- **{layers['presentation_sequences']}** talk shapes: full orders of moves for a whole talk.",
+        f"- **{layers['llm_shortlist_cards']}** cards picked first by a language model running on the project's own computer.",
+        "",
+        "## Limits of this evidence",
+        "",
+        "These are candidate patterns found in transcripts.",
+        "They do not show what a speaker meant to do.",
+        "They do not show that a pattern works for every audience.",
+        "No learner or listener has been tested with them.",
+        "They do not show cause and effect.",
+        "No independent person has checked them.",
         "",
         "## Start a presentation",
         "",
-        "1. Choose a sequence in the [sequence library](presentation-sequence-library.md): explain, propose, report, lead, answer, or tell a story.",
-        "2. Use the [presentation builder](presentation-builder.html) to enter a topic, audience and outcome, then combine one architecture with up to three pattern moves.",
-        "3. Use the [expanded pattern browser](expanded-pattern-candidate-cards.html) to select moves and draft each sentence-level step.",
-        "4. Use the [compound bundle browser](compound-pattern-bundles.html) when two recurring moves need to be rehearsed together.",
-        "5. Record the listener restatement, uncertainty, non-fit and next revision before exporting the local practice record.",
+        "1. Choose a talk shape in the [sequence library](presentation-sequence-library.md). There are six: explain, propose, report, lead, answer, or tell a story. A shape gives you the order of your points.",
+        "2. Open the [presentation builder](presentation-builder.html). Enter your topic, your audience and the result you want. Then add up to three moves to the shape.",
+        "3. Use the [practice cards](expanded-pattern-candidate-cards.html) to write each sentence of a move.",
+        "4. Use the [two-move practice page](compound-pattern-bundles.html) when two moves must be rehearsed together.",
+        "5. Give the talk to a listener. Write down what they say back, what is still unclear, where the move did not fit, and what you will change. Then save the practice record.",
         "",
-        "For the complete human-readable catalog of themes, subthemes, source-linked examples and presentation uses, read the [amazing presentation patterns guide](amazing-presentation-patterns.md).",
+        "For every theme with its examples and uses, read the [amazing presentation patterns guide](amazing-presentation-patterns.md).",
         "",
-        "## Sequence IDs",
+        "## The six talk shapes",
         "",
     ]
-    lines.extend(f"- `{sequence_id}`" for sequence_id in report["sequence_ids"])
-    lines += ["", "## Runtime evidence", ""]
-    lines.extend(f"- `{surface['id']}` — `{surface['path']}` — **{surface['smoke_status']}**" for surface in report["practice_surfaces"])
-    lines += ["", "The local LLM screen is a prioritization aid. It does not promote a pattern or replace independent review.", ""]
+    lines.extend(f"- {SEQUENCE_NAMES.get(sid, sid)} (`{sid}`)" for sid in report["sequence_ids"])
+    lines += ["", "## Practice tools and their checks", ""]
+    for surface in report["practice_surfaces"]:
+        name, what = SURFACE_TEXT.get(surface["id"], (surface["id"], ""))
+        lines.append(f"- [{name}]({surface_href(surface['path'])}): {what} Check result: `{surface['smoke_status']}`.")
+    lines += [
+        "",
+        "The language model screen only helps decide what to look at first.",
+        "It does not turn a pattern into a proven one.",
+        "It does not replace a check by an independent person.",
+        "",
+    ]
     return "\n".join(lines)
 
 
 def render_html(report: dict) -> str:
+    from house_style_site import WRITEUPS, counts, esc, hero, labels_key, next_step, page, pipeline_figure
+
     coverage = report["coverage"]
     layers = report["discovery_layers"]
-    sequence_links = "".join(f'<li><code>{sequence_id}</code></li>' for sequence_id in report["sequence_ids"])
-    surface_links = "".join(f'<li><a href="{surface["path"].split("/")[-1]}">{surface["id"]}</a> — {surface["smoke_status"]}</li>' for surface in report["practice_surfaces"])
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presentation pattern atlas</title><style>:root{{--bg:#f6f7fb;--fg:#172033;--muted:#5b6475;--card:#fff;--line:#d9deea;--accent:#2457d6;--warn:#fff3d6}}body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}}main{{max-width:950px;margin:auto;padding:32px 18px 70px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}.card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}}.muted{{color:var(--muted)}}.boundary{{background:var(--warn);padding:12px;border-radius:8px}}a{{color:var(--accent)}}code{{font-size:.9em}}</style></head><body><main><h1>Presentation pattern atlas</h1><p class=muted>{report['status']}</p><p class=boundary>{report['claim_boundary']}</p><p><a href="amazing-presentation-patterns.md">Read the complete themes, subthemes, examples and usage guide</a>.</p><h2>Corpus coverage</h2><div class=grid><div class=card><strong>{coverage['unique_inventory_videos']}</strong><br>unique inventory videos</div><div class=card><strong>{coverage['nonempty_transcript_videos']}</strong><br>non-empty transcript videos</div><div class=card><strong>{coverage['full_context_reviews']}</strong><br>full-context reviews</div><div class=card><strong>{coverage['inspected_captions']}</strong><br>inspected captions</div><div class=card><strong>{coverage['episode_records']}</strong><br>episode records</div><div class=card><strong>{coverage['relation_records']}</strong><br>relation records</div></div><h2>Discovery layers</h2><ul><li>{layers['broad_themes']} broad themes, {layers['relation_architectures']} relation architectures, {layers['unmatched_clusters']} unmatched clusters</li><li>{layers['expanded_cards']} expanded cards</li><li>{layers['all_compound_bundles']} compound pairings ({layers['practice_compound_bundles']} surfaced for practice)</li><li>{layers['all_compound_triads']} three-move triads ({layers['practice_compound_triads']} surfaced for practice)</li><li>{layers['presentation_sequences']} presentation sequences</li><li>{layers['llm_shortlist_cards']} local-LLM-prioritized cards</li></ul><h2>Practice surfaces</h2><ul>{surface_links}</ul><h2>Sequence IDs</h2><ul>{sequence_links}</ul><p class=muted>Use the sequence library to choose a talk shape, the expanded browser to draft individual moves, and the compound browser to rehearse recurring two-move pairings.</p></main></body></html>'''
+    figure = pipeline_figure(
+        [
+            ("Reviews", f"{coverage['full_context_reviews']} read once"),
+            ("Practice cards", f"{layers['expanded_cards']} moves"),
+            ("Pairs", f"{layers['all_compound_bundles']} found"),
+            ("Threes", f"{layers['all_compound_triads']} found"),
+            ("Talk shapes", f"{layers['presentation_sequences']} to start from"),
+            ("Audience test", "Not run"),
+        ],
+        focus=4,
+        notrun=5,
+        title="From transcript reviews to six talk shapes",
+        caption="How the reviews became six talk shapes; no audience test yet",
+    )
+    open_ = [
+        "This page is a map of every speaking pattern the project found, and every tool for practising them.",
+        "It is for anyone getting ready to give a talk. You will learn which of six talk shapes to start from, and where to practise each step.",
+    ]
+    numbers = counts(
+        [
+            ("Videos listed", str(coverage["unique_inventory_videos"]), "in the source list", "Measured"),
+            ("With words", str(coverage["nonempty_transcript_videos"]), "have a transcript", "Measured"),
+            ("Reviewed", str(coverage["full_context_reviews"]), "read in full, one pass", "Measured"),
+            ("Captions", f"{coverage['inspected_captions']:,}", "timed lines read", "Measured"),
+            ("Audience effect", "Not known", "no listener test yet", "Not known"),
+        ],
+        "Where the patterns come from",
+    )
+    found = "".join(
+        f"<li><b>{n}</b> {esc(t)}</li>"
+        for n, t in (
+            (layers["broad_themes"], "broad themes: kinds of move that recur across many talks."),
+            (layers["relation_architectures"], "common orders in which two linked moves appear."),
+            (layers["unmatched_clusters"], "groups of notes that fit none of the themes."),
+            (layers["expanded_cards"], "practice cards, each for one move."),
+            (layers["all_compound_bundles"], f"pairs of moves seen together in at least three reviews. The top {layers['practice_compound_bundles']} are set up for practice."),
+            (layers["all_compound_triads"], f"groups of three moves that recur. The top {layers['practice_compound_triads']} are kept for practice."),
+            (layers["presentation_sequences"], "talk shapes: full orders of moves for a whole talk."),
+            (layers["llm_shortlist_cards"], "cards picked first by a language model on the project's own computer."),
+        )
+    )
+    shapes = "".join(
+        f"<li>{esc(SEQUENCE_NAMES.get(sid, sid))} <code>{esc(sid)}</code></li>" for sid in report["sequence_ids"]
+    )
+    tools = "".join(
+        f'<li><a href="{esc(surface_href(s["path"]))}"><b>{esc(SURFACE_TEXT.get(s["id"], (s["id"], ""))[0])}</b>'
+        f'<span>{esc(SURFACE_TEXT.get(s["id"], ("", ""))[1])} Check: {esc(s["smoke_status"])}</span></a></li>'
+        for s in report["practice_surfaces"]
+    )
+    gloss = "".join(f"<li><b>{esc(term)}</b>: {esc(meaning)}</li>" for term, meaning in GLOSSARY)
+    body = f"""<main id="main" class="rs-main">
+{hero(kicker=["Talk patterns", "Map"], title_html="Presentation pattern atlas: <em>start from one of six talk shapes.</em>", opening=open_, figure_html=figure, meta=["candidate patterns", "audience test: not run"])}
+{numbers}
+{labels_key()}
+<div class="rs-doc">
+<h2 id="words">Words used on this page</h2>
+<ul>{gloss}</ul>
+<h2 id="found">What the project found</h2>
+<p>Each line counts one kind of finding. Label: Measured.</p>
+<ul>{found}</ul>
+<h2 id="limits">Limits of this evidence</h2>
+<p>These are candidate patterns found in transcripts.</p>
+<ul><li>They do not show what a speaker meant to do.</li><li>They do not show that a pattern works for every audience.</li><li>No learner or listener has been tested with them.</li><li>They do not show cause and effect.</li><li>No independent person has checked them.</li></ul>
+<h2 id="start">Start a presentation</h2>
+<ol>
+<li>Choose a talk shape in the <a href="read/presentation-sequence-library.html">sequence library</a>. A shape gives you the order of your points.</li>
+<li>Open the <a href="presentation-builder.html">presentation builder</a>. Enter your topic, your audience and the result you want. Then add up to three moves.</li>
+<li>Use the <a href="expanded-pattern-candidate-cards.html">practice cards</a> to write each sentence of a move.</li>
+<li>Use the <a href="compound-pattern-bundles.html">two-move practice page</a> or the <a href="compound-pattern-triads.html">three-move practice page</a> when moves must be rehearsed together.</li>
+<li>Give the talk to a listener. Write down what they say back, what is still unclear, and what you will change.</li>
+</ol>
+<h2 id="shapes">The six talk shapes</h2>
+<ul>{shapes}</ul>
+</div>
+<section class="rs-shelf" aria-labelledby="tools-h"><h2 id="tools-h">Practice tools</h2><ul>{tools}</ul></section>
+<p class="rs-source">The same map as a write-up: <a href="read/presentation-pattern-atlas.html">read it as a page</a> or open the <a href="presentation-pattern-atlas.md">Markdown file</a>. The language model screen only helps decide what to look at first. It does not replace a check by an independent person.</p>
+{next_step("read/presentation-sequence-library.html", "Choose a talk shape", "Pick the shape that matches the job of your talk, then draft its first move.", [("amazing-presentation-patterns.html", "Browse every pattern with examples"), ("index.html", "Back to the home page")])}
+</main>"""
+    return page(WRITEUPS / "presentation-pattern-atlas.html", title="Presentation pattern atlas", description="A map of the speaking patterns the project found and the tools for practising them.", body=body)
 
 
 if __name__ == "__main__":

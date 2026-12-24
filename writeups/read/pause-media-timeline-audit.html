@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are the quiet audio and inspected frames on the same timeline?</title>
+<meta name="description" content="Are the quiet audio and inspected frames on the same timeline?: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Voice, timing and body</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Are the quiet audio and inspected frames on the same timeline?</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/pause-media-timeline-audit.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../pause-media-timeline-audit.md">writeups/pause-media-timeline-audit.md</a> · 454 words · in writeups</p>
+
+<article class="rs-doc">
+<p><strong>Decoded frame times are now verified; audiovisual content synchronization is
+not.</strong> Re-decoding all nine requested seeks with original timestamps preserved
+produced PNG bytes identical to the inspected cache. This binds the timestamp
+of each newly decoded frame to the exact image previously reviewed.</p>
+<p>The <a href="../../research/pause-media-timeline-audit.json">machine-readable audit</a> retains
+integer presentation timestamps (PTS), stream time bases, displayed times,
+PNG hashes, source-file hashes, script hash and decoder version.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Probe</th><th scope="col">Requested seek seconds</th><th scope="col">Verified decoded frame seconds</th></tr></thead><tbody><tr><td data-label="Probe"><code>2fWJh-_UG5s:00035</code></td><td data-label="Requested seek seconds">92.8 / 93.8 / 94.9</td><td data-label="Verified decoded frame seconds">92.827 / 93.828 / 94.928</td></tr><tr><td data-label="Probe"><code>fBnAMUkNM2k:00021</code></td><td data-label="Requested seek seconds">196.6 / 197.4 / 198.2</td><td data-label="Verified decoded frame seconds">196.629767 / 197.430567 / 198.231367</td></tr><tr><td data-label="Probe"><code>gDadfh0ZdBM:00036</code></td><td data-label="Requested seek seconds">131.9 / 132.8 / 133.7</td><td data-label="Verified decoded frame seconds">131.9 / 132.8 / 133.7</td></tr></tbody></table></div>
+<p>A requested seek is not necessarily a frame boundary. The first six reviewed
+frames are approximately 27–31 milliseconds after their requested seeks;
+the film probe's seeks coincide with decoded frame times. These are frame
+selection differences, <strong>not measured audio/video synchronization errors</strong>.</p>
+<h2 id="what-the-containers-establish">What the containers establish</h2>
+<p>The three video files contain only video; the separate M4A files contain only
+audio. All six containers display a start time of zero. Displayed audio/video
+durations are respectively 1388.41/1388.35, 2370.46/2370.40 and 287.67/287.53
+seconds. These metadata values are rounded and do not establish packet-level
+alignment. Duration differences cannot be used as local offset corrections.</p>
+<p>The downloader selected separate video-only and audio streams for the same
+video ID. That is provenance consistent with a common upload, not proof of
+local lip synchronization, absence of drift, matching edits, or transcript
+alignment. There is no audio track inside these video files to cross-correlate
+against the M4A waveform. No offset has been estimated or silently applied.</p>
+<h2 id="consequence-for-interpretation">Consequence for interpretation</h2>
+<p>The prior <a href="pause-visual-review.html">visual observations</a> remain valid. The film
+shot changes somewhere between decoded frames at 131.9 and 132.8 seconds;
+the exact cut has not been located. Its relationship to the audio quiet
+interval at 132.24–133.50 remains conditional on synchronization. This audit
+does not turn that overlap into a deliberate rhetorical pause.</p>
+<p>For the next review, use continuous local audiovisual playback with explicit
+alignment checks at multiple observable speech events, recording offset and
+uncertainty. If playback merely overlays both streams at zero, label it an
+assumed alignment rather than a validated measurement. Content-level checking
+and listening have not been performed here. All seven legacy pause judgments
+remain unresolved, and no practice finding has been promoted.</p>
+<p>Rebuild: <code>python3 scripts/audit_pause_media_timeline.py</code>. Original media and
+the historical visual-review manifest are not modified by this audit.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

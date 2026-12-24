@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best Speech Analysis: the meaty end-to-end goal</title>
+<meta name="description" content="Best Speech Analysis: the meaty end-to-end goal: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Project records</span><span>18 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Best Speech Analysis: the meaty end-to-end goal</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>SPEECH_ANALYSIS_END_TO_END_GOAL.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../../SPEECH_ANALYSIS_END_TO_END_GOAL.md">SPEECH_ANALYSIS_END_TO_END_GOAL.md</a> · 3,929 words · in project root</p>
+<details class="hk-fold rs-toc" open><summary><span>On this page</span></summary><div class="hk-fold__body"><ol><li><a href="#1-what-we-are-building">1. What we are building</a></li><li><a href="#11-the-actual-end-state-a-usable-speaking-curriculum-grounded-in-the-corpus">1.1 The actual end state: a usable speaking curriculum grounded in the corpus</a></li><li><a href="#2-first-principles">2. First principles</a></li><li><a href="#3-concrete-examples-already-in-the-corpus">3. Concrete examples already in the corpus</a></li><li><a href="#4-the-end-to-end-research-journey">4. The end-to-end research journey</a></li><li><a href="#5-parallel-work-we-must-do-during-the-analysis">5. Parallel work we must do during the analysis</a></li><li><a href="#6-evidence-levels-and-safe-language">6. Evidence levels and safe language</a></li><li><a href="#7-product-to-build-communication-patterns-lab">7. Product to build: Communication Patterns Lab</a></li><li><a href="#8-definition-of-done">8. Definition of done</a></li><li><a href="#9-current-position-and-immediate-next-work">9. Current position and immediate next work</a></li></ol></div></details>
+<article class="rs-doc">
+<h2 id="1-what-we-are-building">1. What we are building</h2>
+<p>We are building a research and practice system for understanding how people communicate clearly, convincingly, and humanely.</p>
+<p>The subject is larger than written words. We will study the words, order, examples, stories, questions, answers, pauses, silence, pace, rhythm, emphasis, loudness, pitch, breath, laughter, fillers, repairs, gaze, facial movement, head movement, hands, posture, walking, stillness, slides, camera framing, cuts, music, objects, audience questions, and room effects.</p>
+<p>The final product is not a collection of celebrity tips. It is a searchable, traceable learning library that explains a communication pattern in plain language, shows real examples, states what the evidence does and does not prove, and gives a person a safe way to practise it. It must serve both the web app and native Android/iOS apps through one shared evidence model.</p>
+<p>The central question is:</p>
+<blockquote><p>When a speaker has a communication job to do, what choices help them do that job, how can we see or hear those choices, when do they recur, and how can another person learn the underlying choice without copying the speaker's personality?</p></blockquote>
+<h2 id="11-the-actual-end-state-a-usable-speaking-curriculum-grounded-in-the-corpus">1.1 The actual end state: a usable speaking curriculum grounded in the corpus</h2>
+<p>For each important communication job, the finished system must let a learner
+start with a real problem and answer all of these questions:</p>
+<ol><li><strong>What can I say?</strong> Show the recurring words, phrases, sentence forms,
+transitions, question forms, story structures, contrast structures,
+qualifications, repairs and closing forms in exact context—not isolated
+quotations.</li><li><strong>What is the form doing?</strong> Name the speech function and communication job:
+explaining, contrasting, illustrating, telling a bounded story, answering,
+repairing, qualifying, inviting action, creating rapport or closing.</li><li><strong>Why might it help?</strong> State a mechanism hypothesis in plain language—for
+example, making a comparison visible, reducing ambiguity, giving a listener
+a concrete handle, or marking the takeaway. Label it as a hypothesis unless
+a separate outcome study supports it.</li><li><strong>What else is happening?</strong> Show relevant vocal, temporal, nonverbal and
+setting evidence: pace, silence, turn timing, emphasis, loudness, pitch
+proxy, breath, laughter, gaze, face, head, hands, posture, movement,
+stillness, slides, camera, editing, music, objects, audience and room.
+Keep each modality separate and state missing or unreliable measurements.</li><li><strong>Does it recur?</strong> Compare multiple speakers, events, topics, formats and
+communication jobs with denominators and event-level holdouts. Distinguish
+a speaker habit from a cross-speaker pattern.</li><li><strong>When does it fail or mislead?</strong> Show absent-but-successful cases,
+present-but-unsuccessful cases, alternate functions, confounds, privacy and
+accessibility risks, and situations where copying the form would be
+manipulative, unsafe, unnatural or inappropriate.</li><li><strong>How do I use it?</strong> Provide a repeatable template, a short practice task,
+a self-check, a non-fit test, a listener check and a revision exercise. The
+learner practises the underlying choice, not a celebrity’s accent,
+personality or mannerism.</li></ol>
+<p>The finished product is therefore not merely “395 videos analyzed.” It is a
+traceable curriculum in which every lesson links <strong>communication problem →
+exact language and speech form → delivery evidence → mechanism hypothesis →
+cross-talk recurrence → counterexamples and limits → practice → learner check</strong>.
+It must say clearly which conclusions are observations, interpretations,
+provisional patterns, learning evidence or listener-outcome evidence.</p>
+<p>The current <a href="../../research/shared-provisional-curriculum.json">shared provisional curriculum index</a>
+joins the eight draft lessons across construction slices 01 and 02. Its HTML
+view is a discovery surface, while its status fields keep every lesson
+provisional until independent review and learner observations exist.</p>
+<p>The current five-pattern slice is tracked gate by gate in the
+<a href="vertical-slice-01-acceptance-matrix.html">acceptance matrix</a>. That
+matrix is deliberately allowed to say “pending”: a runnable reviewer form or
+learner instrument is not evidence that a reviewer or learner has used it.
+The wider corpus also contains 87 contextually reviewed pattern annotations,
+but those records are legacy/contextual review rather than independent human
+validation; they are useful inventory and candidate evidence, not promotion
+claims.</p>
+<details class="hk-fold rs-sec"><summary><h2 id="2-first-principles">2. First principles</h2></summary><div class="hk-fold__body">
+<p>Do not begin with surface advice such as “use this gesture” or “pause here.” Begin with the problem the speaker is solving.</p>
+<ul><li>A concrete event before a principle helps the audience understand why the principle matters.</li><li>A contrast makes a change visible: what people believed, what happened, and what is now believed.</li><li>A callback gives an earlier idea a new meaning later in the talk.</li><li>A qualification lets a speaker sound clear about the main point while being honest about its limits.</li><li>A pause may give time to process, separate ideas, create expectation, or make room for another person. It is not automatically powerful.</li><li>A gesture may point, show size or direction, mark a list, or simply be a habit. Identify its job before teaching it.</li><li>A smile, laugh, or change in gaze may support rapport, soften disagreement, or reflect the setting. Do not label it as emotion without evidence.</li></ul>
+<p>Every finding must separate:</p>
+<ol><li><strong>Observation:</strong> what can be checked in the recording or transcript.</li><li><strong>Speech function:</strong> what the speaker appears to be doing: explaining, contrasting, answering, repairing, persuading, and so on.</li><li><strong>Mechanism hypothesis:</strong> why that choice might help with that job.</li><li><strong>Outcome evidence:</strong> whether listeners actually understood, remembered, trusted, or acted. Our current corpus does not prove these outcomes without a separate listener study.</li></ol>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="3-concrete-examples-already-in-the-corpus">3. Concrete examples already in the corpus</h2></summary><div class="hk-fold__body">
+<p>These are starting examples, not final universal rules.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Example</th><th scope="col">What we observe</th><th scope="col">What it supports now</th><th scope="col">What still needs testing</th></tr></thead><tbody><tr><td data-label="Example">Jeff Bezos, <code>2u2Sd9MeFUc</code>, <code>full-context-address-72</code> / review 157</td><td data-label="What we observe">Childhood calculation, injury, kindness, and later choices connect into a larger lesson.</td><td data-label="What it supports now">A story can move from concrete event to interpretation to a decision principle.</td><td data-label="What still needs testing">Whether this order improves understanding or recall.</td></tr><tr><td data-label="Example">Mindy Kaling, <code>5mXFlne4JB8</code>, <code>full-context-address-71</code> / review 156</td><td data-label="What we observe">A college checklist is followed by the fact that plans did not happen as expected; its meaning changes.</td><td data-label="What it supports now">Plan-versus-reality contrast can revise the audience's first reading.</td><td data-label="What still needs testing">Whether the contrast works across topics and audiences.</td></tr><tr><td data-label="Example">Taylor Swift, <code>l2ojUrbq8EM</code>, <code>full-context-interview-27</code> / review 155</td><td data-label="What we observe">An answer reframes music and lyrics toward the idea or feeling underneath the words.</td><td data-label="What it supports now">A speaker can correct the starting frame before answering the deeper question.</td><td data-label="What still needs testing">Whether listeners understand the reframing without shared context.</td></tr><tr><td data-label="Example">Shakira, <code>full-context-address-65</code></td><td data-label="What we observe">A broad concern is narrowed to a specific business role while government responsibility remains visible.</td><td data-label="What it supports now">A large issue can be made actionable without pretending one room owns it all.</td><td data-label="What still needs testing">Whether listeners can state their role afterward.</td></tr><tr><td data-label="Example">Oprah, <code>-54zUwySKCg</code>, contextual review <code>review-012</code></td><td data-label="What we observe">Pressure around Harvard is revised toward drive and purpose.</td><td data-label="What it supports now">An answer can address the practical question behind the literal question.</td><td data-label="What still needs testing">Whether the premise change feels helpful rather than evasive.</td></tr><tr><td data-label="Example">Bezos and McRaven examples</td><td data-label="What we observe">An earlier image or phrase returns later with changed meaning.</td><td data-label="What it supports now">A callback can create structure across a long talk.</td><td data-label="What still needs testing">How often it is understood and what other effects explain it.</td></tr><tr><td data-label="Example">Self-including humour or criticism</td><td data-label="What we observe">The speaker includes themselves before criticizing a group, habit, or situation.</td><td data-label="What it supports now">This may make a difficult point less one-sided in this setting.</td><td data-label="What still needs testing">Whether the effect comes from humour, admission, relationship, or audience.</td></tr></tbody></table></div>
+<p>For every example record exact words, timestamps, surrounding context, delivery notes, and a plain-language explanation. A link without context is not a usable example.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="4-the-end-to-end-research-journey">4. The end-to-end research journey</h2></summary><div class="hk-fold__body">
+<pre class="rs-code"><code class="language-text">question -&gt; complete source inventory -&gt; provenance and transcripts
+-&gt; full-context reading -&gt; speech-function labels -&gt; audio/video evidence
+-&gt; synchronized measurements -&gt; careful comparisons -&gt; counterexamples
+-&gt; pattern card -&gt; practice exercise -&gt; learner check -&gt; web/mobile lesson</code></pre>
+<h3 id="stage-0-define-the-question-and-limits">Stage 0: define the question and limits</h3>
+<p>Write the communication job first: make a complex idea concrete; show that a view changed; answer a hostile question without escalating; invite action without overclaiming; or give time to process a difficult point. Record source type, language, event type, sample size, missing modalities, transcript quality, and whether the claim is observation, interpretation, hypothesis, or tested learning result.</p>
+<h3 id="stage-1-build-a-complete-inventory">Stage 1: build a complete inventory</h3>
+<p>Enumerate every eligible video. Keep stable video IDs, playlist position, title, channel, speaker, date, duration, format, availability, language, duplicate status, and provenance. Distinguish “not found,” “not available,” “not transcribed,” and “not reviewed.”</p>
+<h3 id="stage-2-acquire-and-audit-transcripts">Stage 2: acquire and audit transcripts</h3>
+<p>Store timestamped captions and their source type. Check language, gaps, duplicate lines, timing problems, speaker changes, and full-event coverage. A transcript is text evidence and navigation; it is not proof of tone, pause, gesture, or meaning.</p>
+<h3 id="stage-3-read-full-context">Stage 3: read full context</h3>
+<p>Read the event end to end, or record why that was impossible. Mark openings, definitions, explanations, examples, stories, contrasts, corrections, questions, answers, repairs, qualifications, transitions, callbacks, humour, persuasion, and closing. Do not turn one sentence into a principle before checking what came before and after it.</p>
+<p>The corpus-wide <a href="../../research/corpus-pattern-atlas.json">pattern atlas</a> is the
+retrieval layer for this stage. It links exact timestamped phrase candidates
+and heuristic communication-job labels to every eligible full-transcript video,
+while preserving the one explicitly restricted source and the transcript-only
+boundary. Phrase hits are discovery aids, not validated findings.</p>
+<h3 id="stage-4-label-speech-function">Stage 4: label speech function</h3>
+<p>Give each candidate segment one primary function and optional secondary functions: opening, definition, explanation, example, story, contrast, correction, question, answer, repair, qualification, transition, callback, humour/rapport, persuasion, call to action, or closing. The same pause or words can work differently in different functions.</p>
+<h3 id="stage-5-collect-multimodal-evidence">Stage 5: collect multimodal evidence</h3>
+<p>Use a stratified sample rather than pretending every recording has equal quality. Record transcript structure; speech rate; silence length; turn timing; loudness; pitch estimates; breath; laughter; fillers; restarts; gaze; face; head; hands; posture; movement; stillness; slides; camera changes; edits; objects; music; audience turns; and room conditions.</p>
+<p>The <a href="../../research/multimodal-coverage-audit.json">multimodal coverage audit</a>
+reconciles the current 41-video deterministic expansion against files that
+actually exist locally and keeps <code>raw_audio_video_present</code> separate from
+<code>derived_features_only</code>. Its manual-review queue is a sampling frame, not a
+claim that the selected recordings have already been human-reviewed.</p>
+<p>The bounded internal review report
+(<a href="../../research/multimodal-expansion-manual-review.json">JSON</a>) records one sampled
+interval for each of the 11 currently raw-complete, transcribed queue items.
+It preserves exact caption alignment, edit/title-card contamination and
+multi-speaker boundaries; independent review is still a separate gate.
+The blank <a href="../../research/multimodal-independent-review-workbook.json">multimodal independent-review workbook</a>
+and <a href="../multimodal-independent-review-workbook.html">browser form</a>
+make that gate runnable without treating an uncompleted form as evidence.</p>
+<p>Every measure must name its reliability and failure cases. A pitch estimate is not confidence. A detected hand movement is not engagement. Sparse visual samples cannot establish facial or gesture meaning.</p>
+<h3 id="stage-6-ask-the-mechanism-question">Stage 6: ask the mechanism question</h3>
+<p>What problem might the repeated choice solve? What would be harder without it? What other choice could solve the same problem? When might it fail, distract, or sound false? This moves the project from a feature list to reusable principles.</p>
+<h3 id="stage-7-compare-carefully">Stage 7: compare carefully</h3>
+<p>Compare the same speaker across functions, independent speakers doing the same function, prepared and spontaneous settings, short and long formats, and sections with and without the candidate pattern. Use event-level holdouts. Check duplicate uploads, speaker/channel identity, topic, audience, microphone, editing, slides, and baseline rates. One famous speech is an example, not a general finding.</p>
+<h3 id="stage-8-write-a-pattern-card">Stage 8: write a pattern card</h3>
+<pre class="rs-code"><code class="language-text">Pattern name:
+Plain-language idea:
+Communication problem it may solve:
+Speech function:
+Concrete examples and source links:
+Exact timestamps and surrounding context:
+Transcript evidence:
+Audio evidence:
+Visual or setting evidence:
+Direct measurements and method:
+Recurrence and denominators:
+Independent speakers and events:
+Counterexamples:
+Alternative explanations and confounds:
+What the evidence does not show:
+Confidence level:
+Practice exercise:
+Self-check:
+When not to use it:
+Next listener test:</code></pre>
+<h3 id="stage-9-turn-patterns-into-practice">Stage 9: turn patterns into practice</h3>
+<p>Teach the choice, not a fake accent or borrowed personality. Each exercise has a purpose, a short task, a boundary, and a self-check.</p>
+<ul><li><strong>Concrete before principle:</strong> explain a hard idea once with the rule and once with a small real event. Ask which made it easier to picture and why.</li><li><strong>Contrast:</strong> say “I used to think X; then Y happened; now I think Z.” Remove the contrast and compare whether the change is still clear.</li><li><strong>Pause:</strong> record a sentence with no pause, a natural pause, and an exaggerated pause. Keep the version that gives processing time without breaking the thought.</li><li><strong>Qualification:</strong> state the main claim and one limit. Check whether the limit makes the claim more exact rather than cancelling it.</li><li><strong>Callback:</strong> introduce an image early, return to it later with new meaning, and ask a listener what changed.</li><li><strong>Repair:</strong> answer a difficult question, notice a wrong frame, say “The more useful question is…,” and answer that.</li></ul>
+<h3 id="stage-10-make-evidence-learnable">Stage 10: make evidence learnable</h3>
+<p>The browser and apps should let a person move through:</p>
+<pre class="rs-code"><code class="language-text">communication problem -&gt; plain-language pattern -&gt; real example
+-&gt; transcript/audio/video evidence -&gt; limits and counterexamples
+-&gt; practice -&gt; self-recording and notes -&gt; listener check</code></pre>
+<p>Users must filter by function, modality, setting, difficulty, source quality, and confidence. Missing evidence and disagreement must remain visible.</p>
+<p>The current presenter-facing implementation is indexed in the <a href="../presentation-pattern-atlas.html">presentation
+pattern atlas</a>. It links the
+395-review exhaustive pattern inventory, 33 source-linked candidate cards, 136
+recurring compound pairings, six sequence architectures, and the local
+expanded-pattern and compound-bundle practice surfaces. These remain
+transcript-derived practice hypotheses until the independent evidence gates
+below are completed.</p>
+<h3 id="stage-11-test-learning-separately">Stage 11: test learning separately</h3>
+<p>Test whether learners can identify a pattern, explain it, use it in a new situation, recognize when it does not fit, and improve a recording after feedback. A listener can restate the intended point. This tests whether teaching is usable; it does not prove that the pattern increases trust, memory, or action. Those need later outcome studies.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="5-parallel-work-we-must-do-during-the-analysis">5. Parallel work we must do during the analysis</h2></summary><div class="hk-fold__body">
+<p>The research cannot be only a long queue of videos. While the corpus grows, we must also turn the evidence into a usable and testable system.</p>
+<h3 id="51-build-a-shared-pattern-language">5.1 Build a shared pattern language</h3>
+<p>Create a fixed set of communication jobs so examples can be compared: explain a complex idea; tell a story; show that a view changed; disagree safely; answer a difficult question; admit uncertainty or set a boundary; ask for action; create connection or ease tension; give the listener time to think; and close with a clear takeaway.</p>
+<p>The labels describe the job, not the speaker's personality. A segment may have one main job and a secondary job, but labels must not force every example into a favourite theory.</p>
+<h3 id="52-build-a-counterexample-library">5.2 Build a counterexample library</h3>
+<p>For every proposed pattern, deliberately collect a case where the pattern is absent but the speech still works; a case where it appears but the speech does not work; a case where the same behavior serves another purpose; a case where editing, topic, microphone, audience, or setting may explain it; and a case where copying it would sound unnatural or inappropriate.</p>
+<p>Counterexamples are required evidence, not later cleanup. They prevent the product from becoming shallow speaking advice.</p>
+<h3 id="53-compare-communication-jobs-not-only-famous-speakers">5.3 Compare communication jobs, not only famous speakers</h3>
+<p>Compare how the same speaker explains versus persuades, how a pause works in a story versus disagreement, and how a prepared answer differs from a spontaneous answer. Compare unrelated speakers solving the same job in talks, interviews, debates, classrooms, meetings, and other settings.</p>
+<p>“What does this speaker do?” is useful for discovery. “How do different speakers solve this job?” is needed for a general pattern.</p>
+<h3 id="54-create-a-reusable-example-bank">5.4 Create a reusable example bank</h3>
+<p>Every approved example must have the speaker, event, source, timestamp, transcript excerpt, surrounding context, audio/video segment where available, communication problem, speech function, observed pattern in plain language, alternative explanation, misuse warning, practice exercise, and self-check.</p>
+<p>This bank is the foundation for the web browser, mobile lessons, research reports, and later listener studies.</p>
+<h3 id="55-add-independent-review">5.5 Add independent review</h3>
+<p>At least a meaningful sample of examples must be reviewed by someone who did not create the original interpretation. The second reviewer checks the segment, communication job, explanation, evidence limits, and possible alternative readings.</p>
+<p>Store reviewer identity, date, modality, disagreements, and resolution. “Reviewed” without this record is not strong validation.</p>
+<h3 id="56-test-whether-people-can-learn-the-pattern">5.6 Test whether people can learn the pattern</h3>
+<p>Before calling a pattern teachable, test whether learners can recognize it in a new speech, explain it simply, use it in their own words, know when not to use it, improve a recording after feedback, and make their point clearer to another listener.</p>
+<p>This measures whether our explanation and exercise work. It does not prove that the original speaker's behavior caused better audience outcomes.</p>
+<h3 id="57-measure-listener-outcomes-separately">5.7 Measure listener outcomes separately</h3>
+<p>Later studies should test whether listeners can repeat the main point, explain a change in the speaker's thinking, remember the example, identify the requested action, or report confusion, rushing, or overload.</p>
+<p>Until such a study exists, use “observed pattern,” “practice hypothesis,” and “may help.” Do not claim that a pattern improves trust, recall, or engagement from the corpus alone.</p>
+<h3 id="58-design-the-product-while-researching">5.8 Design the product while researching</h3>
+<p>The first useful product flow should let a person choose a communication problem, see two or three real examples, inspect words and delivery together, read limits and counterexamples, practise the underlying choice, record themselves, compare versions, receive listener response, and save what worked and what did not.</p>
+<p>Research records must be usable in this flow without being rewritten by hand. Every lesson links back to its source evidence.</p>
+<h3 id="59-use-a-staged-order-of-work">5.9 Use a staged order of work</h3>
+<p>The working order is: finish interrupted reviews; clean and verify labels; verify speaker and event independence; select a synchronized audio/video sample; complete five strong pattern cards; find counterexamples for each; create five practice lessons; test those lessons with learners; then expand the corpus using what the tests reveal.</p>
+<p>Do not spend all effort collecting more speeches before proving that current evidence can become a useful lesson.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="6-evidence-levels-and-safe-language">6. Evidence levels and safe language</h2></summary><div class="hk-fold__body">
+<ol><li><strong>Source observation:</strong> visible or audible in a named recording.</li><li><strong>Contextual interpretation:</strong> a reasonable reading supported by the surrounding segment.</li><li><strong>Candidate mechanism:</strong> a proposed explanation for why the choice may help.</li><li><strong>Provisional pattern:</strong> repeated in the reviewed sample with denominators, independent events, and counterexamples.</li><li><strong>Practice hypothesis:</strong> a teachable exercise derived from the pattern.</li><li><strong>Learning evidence:</strong> people can recognize and use the exercise in a separate test.</li><li><strong>Outcome evidence:</strong> a separate listener or audience study measures understanding, memory, trust, or action.</li></ol>
+<p>Use “we observed,” “in this sample,” “may help,” and “needs testing.” Avoid “this always works,” “this proves confidence,” or claims about emotion, honesty, intelligence, personality, or audience outcome without suitable evidence.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="7-product-to-build-communication-patterns-lab">7. Product to build: Communication Patterns Lab</h2></summary><div class="hk-fold__body">
+<p>The product should be a <strong>Communication Patterns Lab</strong> with one shared evidence model and two experiences.</p>
+<p>The web app is the research and teaching workspace: source inventory, transcript reader, synchronized evidence clips, pattern cards, comparisons, citations, review status, and authoring tools.</p>
+<p>The mobile apps are the practice and capture workspace: short lessons, examples, rehearsal prompts, audio/video recording, pause and pace review, self-checks, listener feedback, saved patterns, and progress. Mobile results link to exact evidence records instead of presenting unsupported scores.</p>
+<p>The first useful release should not judge personality or give a single “good speaker” score. It should help a person choose a communication problem, study two or three grounded examples, practise one underlying choice, compare recordings, and explain what changed.</p>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="8-definition-of-done">8. Definition of done</h2></summary><div class="hk-fold__body">
+<ul><li>The corpus has an auditable inventory, provenance, transcript status, and review status.</li><li>Every published pattern has examples, full context, timestamps, direct evidence, denominators, recurrence, counterexamples, limits, and confidence.</li><li>The pattern language covers the main communication jobs and is used consistently across the corpus.</li><li>A counterexample is recorded for every major pattern, including cases where the pattern fails or has another explanation.</li><li>Verbal, vocal, pause, non-verbal, visual, and setting evidence remain distinct and are synchronized where possible.</li><li>The system distinguishes speaker habit from a cross-speaker pattern.</li><li>The example bank records source, context, modality, interpretation, limits, and practice use.</li><li>A second reviewer has checked a meaningful sample of important examples, with disagreements recorded.</li><li>Practice tasks teach an underlying communication job and state when not to use them.</li><li>Web supports research; mobile supports repeated practice.</li><li>A separate learner check shows whether people can identify, explain, use, and reject patterns appropriately.</li><li>Listener outcome studies are kept separate from corpus observations and learner usability tests.</li><li>No report turns a measurement proxy into a claim about emotion, confidence, intelligence, honesty, or audience outcome.</li><li>Unresolved questions and missing evidence remain visible.</li></ul>
+</div></details><details class="hk-fold rs-sec"><summary><h2 id="9-current-position-and-immediate-next-work">9. Current position and immediate next work</h2></summary><div class="hk-fold__body">
+<p>The fixed transcript queue is now complete: 480 unique videos, 395 non-empty
+canonical transcripts, 85 videos without a canonical transcript, 102,816
+captions, 102,816 captions in inspected contexts, and 395 full-context analytic
+records. This is a transcript milestone, not a claim that the corpus proves
+delivery effects, listener outcomes or universal communication rules. Audio,
+video, recurrence, independent-speaker validation and learner testing remain
+unfinished.</p>
+<p>The next goal is the first internally reconciled evidence-to-practice vertical
+slice. No external reviewer or learner study is available in this project, so
+the autonomous path must complete every repository-checkable gate and label the
+remaining human-outcome questions explicitly instead of leaving the work
+blocked on an absent participant. Do not expand the transcript queue before
+proving that current evidence can become a useful lesson. The slice should:</p>
+<ol><li>select five communication jobs and five candidate patterns from the completed
+reviews;</li><li>re-audit their speech-function labels, source provenance and speaker/event
+independence;</li><li>select a synchronized audio/video sample and record pauses, turn timing,
+pace, vocal emphasis, gaze, gesture, posture, editing, music and room context
+with reliability and failure notes;</li><li>add denominators, counterexamples and alternative explanations to each
+pattern card;</li><li>run autonomous adversarial checks over the evidence, interpretation, limits
+and safety boundary, while recording independent-review status as unavailable;</li><li>create five linked web lessons and mobile practice flows; and</li><li>provide a runnable learner check for recognition, explanation, transfer and
+misuse detection, while recording improvement and listener outcomes as
+unmeasured until participants exist.</li></ol>
+<p>The autonomous end-to-end audit (writeups/autonomous-end-to-end-audit.md) now
+joins the autonomous curriculum, vertical-slice packet, delivery
+reconciliation, full-media reconciliation, language reconciliation,
+counterexample screening, learner/listener instrument dry runs, full curriculum
+surface, identity metadata preflight, recurrence split validation, review-gate readiness, recovered-pattern priority review readiness, evidence-to-practice, multimodal traceability, web-surface integrity, browser runtime smoke, accessibility/privacy checks, claim-boundary integrity, media recovery integrity, practice-record integrity, local practice ingestion and metadata summarization into one twenty-seven-check release-candidate
+audit. These
+artifacts cover the repository-checkable portion of this slice. The
+<a href="autonomous-curriculum-audit.html">autonomous curriculum audit</a> is the
+current corpus-level control document, and the <a href="autonomous-vertical-slice-01.html">vertical-slice packet audit</a> is the five-packet control document.
+The older
+<a href="vertical-slice-01-validation-audit.html">validation audit</a> remains a
+record of unavailable external and participant evidence; its 0/5 promotion
+count must not be mistaken for a failure of the autonomous reconciliation.</p>
+<p>The project may use the internally reconciled materials as provisional lessons
+and practice prompts, with their claim boundaries visible. It must not call a
+pattern universally effective or claim learner improvement, listener trust,
+memory or action without a separate outcome study.</p>
+<p>The end state is a living evidence system: a person can start with a real communication problem, find a clearly explained pattern, inspect exact examples and limits, practise the underlying choice, and return new observations to the research corpus.</p></div></details>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

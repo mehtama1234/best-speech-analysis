@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three different witnesses to the same speech</title>
+<meta name="description" content="Three different witnesses to the same speech: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Voice, timing and body</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Three different witnesses to the same speech</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/language-visual-verification.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../language-visual-verification.md">writeups/language-visual-verification.md</a> · 458 words · in writeups</p>
+
+<article class="rs-doc">
+<p>The recovered candidate for <code>05RW7gx-gG4</code> remains outside the canonical corpus.
+We now have stronger evidence for treating its language label cautiously:
+<strong>all three directly inspected upload frames display English subtitles</strong>,
+while the candidate uses Devanagari phonetic renderings of recognizable English
+expressions. This does not establish the exact spoken wording; no audio was
+downloaded or listened to in this pass.</p>
+<h2 id="what-was-actually-checked">What was actually checked</h2>
+<p>The local video-only download succeeded (format 396, approximately 10.89 MiB).
+Three frames were decoded with original presentation timestamps preserved:</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Requested time</th><th scope="col">Decoded frame time</th><th scope="col">Direct visual observation</th></tr></thead><tbody><tr><td data-label="Requested time">60 s</td><td data-label="Decoded frame time">60.026633 s</td><td data-label="Direct visual observation">Wide hall scene; English subtitle describes a health-document example.</td></tr><tr><td data-label="Requested time">100 s</td><td data-label="Decoded frame time">100.033267 s</td><td data-label="Direct visual observation">Seated attendees; an English subtitle continues the drawing example.</td></tr><tr><td data-label="Requested time">378 s</td><td data-label="Decoded frame time">378.010967 s</td><td data-label="Direct visual observation">Close view of the podium speaker; English subtitle discusses data quality.</td></tr></tbody></table></div>
+<p>Frame hashes, video hash, candidate hash, decoder version and acquisition
+details are in the <a href="../../research/language-verification-frames.json">extraction manifest</a>.
+The <a href="../../research/language-visual-verification.json">assistant observation record</a>
+binds each observation to those exact images. They are purposive stills, not a
+representative sample or continuous audiovisual review.</p>
+<p>An <a href="https://www.pmindia.gov.in/en/news_updates/opening-address-by-pm-at-the-ai-action-summit-paris/">official English address text</a>
+also corresponds to the sampled opening example, governance discussion and
+closing responsibility theme. It supports document identification, not precise
+delivery or upload timing. It is a separate untimed witness, not replacement
+captions. Its factual claims remain attributed and unverified here.</p>
+<h2 id="why-these-distinctions-matter">Why these distinctions matter</h2>
+<p>Caption availability, text language, written script, spoken language, faithful
+transcription and translation status are different properties. A nonempty ASR
+response can pass timestamp-shape checks while still being inappropriate for
+word choice, syntax or rhetorical-pattern statistics. Recovering content is
+not the same as recovering reliable language evidence.</p>
+<p>The audience frame also exposes a visual attribution trap. A speaker-name
+overlay and the speech's subtitles can persist while the camera shows other
+people. Measuring visible faces at that moment would not measure the speaker's
+facial delivery. No attendee identity, emotion, attention or intention is inferred.</p>
+<p>Only candidate ordinals 17–41 and 235–248 were additionally inspected in this
+pass; comparisons also use earlier inspected ordinals 120–127. The first batch
+overlaps the earlier spot check at ordinal 17. Do not count overlapping reviews
+as independent evidence or claim a full read of all 259 records.</p>
+<p>Next: independently checked original-language transcription or aligned captions,
+then explicit source/translation lineage before corpus integration. Visible
+subtitles are editorial evidence; an official text is a documentary witness;
+neither alone proves exact spoken-word timing. The main registry still has 395
+nonempty transcripts, with two unpromoted language-recovery candidates separate.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

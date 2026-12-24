@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contextual review: one label is not another</title>
+<meta name="description" content="Contextual review: one label is not another: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Checks, reviews and open gates</span><span>3 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Contextual review: one label is not another</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/contextual-label-review.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../contextual-label-review.md">writeups/contextual-label-review.md</a> · 572 words · in writeups</p>
+
+<article class="rs-doc">
+<p>Date: 17 September 2026. Reviewer: Codex assistant. Modality: transcript only.
+This is not independent human review, audio listening, video inspection or a
+claim that the transcript accurately captures every word spoken.</p>
+<h2 id="what-was-inspected">What was inspected</h2>
+<p>All three legacy annotations with multiple candidate labels were re-read using
+nine adjacent caption segments each. The original annotation ledger is unchanged.
+The <a href="../../research/contextual-label-reviews.json">new review ledger</a> contains the
+rubric, per-label reasons, exact context IDs and hashes binding text and timing.
+Report generation stops if those source contexts no longer match.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Target</th><th scope="col">Context inspected</th><th scope="col">Separate decisions</th><th scope="col">Why the distinction matters</th></tr></thead><tbody><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=-54zUwySKCg&amp;t=305">-54zUwySKCg:00059</a></td><td data-label="Context inspected">280.550–335.729 seconds</td><td data-label="Separate decisions">Contrast: supported; personal story: supported</td><td data-label="Why the distinction matters">Comfort with success is contrasted with changing direction; no interpersonal disagreement is established</td></tr><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=-54zUwySKCg&amp;t=613">-54zUwySKCg:00122</a></td><td data-label="Context inspected">599.000–639.090 seconds</td><td data-label="Separate decisions">Question: supported; claim qualification: unsupported</td><td data-label="Why the distinction matters">Narrated wondering about possible action differs from hedging an assertion or prediction</td></tr><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=S43F1BZfQKY&amp;t=65">S43F1BZfQKY:00011</a></td><td data-label="Context inspected">47.500–106.630 seconds</td><td data-label="Separate decisions">Call to action: unsupported; personal story: supported</td><td data-label="Why the distinction matters">Advice attributed to a character is part of a story, not an instruction to the present audience</td></tr></tbody></table></div>
+<p>The uncertainty category depends on its definition. Here it means qualification
+of a claim, prediction or interpretation, consistent with the practice card.
+A broader taxonomy of narrated wondering could legitimately include the second
+example, but would need a separate label and could not inherit advice about
+qualifying claims. No judgment concerns the speaker's internal mental state.</p>
+<h2 id="consequences-for-current-summaries">Consequences for current summaries</h2>
+<p>There are still 87 legacy annotation rows. After the separate decisions, 63 have
+at least one supported label (previously 62). Personal-story support becomes
+11/13 instead of 10/13; qualification support becomes 8/9 instead of 9/9.
+The total number of supported label assignments is unchanged: one was added and
+one removed. Six practice cards still meet the existing admission thresholds.
+Counts are not precision estimates for the full corpus or evidence of efficacy.</p>
+<p>The story's audio values now contribute to its label-specific report and
+baseline. The rejected qualification no longer contributes to that label's
+examples. Legacy function names and observations remain visible for provenance;
+current per-label support is shown separately on individual cards.</p>
+<h2 id="what-remains">What remains</h2>
+<p>Verification: all five affected report builders completed successfully; nine
+regression tests passed (11.531 seconds), including real-corpus source joins and
+published per-label eligibility checks. <code>git diff --check</code> passed. The original
+annotation ledger has no diff. Reproduce with:</p>
+<pre class="rs-code"><code class="language-bash">python3 scripts/build_reviewed_delivery_report.py
+python3 scripts/compare_reviewed_delivery_baselines.py
+python3 scripts/build_provisional_practice_patterns.py
+python3 scripts/build_reviewed_pattern_cards.py
+python3 scripts/audit_annotation_ledger.py
+python3 -m unittest discover -s tests -v</code></pre>
+<p>Tests verify provenance and computation, not independent correctness of the
+assistant's semantic judgments. Context hashing detects changed inspected text
+and timing; it does not certify the original transcript against audio.</p>
+<p>The other 84 legacy rows still have unknown reviewer provenance. These three
+assistant reviews are not replacements for independent review, full-transcript
+reading or multimodal validation. Next, expand context-aware review beyond the
+multi-label cases and maintain explicit candidate-label definitions. Sample
+negative cases as well as positive ones; do not tune judgments to preserve a
+desired number of practice cards. Disjoint matched controls and reliable speaker
+metadata remain prerequisites for stronger cross-speech delivery findings.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

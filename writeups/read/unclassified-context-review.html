@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unclassified does not mean uninformative</title>
+<meta name="description" content="Unclassified does not mean uninformative: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Checks, reviews and open gates</span><span>2 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Unclassified does not mean uninformative</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/unclassified-context-review.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../unclassified-context-review.md">writeups/unclassified-context-review.md</a> · 530 words · in writeups</p>
+
+<article class="rs-doc">
+<p>17 September 2026. The three legacy unclassified candidates received assistant
+transcript-only review using five captions before and after each target. Exact
+context IDs and hashes are retained in the contextual review ledger. No audio,
+video, independent semantic adjudication or source-claim verification is implied.</p>
+<div class="rs-table"><table><thead><tr><th scope="col">Target</th><th scope="col">Contextual interpretation</th></tr></thead><tbody><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=2fWJh-_UG5s&amp;t=373">2fWJh-_UG5s:00165</a></td><td data-label="Contextual interpretation">A transition into describing a particular drawing, following reported wishes about sharing a child's art</td></tr><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=S43F1BZfQKY&amp;t=59">S43F1BZfQKY:00010</a></td><td data-label="Contextual interpretation">A condition detail inside an autobiographical sequence about hair loss and a subsequent wig-shop visit</td></tr><tr><td data-label="Target"><a href="https://www.youtube.com/watch?v=fBnAMUkNM2k&amp;t=1648">fBnAMUkNM2k:00391</a></td><td data-label="Contextual interpretation">A habitual action followed by reported questions from others and a recurring reply</td></tr></tbody></table></div>
+<p>Links use provider caption start times rounded down, not verified word onsets.
+The drawing was not visually inspected, health details are attributed rather
+than independently verified, and saying one smiles does not establish visible
+smiling at that moment in the recording.</p>
+<h2 id="why-the-retrieval-rules-missed-them">Why the retrieval rules missed them</h2>
+<p><code>candidate_functions</code> in <code>scripts/build_segment_registry.py</code> searches narrow
+phrase patterns. It returns <code>unclassified</code> when none match. A story's condition
+detail or habitual action need not repeat phrases such as remembering something
+or describing what happened one day. That is a retrieval limitation, not proof
+that the sentence lacks a speech function.</p>
+<p>The saved false support decisions remain false because unclassified is not a
+substantive pattern to promote. Current contextual subtypes now explain the
+passages. No new candidate label or supported example is silently inserted into
+the pattern counts. In particular, 0/3 support for this fallback is not a
+detector-quality score. These selected cases cannot estimate recall.</p>
+<h2 id="the-larger-coverage-issue">The larger coverage issue</h2>
+<p>The new <a href="retrieval-coverage-audit.html">full-registry census</a> finds 90,397 of
+102,816 stored segments (87.9%) have only the unclassified fallback. The registry
+covers 395 videos. Eighty distinct targets now have contextual assistant reviews;
+692 distinct captions occur in their inspected context windows. Membership in
+a context window is not complete semantic adjudication of that caption, and
+these numbers do not mean 395 transcripts have been read end-to-end.</p>
+<p>This is why repairing the 87-row legacy queue cannot finish the research goal.
+The next discovery sample must include contiguous passages outside keyword hits,
+not simply harvest more of the same marked phrases. Sampling and speaker/format
+boundaries must be recorded before making corpus-wide recurrence estimates.
+The census records per-video denominators and preserves overlapping label counts.</p>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>Contextual semantic review is now 80/87 legacy rows. The seven remaining rows
+are pause candidates with a separate acoustic screen but no new semantic
+adjudication. Sixty rows retain at least one supported label, and five
+provisional practice cards remain. Raw transcripts, features and the original
+annotation ledger are preserved. Full-corpus interpretation, independent
+validation and multimodal pattern testing remain unfinished.</p>
+<p>Verification: six dependent report/audit builders and the new corpus census
+succeeded. All 33 tests passed in 14.902 seconds; whitespace checks passed and
+original source/annotation files have no diff. Tests check consistency and
+counting behavior, not independent semantic agreement or corpus recall.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>

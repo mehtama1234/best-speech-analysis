@@ -1,162 +1,180 @@
 # Start here: use the speech-learning system
 
-If you want a complete, reader-friendly guide to writing and delivering a talk,
-open [The Speaking Patterns Fieldbook](speaking-patterns-fieldbook.html). Start
-with one of its seven speaking problems: opening clearly, explaining an idea,
-telling a story, answering a hard question, giving credit, asking for action or
-ending a talk. Each of its 55 entries has a real source summary, a separate
-made-up rewrite, a short exercise and a check for your draft. The downloadable
-edition includes its [PDF](../deliverables/speaking-patterns-fieldbook/speaking-patterns-fieldbook.pdf)
-and a companion [27-chapter speaking guide](companion/speaking-practice.html)
-covering ten YouTube channels, including Charisma on Command.
+This page shows the shortest way to use the study.
+It is for anyone who wants to try one speaking pattern this week.
+You will pick a real example, put its steps into your own words, try it, and ask a listener what they heard.
 
-The fieldbook draws on 17 selected transcript analyses from a larger inventory
-of 480 videos, 395 of which have full transcript reviews. It does not recheck
-all 395, and its advice has not been independently reviewed or tested with
-audiences. Use it to draft and revise a talk, not as proof that a pattern works.
+A few words are used often on this page:
 
-To see the full picture across both repositories, open the [speech, humor and
-communication source map](cross-repo-communication-source-map.md). It shows
-which sources are already used in the fieldbook and companion guide, which are
-only provisional candidates, and which do not yet have enough usable text.
+- **Transcript**: the written words of a video.
+- **Caption**: one short, timed line of those words.
+- **Pattern**: a way of speaking that turns up again and again, such as giving the answer first and the reason second.
+- **Move**: one step inside a pattern.
+- **Communication job**: what a speaker is trying to do at one moment, such as opening, answering or closing.
 
-For a stakeholder-facing overview, read the [Speech Learning System tutorial](stakeholder-tutorial.md) or open its [standalone web page](stakeholder-tutorial.html).
-For one presenter-facing index of the corpus, pattern layers, compound bundles,
-sequences and practice browsers, use the [presentation pattern atlas](presentation-pattern-atlas.md).
-For the single fixed-corpus plus expansion-source synthesis, use the
-[unified pattern synthesis](unified-pattern-synthesis.md); it preserves exact
-evidence anchors and keeps the 19 Ali/Dry Bar/TED candidates provisional.
-For one searchable surface containing all 55 fixed candidates and 19 expansion
-candidates, use the [unified pattern library browser](unified-pattern-library.html).
-For the direct “find a pattern and draft a presentation” workflow, use the
-[amazing presentation pattern browser](amazing-presentation-patterns.html) or
-the [written pattern guide](amazing-presentation-patterns.md).
-For the full 55-pattern evidence layer, open the [all-55 evidence matrix](all-55-pattern-evidence.md),
-the [recovered candidate cards](recovered-pattern-candidate-cards.md), or the
-[blinded recovered-pattern review browser](recovered-pattern-independent-review.html).
-The [lexical-rule audit](recovered-pattern-rule-audit.md) marks broad retrieval
-matches that require especially careful context review.
-Use the [pattern review-priority map](presentation-pattern-review-priorities.md)
-to decide which of the 55 candidates should receive human context review first;
-the ordering is workload guidance, not a quality or effectiveness score.
-For the current fixed-inventory boundary, see the [corpus coverage audit](corpus-coverage-audit.md)
-and the [full-inventory pattern candidates](full-inventory-pattern-candidates.md);
-the recovered machine-transcript layer is explicitly not human-validated evidence.
-For the current internal completion boundary, see the [autonomous curriculum audit](autonomous-curriculum-audit.md).
-The [autonomous counterexample screening](autonomous-counterexample-screening.md)
-lists five bounded limit candidates per communication job; these are candidates,
-not confirmed failures or effectiveness findings.
-The [autonomous delivery reconciliation](autonomous-delivery-reconciliation.md)
-joins the 36 bounded frame observations to local timing/audio proxies without
-turning them into claims about emotion, intent or persuasion.
-The [full-media reconciliation](autonomous-full-media-reconciliation.md)
-records explicit media/proxy availability for all 395 videos.
-The [language reconciliation](autonomous-language-reconciliation.md)
-consolidates all 50 exact forms and 192 recurrence candidates with train/holdout
-counts and context checks.
-The [autonomous vertical-slice audit](autonomous-vertical-slice-01.md)
-checks the five linked lesson packets, controls, media proxies, practice flows
-and safety boundaries as one internally reconciled slice.
-The [autonomous end-to-end audit](autonomous-end-to-end-audit.md) joins the
-corpus, curriculum, packet, delivery, media, language and counterexample layers
-into one machine-checked release-candidate audit.
-The [seven-requirement completion audit](end-to-end-completion-audit.md) maps
-the goal document's explicit slice requirements to evidence and distinguishes
-internal completion from missing independent/manual records.
-To reproduce the current repository checkpoint, run
-`python3 scripts/run_autonomous_release_audit.py`; add `--full-tests` to run the
-complete unittest suite before rebuilding and validating the final manifest.
-The latest release audit reports **27/27** aggregate checks. The current core
-browser smoke receipt reports **17/17** browser paths. These are repository
-checks only; they do not establish independent review, learner outcomes,
-listener outcomes or communication effectiveness.
-To verify that the checkpoint cannot be mistaken for promotion, run
-`python3 scripts/check_promotion_readiness.py`; it exits nonzero while any
-human requirement remains open.
+Each number on this page carries a label.
+**Measured** means the number was counted from the project's own saved records.
+**Not known** means nobody has checked it yet.
 
-This is the shortest route from the 395-video corpus to a practice attempt.
-The corpus has been read at the retained-caption level by this analysis process;
-this is not independent human validation. Its lessons, phrases
-and delivery measurements are still hypotheses and inspection aids; they are
-not a ranking of speakers or a completed effectiveness study.
+## If you want a finished guide
+
+Open [The Speaking Patterns Fieldbook](speaking-patterns-fieldbook.html).
+It is the easiest place to start writing and giving a talk.
+Start with one of its seven speaking problems:
+
+- opening clearly;
+- explaining an idea;
+- telling a story;
+- answering a hard question;
+- giving credit;
+- asking for action;
+- ending a talk.
+
+The fieldbook has 55 entries (Measured).
+Each entry has a summary of a real source.
+Each entry also has a separate, made-up rewrite, so you can see the steps without copying the speaker.
+Each entry ends with a short exercise and a check for your draft.
+
+The download includes a [PDF](../deliverables/speaking-patterns-fieldbook/speaking-patterns-fieldbook.pdf).
+It also includes a companion [27-chapter speaking guide](companion/speaking-practice.html) that covers ten YouTube channels (Measured).
+
+The fieldbook draws on 17 selected transcript analyses (Measured).
+Those come from a larger list of 480 videos (Measured).
+Of those, 395 have full transcript reviews (Measured).
+The fieldbook does not recheck all 395.
+Its advice has not been checked by an independent reviewer.
+Its advice has not been tested with audiences.
+Use it to draft and revise a talk.
+Do not use it as proof that a pattern works.
+
+## Other ways in
+
+- The [speech, humor and communication source map](cross-repo-communication-source-map.md) shows every source across both related projects. It shows which sources the fieldbook and companion guide already use. It shows which are only candidates. It shows which do not yet have enough usable text.
+- The [Speech Learning System tutorial](stakeholder-tutorial.md) is a tour for people who will review or share the work. It also exists as a [standalone web page](stakeholder-tutorial.html).
+- The [presentation pattern atlas](presentation-pattern-atlas.md) is one index of the source collection, the pattern layers, the pattern pairs, the talk shapes and the practice tools.
+- The [unified pattern synthesis](unified-pattern-synthesis.md) joins the fixed source collection with newer sources. It keeps the exact source links. It keeps the 19 candidates from the newer sources marked as provisional (Measured).
+- The [unified pattern library browser](unified-pattern-library.html) lets you search all 55 fixed candidates and the 19 newer candidates in one place (Measured).
+- The [amazing presentation pattern browser](amazing-presentation-patterns.html) lets you find a pattern and draft a talk from it. The same content is in the [written pattern guide](amazing-presentation-patterns.md).
+
+## The evidence behind the 55 patterns
+
+- The [all-55 evidence matrix](all-55-pattern-evidence.md) lists the evidence for every one of the 55 patterns.
+- The [recovered candidate cards](recovered-pattern-candidate-cards.md) hold examples found in transcripts that a machine wrote out from the audio.
+- The [blinded recovered-pattern review browser](recovered-pattern-independent-review.html) lets a reviewer judge those examples without seeing which pattern they were matched to.
+- The [lexical-rule audit](recovered-pattern-rule-audit.md) marks matches found only by a word search. Those need an especially careful reading of the surrounding words.
+- The [pattern review-priority map](presentation-pattern-review-priorities.md) suggests which of the 55 patterns a person should review first. The order plans the work. It is not a score for quality or for how well a pattern works.
+- The [corpus coverage audit](corpus-coverage-audit.md) and the [full-inventory pattern candidates](full-inventory-pattern-candidates.md) show which videos are inside the fixed list. The machine-written transcripts have not been checked by a person.
+
+## The project's own checks
+
+These pages record checks the project ran on its own work.
+None of them is a check by an independent person.
+
+- The [autonomous curriculum audit](autonomous-curriculum-audit.md) records how far the lessons have got.
+- The [autonomous counterexample screening](autonomous-counterexample-screening.md) lists five possible limits for each communication job (Measured). These are candidates. They are not confirmed failures.
+- The [autonomous delivery reconciliation](autonomous-delivery-reconciliation.md) joins 36 notes on single video frames to timing and audio measures (Measured). It does not turn them into claims about feelings, intent or persuasion.
+- The [full-media reconciliation](autonomous-full-media-reconciliation.md) records which audio, video and measures exist for each of the 395 videos (Measured).
+- The [language reconciliation](autonomous-language-reconciliation.md) brings together all 50 exact phrase forms and 192 repeated-wording candidates (Measured). For each, it counts how often it turns up in the main set and in a held-back set, and checks the surrounding words.
+- The [autonomous vertical-slice audit](autonomous-vertical-slice-01.md) checks five linked lesson packets as one set (Measured). It covers their controls, media measures, practice steps and safety limits.
+- The [autonomous end-to-end audit](autonomous-end-to-end-audit.md) joins every layer of the project into one machine-run check.
+- The [seven-requirement completion audit](end-to-end-completion-audit.md) matches each requirement in the goal document to its evidence (Measured: 7 requirements). It separates work the project finished itself from records that still need an independent person.
+
+To repeat the current checks, run `python3 scripts/run_autonomous_release_audit.py`.
+Add `--full-tests` to run every unit test before the final record is rebuilt and checked.
+The latest run reports **27/27** checks passed (Measured).
+The latest browser test reports **17/17** page paths passed (Measured).
+These are checks of the repository only.
+They do not show independent review.
+They do not show any change in learners or listeners.
+They do not show that the communication works.
+
+To confirm that nothing has been marked as finished too early, run `python3 scripts/check_promotion_readiness.py`.
+It fails while any check that needs a person is still open.
+
+## How sure the evidence is
+
+This page is the shortest route from the 395-video collection to one practice attempt (Measured).
+The project read the captions of every video in this collection.
+That reading was done by the project's own process; it is not independent human validation.
+The lessons, phrases and delivery measures are still ideas to test.
+They are not a ranking of speakers.
+They are not a finished study of what works.
 
 ## The five-minute route
 
-1. Open the [learner-card browser](corpus-learner-card-inventory.html).
-2. Choose **Start a practice card**, or filter by a situation:
-   opening, closing, question, answer, story, disagreement, repair,
-   qualification, action, credit or another communication job.
-3. Read the card's exact caption evidence. Do not begin with the celebrity or
-   the phrase; begin with the listener problem and the observed move.
-4. Inspect the exact phrase handles. Rewrite the structure in your own words,
-   relationship and level of certainty. A phrase such as `but`, `I think`,
-   `we need to` or `for example` is not a technique by itself.
-5. Open the nearby delivery and movement candidates only to inspect timing,
-   audio, framing and visible geometry. Do not infer confidence, emotion,
-   honesty, intent or persuasion from a proxy.
-6. Try the card in a low-stakes situation, ask for a listener restatement,
-   then use the local practice log to record the wording, delivery mode,
-   non-fit or safety issue and next revision.
+1. Open the [learner-card browser](corpus-learner-card-inventory.html). It holds one card for each passage the project marked.
+2. Choose **Start a practice card**. Or filter by a situation: opening, closing, question, answer, story, disagreement, repair, qualification, action, credit, or another communication job.
+3. Read the card's exact caption text. Begin with the listener's problem and the move the speaker made. Do not begin with the famous speaker or the phrase.
+4. Look at the exact phrases on the card. Rewrite the steps in your own words, for your own relationship, at your own level of certainty. A phrase such as `but`, `I think`, `we need to` or `for example` is not a technique by itself.
+5. Open the nearby timing and movement notes only to look at pauses, sound, framing and body position. A measure cannot tell you whether a speaker felt confident, felt an emotion, was honest, meant something or persuaded anyone.
+6. Try the card in a situation where little is at stake. Ask a listener to say back what they heard. Then use the local practice log. Record your wording, how you delivered it, where it did not fit, any safety problem, and what you will change next.
 
 ## Six moves worth trying first
 
-These are the most reusable cross-job hypotheses in the current corpus synthesis.
-They are practice candidates, not proven best practices:
+These six moves turn up across many communication jobs in the current study.
+They are candidates to practise.
+They are not proven best practices.
 
-1. **Orient before detail:** situation → stake → route.
-2. **Answer, then frame:** direct answer → useful context → condition or limit.
-3. **Make the abstract inspectable:** claim → bounded example → interpretation → boundary.
-4. **Make change visible fairly:** earlier view → what changed → present view → genuine overlap.
-5. **Turn credit into responsibility:** contribution/problem → accountable actor → bounded action → support and consent.
-6. **Close with a retrievable point:** takeaway → next step or uncertainty → release the turn.
+1. **Orient before detail.** Say where the listener is, why it matters, and where you are going. Steps: situation → stake → route.
+2. **Answer, then frame.** Give the direct answer first. Then add the context that helps. Then name the condition or limit. Steps: direct answer → useful context → condition or limit.
+3. **Make the abstract inspectable.** State the claim, give one example with clear edges, say what it means, and say what it does not show. Steps: claim → bounded example → interpretation → boundary.
+4. **Make change visible fairly.** Say what you thought before, what changed, and what you think now. Then name what still overlaps. Steps: earlier view → what changed → present view → genuine overlap.
+5. **Turn credit into responsibility.** Name the contribution or the problem, the person who can act, the limited action, and the support and consent that action needs. Steps: contribution/problem → accountable actor → bounded action → support and consent.
+6. **Close with a retrievable point.** End with one point the listener can repeat. Then give the next step or the open question. Then hand the turn back. Steps: takeaway → next step or uncertainty → release the turn.
 
-For each move, write one sentence in your own words, deliver it twice while
-changing only one delivery choice, and ask a consenting listener for the
-takeaway, unresolved point and any pressure or burden. The [findings
-catalog](corpus-findings-catalog.md) contains the retained examples and
-boundaries; the [repeatable-patterns guide](repeatable-communication-patterns.md)
-explains the cross-job synthesis.
+For each move, write one sentence in your own words.
+Say it twice, and change only one thing about how you say it.
+Then ask a listener who has agreed to help for three things.
+Ask for the main point and for what is still unclear.
+Ask whether anything felt like pressure or a burden.
+The [findings catalog](corpus-findings-catalog.md) holds the source examples and their limits.
+The [repeatable-patterns guide](repeatable-communication-patterns.md) explains how the moves fit across jobs.
 
-For the exhaustive mining pass across all 395 reviews, use the
-[candidate pattern inventory](exhaustive-pattern-inventory.md). It keeps
-source-linked examples for 22 recurring theme leads, 18 structural relation
-architectures, and 15 additional clusters mined from previously unmatched
-labels; these are leads for review, not validated effects.
-The [compound pattern bundles](compound-pattern-bundles.md) retain 136 recurring
-co-occurrences among those leads, each appearing in at least three distinct
-full-context reviews; the browser foregrounds the top 24 for practice. They are
-candidate pairings, not evidence that the moves work better together or belong
-in that order. Rehearse them in
-the [compound-pattern browser](compound-pattern-bundles.html), which keeps the
-two-move draft, retained source excerpts and source evidence local.
-The triad report also retains 160 recurring three-move candidates, with the
-strongest 24 surfaced for later practice design.
-Rehearse those three-move candidates in the [triad practice browser](compound-pattern-triads.html),
-which keeps the three bridges, source excerpts, boundary warning and local JSON
-practice record together.
-Validate a returned compound record with
-`python3 scripts/validate_compound_pattern_practice_record.py PATH`.
-Validate a returned triad record with
-`python3 scripts/validate_compound_triad_practice_record.py PATH`.
-The [expanded candidate cards](expanded-pattern-candidate-cards.md) turn those
-33 leads into practice prompts while preserving their source boundaries.
-Use the [expanded pattern practice browser](expanded-pattern-candidate-cards.html)
-to search and rehearse them locally.
-The [LLM shortlist](expanded-pattern-llm-shortlist.md) prioritizes two cards for
-the next practice pass while retaining the non-promotion boundary.
-Expanded practice exports use a separate validator at
-`python3 scripts/validate_expanded_pattern_practice_record.py`; they remain
-local practice records, not learner-validation or effectiveness evidence.
-The [presentation sequence library](presentation-sequence-library.md) combines
-the candidate moves into six complete talk architectures. Each architecture
-now includes sentence stems, listener checks and boundary checks, and the
-browser's **Generate outline** action uses those stems when a sequence preset
-is selected. The browser also creates one response field per sequence move;
-those responses survive local save/reload and are included in the practice JSON.
-The local Qwen draft screen can review a completed worksheet with
-`python3 scripts/run_local_llm_draft_judge.py DRAFT --sequence SEQUENCE`; it
-only checks visible structure and revision prompts and cannot establish
-effectiveness.
+## Going deeper into the patterns
+
+The [candidate pattern inventory](exhaustive-pattern-inventory.md) is the full search across all 395 reviews (Measured).
+It keeps source-linked examples for 22 recurring themes and 18 common orders of linked moves (Measured).
+It also keeps 15 more groups found among notes that fit nowhere else (Measured).
+These are leads for review.
+They are not proven effects.
+
+The [compound pattern bundles](compound-pattern-bundles.md) keep 136 pairs of moves (Measured).
+Each pair appears together in at least three different full-context reviews.
+The browser shows the top 24 for practice (Measured).
+A pair is a candidate.
+It does not show that the two moves work better together.
+It does not show that they belong in that order.
+Rehearse them in the [compound-pattern browser](compound-pattern-bundles.html).
+That browser keeps the two-move draft, the source passages and the source evidence on your own computer.
+
+The project also keeps 160 groups of three moves (Measured).
+The strongest 24 are set aside for later practice design (Measured).
+Rehearse them in the [triad practice browser](compound-pattern-triads.html).
+It keeps the three links between moves, the source passages, a warning about limits and a local practice record together.
+
+To check a saved two-move record, run `python3 scripts/validate_compound_pattern_practice_record.py PATH`.
+To check a saved three-move record, run `python3 scripts/validate_compound_triad_practice_record.py PATH`.
+
+The [expanded candidate cards](expanded-pattern-candidate-cards.md) turn 33 leads into practice prompts (Measured).
+They keep the limits of each source.
+Search and rehearse them in the [expanded pattern practice browser](expanded-pattern-candidate-cards.html).
+The [LLM shortlist](expanded-pattern-llm-shortlist.md) uses a language model to pick two cards for the next practice round (Measured).
+The shortlist does not mark any card as proven.
+Saved records from those cards have their own checker: `python3 scripts/validate_expanded_pattern_practice_record.py`.
+These records stay local practice notes.
+They are not evidence that learners improved or that the pattern works.
+
+The [presentation sequence library](presentation-sequence-library.md) joins the candidate moves into six full talk shapes (Measured).
+Each shape has sentence starters, listener checks and checks for limits.
+In the browser, pick a shape and press **Generate outline** to draft from those starters.
+The browser gives you one text box for each move in the shape.
+Your answers stay after you save and reload the page.
+They are included in the saved practice record.
+
+A language model that runs on the project's own computer can screen a finished worksheet.
+Run `python3 scripts/run_local_llm_draft_judge.py DRAFT --sequence SEQUENCE`.
+It checks only the visible layout and suggests what to revise.
+It cannot show that the talk works.
 
 ## Choose the right job
 
@@ -175,72 +193,79 @@ effectiveness.
 | acknowledge work | `credit_or_acknowledgment` | contribution → result → what remains owed |
 | move between points | `transition_or_structure` | close point A → name relation → enter point B |
 
-The remaining jobs—definition, callback, humor, persuasion and reflection—are
-in the same browser and in the [learner field guide](learner-field-guide.md).
+The other jobs are definition, callback, humor, persuasion and reflection.
+They are in the same browser and in the [learner field guide](learner-field-guide.md).
 
-## What to copy—and what not to copy
+## What to copy, and what not to copy
 
-Copy the decision structure, not the speaker's identity, accent, status,
-biography, trauma, body language or certainty.
+Copy the order of decisions.
+Do not copy the speaker's identity, accent, status, life story, trauma, body language or certainty.
 
-For every attempted form, answer four questions:
+For every form you try, answer four questions:
 
-- What listener problem was this trying to solve?
-- Which exact words or sequence made the move visible?
-- What condition, evidence, consent or accessibility limit applies?
-- What would count as a non-fit or an alternate explanation?
+- What problem did the listener have that this form tried to solve?
+- Which exact words or which order of steps made the move visible?
+- Which condition, evidence, consent or access limit applies?
+- What would show that the form does not fit, or that something else explains it?
 
-Use the phrase inventory as a retrieval tool. It contains 8,062 exact handles
-inside the full learner-card inventory, but recurrence is not proof of intent or
-effectiveness. Read the surrounding caption context before adapting a form.
+Use the phrase inventory to find examples.
+It holds 8,062 exact phrases inside the full learner-card inventory (Measured).
+A phrase that repeats does not prove what the speaker meant.
+It does not prove that the phrase works.
+Read the captions around a phrase before you use its form.
 
 ## A complete practice attempt
 
 Situation: a colleague asks why a project changed direction.
 
-1. **Ordinary version:** answer naturally in 60–90 seconds.
-2. **Adapted version:** acknowledge the earlier plan, name the evidence that
-   changed your view, state the current plan and preserve one real overlap.
-3. **Listener check:** ask, “What changed, what do I believe now, and what is
-   still uncertain?”
-4. **Revision:** keep the structure only if it made the change easier to
-   understand without caricaturing the earlier view.
+1. **Ordinary version.** Answer in your usual way, in 60 to 90 seconds.
+2. **Adapted version.** Name the earlier plan. Name the evidence that changed your view. State the current plan. Keep one point that both plans really share.
+3. **Listener check.** Ask: "What changed, what do I believe now, and what is still uncertain?"
+4. **Revision.** Keep the new order only if it made the change easier to understand. It must not make the earlier view sound foolish.
 
-For a personal story, replace private disclosure with a hypothetical or public
-example when needed. For an action request, name the owner, resources,
-consent path and limit. For a question, make declining or asking for
-clarification possible.
+For a personal story, use a made-up or public example when a private one would share too much.
+For a request for action, name who acts, what they need, how they can agree or refuse, and the limit of the request.
+For a question, make it easy for the other person to decline or to ask what you mean.
 
-## What the system can and cannot currently prove
+## What the system can and cannot prove today
 
-It can provide full-context transcript evidence for all 395 project-generated,
-single-pass full-context reviewed videos,
-exact retained wording, provisional communication jobs, repeatable forms,
-practice prompts, phrase retrieval, local delivery proxies and manual-review
-queues.
+It can provide:
 
-It cannot yet prove that a pattern is universally effective, that a speaker
-intended the inferred function, that a delivery measurement has a social
-meaning, or that a learner/listener outcome improved. Independent function,
-recurrence, counterexample, delivery, learner and listener review remain
-separate gates in the [end-to-end acceptance matrix](end-to-end-acceptance-matrix.md).
+- full-context transcript evidence for all 395 project-generated, single-pass full-context reviewed videos (Measured);
+- the exact words kept from each source;
+- provisional communication jobs;
+- repeatable forms and practice prompts;
+- phrase search;
+- timing and sound measures on your own computer;
+- lists of items that still need a person to review them.
 
-## To finish the evidence gates
+It cannot yet prove these things:
 
-The repository is ready to receive, but does not invent, the remaining records:
+- that a pattern works for every audience;
+- that a speaker meant the job the project assigned;
+- that a delivery measure means anything socially;
+- that any learner or listener did better.
 
-- Independent interpretation: use the [blinded review packet](blinded-review-packet.html), then validate and reduce the export.
-- Delivery/nonverbal review: use the [395-item delivery workbook](full-corpus-delivery-review-workbook.html), preserving `indeterminate` and `not_available`.
-- Counterexamples: use the [counterexample workbook](communication-job-counterexample-workbook.html), including `no_candidate_found` where appropriate.
-- Learner teachability: run the consented [learner protocol](validation-handoff.md) and validate the pseudonymous export.
-- Listener outcomes: independently review and lock the matched stimuli before running the blinded listener protocol.
+Each of these needs its own separate check.
+The open checks cover meaning, repeated wording, counterexamples, delivery, learners and listeners.
+They are listed in the [end-to-end acceptance matrix](end-to-end-acceptance-matrix.md).
 
-The [validation handoff](validation-handoff.md) contains the schemas, validators,
-adjudication tools and claim boundaries. Until those records exist, use the
-current materials as transcript-derived learning hypotheses and inspection aids.
-The [external-review launch manifest](external-review-launch-manifest.md) gives
-the ordered eight-operation handoff, dependencies and validators for collecting
-the missing records without changing their claim status.
+## To finish the evidence checks
+
+The repository is ready to receive the missing records.
+It does not make them up.
+
+- **Independent reading.** Use the [blinded review packet](blinded-review-packet.html). Then check and combine the saved results.
+- **Voice and body review.** Use the [395-item delivery workbook](full-corpus-delivery-review-workbook.html) (Measured). Keep the answers `indeterminate` and `not_available` where they apply.
+- **Counterexamples.** Use the [counterexample workbook](communication-job-counterexample-workbook.html). Record `no_candidate_found` where that is true.
+- **Can learners learn it.** Run the [learner protocol](validation-handoff.md) with people who have agreed to take part. Check the saved results, which carry no real names.
+- **Listener outcomes.** First have an independent person review and freeze the matched examples. Then run the listener test, in which listeners do not know which version they hear.
+
+The [validation handoff](validation-handoff.md) holds the record formats, the checkers, the tools for settling disagreements, and the limits of each claim.
+Until those records exist, treat the current materials as ideas from transcripts and as tools for looking closely.
+The [external-review launch manifest](external-review-launch-manifest.md) gives the eight steps for collecting the missing records, in order (Measured: 8 steps).
+It lists what each step depends on and how its result is checked.
+It does not change what any record claims.
 
 ## Useful starting links
 

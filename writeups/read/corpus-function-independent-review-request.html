@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request: independent review of corpus speech-function candidates</title>
+<meta name="description" content="Request: independent review of corpus speech-function candidates: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-hero" aria-labelledby="page-h">
+  <div class="rs-hero__top">
+    <div>
+      <p class="hk-kicker"><span>Patterns and the source collection</span><span>1 min read</span></p>
+      <h1 id="page-h" class="rs-hero__h">Request: independent review of corpus speech-function candidates</h1>
+    </div>
+    
+  </div>
+  <div class="rs-hero__open"><p>This page shows the project file <code>writeups/corpus-function-independent-review-request.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../corpus-function-independent-review-request.md">writeups/corpus-function-independent-review-request.md</a> · 252 words · in writeups</p>
+
+<article class="rs-doc">
+<p>Please independently review the 187 transcript intervals in
+<code>research/corpus-function-independent-review-workbook.json</code>. The purpose is to
+test whether heuristic labels such as <code>question</code>, <code>story_or_personal_experience</code>
+or <code>call_to_action</code> match the segment’s surrounding communication job. This is
+not a test of delivery effectiveness, speaker intent, persuasion, trust or
+listener outcomes.</p>
+<h2 id="independence-and-procedure">Independence and procedure</h2>
+<ul><li>Do not participate if you created the atlas, queue, candidate labels or
+internal interpretations.</li><li>Inspect surrounding transcript context and the source where available.</li><li>Use <code>indeterminate</code> when the retained context is insufficient.</li><li>Record alternative functions and duplicate, quotation, translation or
+speaker-attribution concerns rather than silently resolving them.</li><li>Do not infer internal emotion, honesty, intelligence or audience response.</li></ul>
+<p>The queue contains up to 12 train and 12 holdout videos for each of eight
+non-<code>unclassified</code> candidate labels. It is a review sample, not a balanced
+estimate of the underlying corpus.</p>
+<h2 id="export-and-validation">Export and validation</h2>
+<ol><li>Open <code>writeups/corpus-function-independent-review-workbook.html</code>.</li><li>Complete the reviewer identity and every required item field.</li><li>Download the JSON export without editing judgments by hand.</li><li><p>Run:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/validate_corpus_function_review.py path/to/export.json</code></pre></li><li><p>To produce a non-promotional label summary after validation, run:</p>
+<pre class="rs-code"><code class="language-text">python3 scripts/summarize_corpus_function_review.py path/to/export.json</code></pre></li></ol>
+<p>Agreement or disagreement describes transcript-label consistency only. It does
+not promote a lesson, establish recurrence outside this sample, or show that a
+communication form improves understanding or action. Those claims require
+separate delivery, learner and listener studies.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+</body>
+</html>
