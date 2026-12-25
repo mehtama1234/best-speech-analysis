@@ -8,8 +8,10 @@ import json
 from pathlib import Path
 try:  # house rule: no sideways scroll at 390 px
     from phone_fit import fit
+    from house_style_site import WRITEUPS, hero, page, rel, scale_bars
 except ModuleNotFoundError:  # imported as scripts.<name> by the tests
     from scripts.phone_fit import fit
+    from scripts.house_style_site import WRITEUPS, hero, page, rel, scale_bars
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "research/exhaustive-pattern-inventory.json"
@@ -57,39 +59,27 @@ def render(cards: list[dict]) -> str:
         '<option value="' + html.escape(category) + '">' + html.escape(category.title()) + "</option>"
         for category in categories
     )
-    template = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amazing presentation patterns</title>
-<style>
-:root { --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#5e687a; --line:#dce2ee; --accent:#2457d6; --warn:#fff2cf; }
-* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
-main { max-width:1120px; margin:auto; padding:30px 18px 70px; } h1 { margin-bottom:8px; }
-.muted { color:var(--muted); } .boundary { background:var(--warn); padding:13px 15px; border-radius:9px; }
-.controls { position:sticky; top:0; z-index:2; display:flex; gap:10px; flex-wrap:wrap; padding:14px 0; background:rgba(245,247,251,.96); }
-input,select { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; background:#fff; }
-input { flex:1; min-width:250px; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:11px; padding:17px; }
-.tag { display:inline-block; color:var(--accent); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
-.form { font-size:1.05rem; font-weight:650; margin:10px 0; } .stats { color:var(--muted); font-size:.88rem; }
-.use { background:#f1f5ff; padding:10px 12px; border-radius:7px; margin:12px 0; }
-details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); } a { color:var(--accent); } code { font-size:.86em; }
-.empty { padding:25px 0; color:var(--muted); }
-.draft { border:0; border-radius:7px; padding:9px 12px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
-</style>
-</head>
-<body><main>
-<h1>Amazing presentation patterns</h1>
-<p class="muted">This page lets you search all 55 possible speaking patterns the project found. They come from a fixed list of 480 videos. <span class="tag">Measured</span></p>
-<p class="muted">For 395 of those videos, the project read the full transcript once, on its own. Nobody outside the project has checked those readings. <span class="tag">Measured</span></p>
-<p class="muted">The project also recovered 71 transcripts directly, 11 from other sources and 1 from an outside transcript. These are possible matches that nobody has checked by hand. <span class="tag">Measured</span></p>
-<p class="muted"><a href="all-55-pattern-evidence.md">See the evidence for all 55 patterns</a> · <a href="recovered-pattern-candidate-cards.md">See the cards for recovered transcripts</a> · <a href="recovered-pattern-independent-review.html">See the blind review</a> · <a href="corpus-coverage-audit.md">See the coverage check</a></p>
+    figure = scale_bars(
+        [("Videos in the fixed list", 480, False), ("Videos whose full transcript the project read", 395, True)],
+        title="How many listed videos had their full transcript read", unit="videos", n=1,
+        caption="Both bars count videos on the same scale, and both start at the same baseline. The same comparison is on the home page.",
+        source="research/corpus-overview.json (video_count, nonempty_transcript_count)",
+    )
+    opening = [
+        "This page lets you search all 55 possible speaking patterns the project found. They come from a fixed list of 480 videos. <span class=\"rs-label\">Measured</span>",
+        "For 395 of those videos, the project read the full transcript once, on its own. Nobody outside the project has checked those readings. <span class=\"rs-label\">Measured</span>",
+    ]
+    body = f"""<main id="main" class="rs-main pb-browser">
+{hero(kicker=["Talk patterns", "Search"], title_html="Amazing presentation patterns: <em>search all 55.</em>", opening=opening, figure_html=figure,
+      meta=["candidate patterns", "audience test: not run"])}
+<p class="pb-note">The project also recovered 71 transcripts directly, 11 from other sources and 1 from an outside transcript. These are possible matches that nobody has checked by hand. <span class="rs-label">Measured</span></p>
+<p class="pb-links"><a href="all-55-pattern-evidence.md">See the evidence for all 55 patterns</a> · <a href="recovered-pattern-candidate-cards.md">See the cards for recovered transcripts</a> · <a href="recovered-pattern-independent-review.html">See the blind review</a> · <a href="corpus-coverage-audit.md">See the coverage check</a></p>
 <p class="boundary">Use these patterns to help you draft a talk. They do not show what a speaker meant. They do not show that a pattern works for every audience, or how listeners responded. Change each pattern to fit your own facts, audience and voice.</p>
-<div class="controls"><input id="search" type="search" placeholder="Search themes, forms, or source labels…"><select id="category"><option value="">All categories</option>__OPTIONS__</select><input id="topic" type="text" placeholder="Presentation topic"><input id="audience" type="text" placeholder="Audience"><input id="outcome" type="text" placeholder="Desired outcome"></div>
+<div class="controls"><input id="search" type="search" placeholder="Search themes, forms, or source labels…" aria-label="Search the patterns"><select id="category" aria-label="Filter by category"><option value="">All categories</option>{options}</select><input id="topic" type="text" placeholder="Presentation topic" aria-label="Presentation topic"><input id="audience" type="text" placeholder="Audience" aria-label="Audience"><input id="outcome" type="text" placeholder="Desired outcome" aria-label="Desired outcome"></div>
 <p id="count" class="muted"></p><section id="cards" class="grid"></section><p id="empty" class="empty" hidden>No patterns match that search.</p>
 </main>
-<script>
+"""
+    script = """<script>
 const PATTERNS = __PAYLOAD__;
 const cards = document.querySelector("#cards");
 const empty = document.querySelector("#empty");
@@ -150,8 +140,12 @@ document.querySelector("#cards").addEventListener("click", function(event) {
   if (button) downloadWorksheet(button.dataset.pattern);
 });
 render();
-</script></body></html>"""
-    return template.replace("__OPTIONS__", options).replace("__PAYLOAD__", payload)
+</script>
+"""
+    return page(OUTPUT, title="Amazing presentation patterns",
+                description="Search all 55 possible speaking patterns the project found, with a worksheet for each.",
+                body=body + script.replace("__PAYLOAD__", payload),
+                extra_head=f'<link rel="stylesheet" href="{rel(OUTPUT, WRITEUPS / "site/patterns.css")}">\n')
 
 
 if __name__ == "__main__":
