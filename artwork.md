@@ -45,6 +45,8 @@ The house kit is the vendored copy in `writeups/kit/` and `writeups/house-kit/`.
 | Fig. 1 · How to use this book | Isometric scene, one rust focus (the last step) | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Illustrative (step names only, no numbers) | the steps of the book's own "How to use this book" note |
 | Icons on the seven problems: nodes, question, lines, shield, badge, open-circle, check | Line icons | Reused | `writeups/kit/glyphs/icons/` through `icon()`; the same icons as the atlas's talk shapes where the job matches | None (no numbers) | None |
 
-### Pattern browser
+### Pattern browser (`writeups/amazing-presentation-patterns.html`)
 
-This page is not on the house kit yet. Its drawing comes with the pull request that moves it onto it.
+| Drawing | Kind | Origin | Kit source | Label | Data |
+| --- | --- | --- | --- | --- | --- |
+| Fig. 1 · How many listed videos had their full transcript read | Bar chart drawn to scale, one rust bar | Reused (the home page's Fig. 2, with this page's wording) | `scale_bars()` in `scripts/house_style_site.py` | Measured | `research/corpus-overview.json` (video_count, nonempty_transcript_count) |

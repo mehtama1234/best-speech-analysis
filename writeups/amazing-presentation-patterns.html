@@ -1,33 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amazing presentation patterns</title>
-<style>
-:root { --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#5e687a; --line:#dce2ee; --accent:#2457d6; --warn:#fff2cf; }
-* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
-main { max-width:1120px; margin:auto; padding:30px 18px 70px; } h1 { margin-bottom:8px; }
-.muted { color:var(--muted); } .boundary { background:var(--warn); padding:13px 15px; border-radius:9px; }
-.controls { position:sticky; top:0; z-index:2; display:flex; gap:10px; flex-wrap:wrap; padding:14px 0; background:rgba(245,247,251,.96); }
-input,select { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; background:#fff; }
-input { flex:1; min-width:250px; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:11px; padding:17px; }
-.tag { display:inline-block; color:var(--accent); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
-.form { font-size:1.05rem; font-weight:650; margin:10px 0; } .stats { color:var(--muted); font-size:.88rem; }
-.use { background:#f1f5ff; padding:10px 12px; border-radius:7px; margin:12px 0; }
-details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); } a { color:var(--accent); } code { font-size:.86em; }
-.empty { padding:25px 0; color:var(--muted); }
-.draft { border:0; border-radius:7px; padding:9px 12px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
-/* phone-fit v1 */@media (max-width:699px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,summary,label,figcaption,blockquote,a,span,b,strong,em,code{overflow-wrap:anywhere}th,td,th *,td *{overflow-wrap:normal}img,svg,video,canvas,iframe,input,select,textarea{max-width:100%}select{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{display:block;max-width:100%;overflow-x:auto}th,td{min-width:7em}}</style>
-</head>
-<body><main>
-<h1>Amazing presentation patterns</h1>
-<p class="muted">This page lets you search all 55 possible speaking patterns the project found. They come from a fixed list of 480 videos. <span class="tag">Measured</span></p>
-<p class="muted">For 395 of those videos, the project read the full transcript once, on its own. Nobody outside the project has checked those readings. <span class="tag">Measured</span></p>
-<p class="muted">The project also recovered 71 transcripts directly, 11 from other sources and 1 from an outside transcript. These are possible matches that nobody has checked by hand. <span class="tag">Measured</span></p>
-<p class="muted"><a href="all-55-pattern-evidence.md">See the evidence for all 55 patterns</a> · <a href="recovered-pattern-candidate-cards.md">See the cards for recovered transcripts</a> · <a href="recovered-pattern-independent-review.html">See the blind review</a> · <a href="corpus-coverage-audit.md">See the coverage check</a></p>
+<meta name="description" content="Search all 55 possible speaking patterns the project found, with a worksheet for each.">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/boards.css">
+<link rel="stylesheet" href="kit/course.css">
+<link rel="stylesheet" href="kit/slides.css">
+<link rel="stylesheet" href="site/bridge.css">
+<link rel="stylesheet" href="house-kit/components.css">
+<link rel="stylesheet" href="house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="house-kit/premium.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="house-kit/premium.js"></script>
+<link rel="stylesheet" href="site/patterns.css">
+<style>/* phone-fit v1 */@media (max-width:699px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,summary,label,figcaption,blockquote,a,span,b,strong,em,code{overflow-wrap:anywhere}th,td,th *,td *{overflow-wrap:normal}img,svg,video,canvas,iframe,input,select,textarea{max-width:100%}select{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{display:block;max-width:100%;overflow-x:auto}th,td{min-width:7em}}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="index.html">Home</a><a href="read/start-here.html">Start here</a><a href="read/index.html">All write-ups</a><button type="button" class="ck-theme rs-theme">Theme: auto</button></nav>
+</header>
+<main id="main" class="rs-main pb-browser">
+<section class="rs-opening" aria-labelledby="page-h">
+  <div class="rs-opening__top">
+    <div>
+      <p class="hk-kicker"><span>Talk patterns</span><span>Search</span></p>
+      <h1 id="page-h" class="rs-opening__h">Amazing presentation patterns: <em>search all 55.</em></h1>
+    </div>
+    <div class="hk-board__meta"><span class="hk-flag">candidate patterns</span><span class="hk-flag">audience test: not run</span></div>
+  </div>
+  <div class="rs-opening__open"><p>This page lets you search all 55 possible speaking patterns the project found. They come from a fixed list of 480 videos. <span class="rs-label">Measured</span></p><p>For 395 of those videos, the project read the full transcript once, on its own. Nobody outside the project has checked those readings. <span class="rs-label">Measured</span></p></div>
+  <div class="rs-opening__fig"><figure class="hk-figure rs-scalefig"><p class="rs-scalefig__h">How many listed videos had their full transcript read <span class="hk-flag">drawn to scale</span></p><svg class="cx rs-scale" viewBox="0 0 420 174" role="img" aria-label="How many listed videos had their full transcript read"><title>How many listed videos had their full transcript read</title><text class="ti" x="8" y="26">Videos in the fixed list</text><rect class="f-sand" x="8" y="36" width="308" height="22"/><rect class="f-mute" x="8" y="36" width="295.7" height="22"/><text class="tb" x="311.7" y="53">480 videos</text><text class="ti" x="8" y="92">Videos whose full transcript the project read</text><rect class="f-sand" x="8" y="102" width="308" height="22"/><rect class="f-rust" x="8" y="102" width="243.3" height="22"/><text class="tb" x="259.3" y="119">395 videos</text><path class="ax" d="M8 146H316"/><path class="ax" d="M8.0 146v6"/><text class="ti" x="8.0" y="168" text-anchor="middle">0</text><path class="ax" d="M69.6 146v6"/><text class="ti" x="69.6" y="168" text-anchor="middle">100</text><path class="ax" d="M131.2 146v6"/><text class="ti" x="131.2" y="168" text-anchor="middle">200</text><path class="ax" d="M192.8 146v6"/><text class="ti" x="192.8" y="168" text-anchor="middle">300</text><path class="ax" d="M254.4 146v6"/><text class="ti" x="254.4" y="168" text-anchor="middle">400</text><path class="ax" d="M316.0 146v6"/><text class="ti" x="316.0" y="168" text-anchor="middle">500</text></svg><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Both bars count videos on the same scale, and both start at the same baseline. The same comparison is on the home page.</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption><p class="rs-figsrc">Source: research/corpus-overview.json (video_count, nonempty_transcript_count)</p></figure></div>
+</section>
+<p class="pb-note">The project also recovered 71 transcripts directly, 11 from other sources and 1 from an outside transcript. These are possible matches that nobody has checked by hand. <span class="rs-label">Measured</span></p>
+<p class="pb-links"><a href="all-55-pattern-evidence.md">See the evidence for all 55 patterns</a> · <a href="recovered-pattern-candidate-cards.md">See the cards for recovered transcripts</a> · <a href="recovered-pattern-independent-review.html">See the blind review</a> · <a href="corpus-coverage-audit.md">See the coverage check</a></p>
 <p class="boundary">Use these patterns to help you draft a talk. They do not show what a speaker meant. They do not show that a pattern works for every audience, or how listeners responded. Change each pattern to fit your own facts, audience and voice.</p>
-<div class="controls"><input id="search" type="search" placeholder="Search themes, forms, or source labels…"><select id="category"><option value="">All categories</option><option value="additional subtheme">Additional Subtheme</option><option value="core theme">Core Theme</option><option value="structural subtheme">Structural Subtheme</option></select><input id="topic" type="text" placeholder="Presentation topic"><input id="audience" type="text" placeholder="Audience"><input id="outcome" type="text" placeholder="Desired outcome"></div>
+<div class="controls"><input id="search" type="search" placeholder="Search themes, forms, or source labels…" aria-label="Search the patterns"><select id="category" aria-label="Filter by category"><option value="">All categories</option><option value="additional subtheme">Additional Subtheme</option><option value="core theme">Core Theme</option><option value="structural subtheme">Structural Subtheme</option></select><input id="topic" type="text" placeholder="Presentation topic" aria-label="Presentation topic"><input id="audience" type="text" placeholder="Audience" aria-label="Audience"><input id="outcome" type="text" placeholder="Desired outcome" aria-label="Desired outcome"></div>
 <p id="count" class="muted"></p><section id="cards" class="grid"></section><p id="empty" class="empty" hidden>No patterns match that search.</p>
 </main>
 <script>
@@ -91,4 +103,9 @@ document.querySelector("#cards").addEventListener("click", function(event) {
   if (button) downloadWorksheet(button.dataset.pattern);
 });
 render();
-</script></body></html>
+</script>
+
+<script src="kit/charts.js"></script>
+<script src="kit/course.js"></script>
+</body>
+</html>
