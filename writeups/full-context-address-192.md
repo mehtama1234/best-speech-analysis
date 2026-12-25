@@ -121,7 +121,7 @@ test of moral agreement.
 
 ### 9. It proves the idea with one small, observable change
 
-The first case is a poor village and a single mother, Vachaben, who is helped to
+The first case is a poor village and a single mother who is helped to
 start a nutrition garden. The garden produces vegetables, she becomes more
 self-reliant, encourages other women to create gardens and becomes a farmers'
 association leader (`3Z4TsHqyssc:00186`–`00238`).
@@ -135,7 +135,7 @@ as a guaranteed recipe.
 
 ### 10. It adds a second story with a different kind of care
 
-The second case is Prakash Kaur, who takes in abandoned girls and raises them as
+The second case is a woman who takes in abandoned girls and raises them as
 her daughters. The speech describes a home for 70 girls, education and one girl
 studying to become a doctor (`3Z4TsHqyssc:00239`–`00268`). The speaker
 highlights the distinction between “adopted” and “my real daughters.”
@@ -154,8 +154,8 @@ to the people in the room, says the future looks bright, and treats the two wome
 as evidence of hope (`00275`–`00282`).
 
 The important move is not “copy this hero.” It is “make the enabling conditions
-ordinary.” The speech states this directly near the end: Vachaben and Prakash
-Kaur should become the norm, not exceptions (`00283`–`00290`). That is a
+ordinary.” The speech states this directly near the end: the two women in these stories
+should become the norm, not exceptions (`00283`–`00290`). That is a
 strong transition from inspiration to system design.
 
 ### 12. It closes with moral duty, a shared verb and a time cue
@@ -258,7 +258,7 @@ verified before claiming the model works elsewhere.
 **Shape:** celebrate a person who made change → say the person should not be an
 exception → name the system action that makes the condition common.
 
-**Example:** Vachaben and Prakash Kaur should become the norm
+**Example:** the two women in these stories should become the norm
 (`3Z4TsHqyssc:00283`–`00290`).
 
 **Try it when:** a speech risks ending as admiration without design.
