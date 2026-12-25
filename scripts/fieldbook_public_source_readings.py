@@ -57,7 +57,7 @@ PUBLIC_SOURCE_READINGS.update({
         "The account includes revisions and dead ends. It shows why capturing an idea and finishing a song are separate tasks, without proving that her routine will work for another writer.",
     ],
     "access_obstacle_to_support": [
-        "In the account attributed to Lucila Takjerad in the local review, her mother wants to join a list connected with refuge in France but cannot write her name. A stranger writes it for her.",
+        "The local review attributes this account to Lucila Takjerad. In it, her mother wants to join a list connected with refuge in France, but cannot write her name. A stranger writes it for her.",
         "The family is said to immigrate months later. The help addresses one specific obstacle; the story does not establish that this act alone caused the move or resolved every later difficulty.",
     ],
     "scale_shift": [
@@ -109,7 +109,7 @@ PUBLIC_SOURCE_READINGS.update({
         "The account gives the audience steps and conditions to examine. It does not independently establish the program's safety, lasting use or health results.",
     ],
     "register_shift": [
-        "In the Terminator excerpt, an explanation of a machine's inner construction and human-looking exterior leads to a warning about what ordinary responses, such as bargaining, will not accomplish.",
+        "In the Terminator excerpt, a character explains a machine's inner construction and its human-looking outside. This leads to a warning about what ordinary responses, such as bargaining, will not achieve.",
         "The dialogue moves from what the fictional machine is to what its description means for the listener. The captions are damaged, and the scene supplies neither real engineering evidence nor a reason to describe people this way.",
     ],
     "technical_explanation_and_interruption": [
@@ -209,7 +209,7 @@ PUBLIC_SOURCE_READINGS.update({
         "The shared feature is the limited interval. The account does not equate travel discomfort with bereavement or establish a method that will help other grieving people.",
     ],
     "moral_to_memorial": [
-        "The Star Trek II excerpt moves from a comparison involving many, few and one to a memorial that acknowledges sorrow and sets aside debate about the deceased's wisdom. A personal tribute follows.",
+        "The Star Trek II excerpt starts with a comparison of many, few and one. It moves to a memorial that admits sorrow and sets aside debate about whether the person who died was wise. A personal tribute follows.",
         "The passage changes from discussing a decision to remembering a person. This fictional dialogue has damaged captions; the tribute does not settle the earlier moral question.",
     ],
     "grief_loss_and_continuation": [

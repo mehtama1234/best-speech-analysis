@@ -431,9 +431,9 @@ def main() -> int:
             f'<h3>An invented failure case</h3><p class="source-note">This situation is made up for practice; it is not a finding from the videos.</p><p>{e(chapter["failure_case"])}</p>'
             f'<h3>Try it</h3><p>{e(chapter["exercise"])}</p>'
             f'<h3>Check your draft</h3><p>{e(chapter["check"])}</p>'
-            f'<p class="pattern-links"><strong>Related patterns:</strong> '
-            + ", ".join(f'<a href="#pattern-{e(key)}">{e(LESSONS[key]["title"])}</a>' for key in chapter["pattern_ids"])
-            + "</p></article>"
+            f'<p class="pattern-links"><strong>Related patterns:</strong></p><ul class="pattern-links">'
+            + "".join(f'<li><a href="#pattern-{e(key)}">{e(LESSONS[key]["title"])}</a></li>' for key in chapter["pattern_ids"])
+            + "</ul></article>"
         )
     chapters += "</section>"
     def render_paragraph(text):
@@ -451,7 +451,9 @@ def main() -> int:
 
     def book_section(section_id, heading, sections):
         return (f'<section class="book-section" id="{section_id}"><h2>{html.escape(heading)}</h2>' +
-                ''.join('<h3>' + html.escape(title) + '</h3>' + ''.join('<p>' + render_paragraph(p) + '</p>' for p in paragraphs) for title, paragraphs in sections) + '</section>')
+                ''.join('<h3>' + html.escape(title) + '</h3>' + ''.join(
+                    ('<ul class="pattern-links">' + ''.join('<li>' + render_paragraph(i) + '</li>' for i in p) + '</ul>')
+                    if isinstance(p, list) else '<p>' + render_paragraph(p) + '</p>' for p in paragraphs) for title, paragraphs in sections) + '</section>')
     chapters = book_section('reading-guide', 'How to use the fieldbook', INTRODUCTION) + chapters
     theme_html = (
         '<section class="theme-overview" id="core-themes"><h2>22 broad themes</h2>'
@@ -581,14 +583,14 @@ def main() -> int:
                        '“Not covered here” means the 55 patterns do not directly address that approach.')
     crosswalk_sections = []
     for number, title, fit, pattern_ids, reason in COMPANION_CROSSWALK:
-        related = ', '.join(
+        related = [
             f'[{LESSONS[pattern_id]["title"]}](#pattern-{pattern_id})' for pattern_id in pattern_ids
-        ) or 'No direct match in the 55 patterns.'
+        ]
         companion_chapter = f'[{number:02d}. {title}](companion/speaking-practice.html#chapter-{number:02d})'
         crosswalk_sections.append((f'{number:02d}. {title} — {fit}', [
             reason,
             'Companion chapter: ' + companion_chapter,
-            'Related patterns: ' + related,
+            *(['Related patterns:', related] if related else ['Related patterns: No direct match in the 55 patterns.']),
         ]))
     chapters += book_section('companion-crosswalk', 'All 27 approaches: where they connect', [("How to read this list", [crosswalk_intro]), *crosswalk_sections])
     source_paths = sorted({lesson['source_writeup'] for lesson in LESSONS.values()})
@@ -619,7 +621,7 @@ header .nav{flex-wrap:wrap}.grid{grid-template-columns:repeat(auto-fit,minmax(mi
 .part-heading{margin:64px 0 24px;padding:28px;color:#fff;background:#17324d}.part-heading h2{font-size:2rem;margin:0 0 12px}.part-heading p{max-width:760px;margin:0}
 @media print{header.part-heading{display:block!important;background:none;color:#192126;border-bottom:1px solid #aaa;break-before:page;break-after:avoid}}
 .book-section{max-width:780px;margin:48px auto 72px;font-size:1.08rem}.book-section h2{font-size:2.4rem;line-height:1.2}.book-section h3{margin-top:32px;font-size:1.5rem}@media print{.book-section{break-before:page;font-size:11pt}.book-section h2,.book-section h3{break-after:avoid}}
-.job-chapter{border-top:3px solid var(--coral);padding-top:28px}.job-chapter h2{font-size:2.4rem;line-height:1.15}.job-chapter h3{font-size:1.45rem;margin-top:32px}.source-case{border-left:4px solid var(--blue);padding:2px 20px;margin:26px 0}.job-question,.index-note{background:#fff5dc;padding:16px 20px}.pattern-links{font-size:.92rem;color:var(--muted)}.print-index{display:none}.print-index li{margin:0 0 22px}.print-index li p{margin:4px 0}
+.job-chapter{border-top:3px solid var(--coral);padding-top:28px}.job-chapter h2{font-size:2.4rem;line-height:1.15}.job-chapter h3{font-size:1.45rem;margin-top:32px}.source-case{border-left:4px solid var(--blue);padding:2px 20px;margin:26px 0}.job-question,.index-note{background:#fff5dc;padding:16px 20px}.pattern-links{font-size:.92rem;color:var(--muted)}ul.pattern-links{margin-top:0}.print-index{display:none}.print-index li{margin:0 0 22px}.print-index li p{margin:4px 0}
 .theme-overview{max-width:780px;margin:48px auto 72px}.theme-overview .theme-item{border-top:1px solid var(--line);padding:12px 0 20px;break-inside:avoid}.theme-overview .theme-item h3{margin:16px 0 8px;font-size:1.4rem}.theme-overview .theme-item p{margin:8px 0}
 .subtheme-overview .subtheme-group{margin:38px 0}.subtheme-overview .subtheme-group>h3{font-size:1.8rem}.subtheme-overview .theme-item h4{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;margin:12px 0}.subtheme-overview .theme-item p{font-size:.98rem}
 @media print{.print-index{display:block!important;break-before:page;max-width:780px;margin:0 auto;font-size:9.5pt}.catalog{display:none!important}.job-chapter{break-before:page}.core-chapters{display:block}.chapters>nav{display:block}.chapters>nav ol{columns:2;column-gap:32px;margin:20px 0 0;padding-left:24px}.chapters>nav li{break-inside:avoid;margin:0 0 10px}.chapters>nav a{text-decoration:none}}
@@ -663,7 +665,7 @@ dialog::backdrop{background:#17324d99}dialog h2{font-size:1.8rem}dialog button{f
             '#### Invented failure case', 'This situation is made up for practice; it is not a finding from the videos.', chapter["failure_case"],
             '#### Try it', chapter["exercise"],
             '#### Check your draft', chapter["check"],
-            '**Related patterns:** ' + ', '.join(LESSONS[key]['title'] for key in chapter["pattern_ids"]),
+            '**Related patterns:**\n\n' + '\n'.join('- ' + LESSONS[key]['title'] for key in chapter["pattern_ids"]),
         ])
     manuscript.extend(manuscript_themes)
     manuscript.extend(manuscript_subthemes)
@@ -678,9 +680,9 @@ dialog::backdrop{background:#17324d99}dialog h2{font-size:1.8rem}dialog button{f
             f'### {number:02d}. {title} — {fit}',
             reason,
             f'Companion chapter: [{number:02d}. {title}](companion/speaking-practice.html#chapter-{number:02d})',
-            'Related patterns: ' + (', '.join(
-                LESSONS[pattern_id]["title"] for pattern_id in pattern_ids
-            ) or 'No direct match in the 55 patterns.'),
+            ('Related patterns:\n\n' + '\n'.join(
+                '- ' + LESSONS[pattern_id]["title"] for pattern_id in pattern_ids
+            )) if pattern_ids else 'Related patterns: No direct match in the 55 patterns.',
         ])
     manuscript.extend(['## Sources and notes', *source_notes,
                        '\n'.join(f'- [{title}]({Path(path).name}) — {kind}.' for path, title, kind in source_entries)])
