@@ -49,7 +49,7 @@ McRaven says he will share ten lessons. He then tells ten short stories, includi
 
 Near the end, he briefly repeats the lessons and returns to the idea of changing the world. The talk follows the list it promised at the start. The transcript lets us check that structure; it does not tell us what listeners remembered.
 
-[Read the source analysis](full-context-address-67.md). Caption numbers 44–62: the ten-lesson promise; 63–259: the ten story-and-lesson units; 260–276: the compressed closing return. Caption references are positions, not playback times.
+[Read the source analysis](full-context-address-67.md). Caption numbers 44–62: the ten-lesson promise. Captions 63–259: the ten story-and-lesson units. Captions 260–276: the compressed closing return. Caption references are positions, not playback times.
 
 #### What this example does not show
 
@@ -69,7 +69,12 @@ Write a 30-second opening for your next talk. Underline the subject, the reason 
 
 After hearing the opening, could someone say what the talk is about, why it matters, and what comes next? At the end, did the talk answer the question it raised?
 
-**Related patterns:** Tell listeners where the talk is going, then follow that plan, Tell listeners what to pay attention to, Name who you are addressing when the request changes, Translate the description into what it means for the listener
+**Related patterns:**
+
+- Tell listeners where the talk is going, then follow that plan
+- Tell listeners what to pay attention to
+- Name who you are addressing when the request changes
+- Translate the description into what it means for the listener
 
 ### Make an unfamiliar idea easier to picture
 
@@ -94,7 +99,7 @@ Aniston recalls being told she had nothing interesting to add to a dinner conver
 
 At the end, she returns to the dinner table as a place where every child should be welcome, whether or not they have an impressive story. The table ties the two parts together. This is her account of the event, and it is not a medical explanation.
 
-[Read the source analysis](full-context-address-68.md). Caption numbers 21–30: dismissal from a childhood dinner conversation; 56–70: a child's question and the speaker's limit; 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.
+[Read the source analysis](full-context-address-68.md). Caption numbers 21–30: dismissal from a childhood dinner conversation. Captions 56–70: a child's question and the speaker's limit. Captions 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.
 
 #### What this example does not show
 
@@ -114,7 +119,15 @@ Explain one unfamiliar term to a person outside your field. Use a real example, 
 
 Can a listener explain the idea without repeating your analogy as if it were literal? Can they say what the example leaves unanswered?
 
-**Related patterns:** Define key words with a clear example, Return to an earlier image to add meaning, Connect the total to one person's experience, Explain the intermediate steps between action and outcome, Use a familiar example to explain, not to prove, Name what groups share without hiding their differences, Use one part of an analogy, not the whole story
+**Related patterns:**
+
+- Define key words with a clear example
+- Return to an earlier image to add meaning
+- Connect the total to one person's experience
+- Explain the intermediate steps between action and outcome
+- Use a familiar example to explain, not to prove
+- Name what groups share without hiding their differences
+- Use one part of an analogy, not the whole story
 
 ### Use a story to show what changed
 
@@ -139,7 +152,7 @@ Bezos recalls travelling with his grandparents as a child. He calculates how man
 
 His grandmother cries. His grandfather later talks with him about kindness and cleverness. Bezos uses the memory to explain how he began judging choices differently. The calculation is part of the story, not a reliable estimate of anyone's lifespan.
 
-[Read the source analysis](full-context-address-72.md). Caption numbers 0–25: travel with grandparents and the calculation; 26–43: the unexpected reaction; 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.
+[Read the source analysis](full-context-address-72.md). Caption numbers 0–25: travel with grandparents and the calculation. Captions 26–43: the unexpected reaction. Captions 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.
 
 #### Mindy Kaling: the completed college checklist and the changed adult timetable
 
@@ -149,7 +162,7 @@ Kaling describes a checklist of life goals she completed in college. Her imagine
 
 She does not conclude that plans are useless. She says plans can motivate people, while also allowing that goals can change. That qualification matters: her point is about adjusting a plan, not giving up on planning.
 
-[Read the source analysis](full-context-address-71.md). Caption numbers 219–231: completed college checklist and delayed interpretation; 232–252: adult timetable and the parenthood account; 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.
+[Read the source analysis](full-context-address-71.md). Caption numbers 219–231: completed college checklist and delayed interpretation. Captions 232–252: adult timetable and the parenthood account. Captions 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.
 
 #### What this example does not show
 
@@ -169,7 +182,16 @@ Tell a short, non-private example using four lines: ‘I expected ____. Then ___
 
 Can a listener identify the expectation, the change and the lesson? Does the lesson claim more than this one story can support?
 
-**Related patterns:** Use one scene to explain your point, Explain what changed and what stayed the same, Say what you expected before describing what happened, Explain what the story shows—and what it does not, Ask whether the goal itself was wrong, Name what is unfinished and what you will do next, Do not judge a whole person by their public style, Show the steps between idea and finished work
+**Related patterns:**
+
+- Use one scene to explain your point
+- Explain what changed and what stayed the same
+- Say what you expected before describing what happened
+- Explain what the story shows—and what it does not
+- Ask whether the goal itself was wrong
+- Name what is unfinished and what you will do next
+- Do not judge a whole person by their public style
+- Show the steps between idea and finished work
 
 ### Answer hard questions without dodging them
 
@@ -194,7 +216,7 @@ An interviewer asks Swift whether music or lyrics comes first when she writes a 
 
 Elsewhere in the same interview, she describes an idea that took years to develop. Starting a song and finishing it are different parts of the process. These are her accounts of her own work, not a rule for every songwriter.
 
-[Read the source analysis](full-context-interview-27.md). Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response; 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.
+[Read the source analysis](full-context-interview-27.md). Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response. Captions 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.
 
 #### Taylor Swift: narrowing a pronoun and softening an absolute
 
@@ -204,7 +226,7 @@ In one exchange, Swift changes a broad pronoun to a singular one while discussin
 
 Later, she first says a career path is never linear, then softens the statement to very rarely. The transcript shows her narrowing her own words. It does not show how listeners reacted or whether the correction changed their view.
 
-[Read the source analysis](full-context-interview-27.md). Caption numbers 285–304: a broad they formulation narrowed to him; 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.
+[Read the source analysis](full-context-interview-27.md). Caption numbers 285–304: a broad they formulation narrowed to him. Captions 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.
 
 #### What this example does not show
 
@@ -224,7 +246,18 @@ Write a real question someone might ask about your proposal. Draft one sentence 
 
 Can the listener find the answer without searching through a long preface? Are uncertainty and corrections stated where they matter?
 
-**Related patterns:** Answer the decision behind the question, Explain the question before answering it, State your point and its limits, State the strongest objection fairly, then answer it, Keep the cost and stopping condition beside the invitation, Correct the exact claim that went too far, Correct the assumption before supplying the detail, Correct the broad claim wherever it appears, Answer the interruption, then continue the explanation, Show where the explanation stops short of proof
+**Related patterns:**
+
+- Answer the decision behind the question
+- Explain the question before answering it
+- State your point and its limits
+- State the strongest objection fairly, then answer it
+- Keep the cost and stopping condition beside the invitation
+- Correct the exact claim that went too far
+- Correct the assumption before supplying the detail
+- Correct the broad claim wherever it appears
+- Answer the interruption, then continue the explanation
+- Show where the explanation stops short of proof
 
 ### Show who did the work and who owns the next step
 
@@ -249,7 +282,7 @@ In an address about health care, Aishwarya Rai Bachchan moves from personal enco
 
 Later, she describes her foundation as one part of wider work. The speech gives credit to many contributors; the transcript does not independently verify every claim about care or access.
 
-[Read the source analysis](full-context-address-73.md). Caption numbers 11–18: personal encounters; 19–29: clinical and related workers; 30–39: outreach, geography, partners and donors; 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.
+[Read the source analysis](full-context-address-73.md). Caption numbers 11–18: personal encounters. Captions 19–29: clinical and related workers. Captions 30–39: outreach, geography, partners and donors. Captions 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.
 
 #### Manushi Chhillar: a local project expands through partners and shared credit
 
@@ -259,7 +292,7 @@ In an address about menstrual health, Manushi Chhillar describes a local effort 
 
 She later names teams, students, communities and organizations as part of the work. The speech describes a broad effort, but does not establish how long the program lasted or what results it caused.
 
-[Read the source analysis](full-context-address-119.md). Caption numbers 120–149: the described local supply and participation chain; 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.
+[Read the source analysis](full-context-address-119.md). Caption numbers 120–149: the described local supply and participation chain. Captions 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.
 
 #### What this example does not show
 
@@ -279,7 +312,16 @@ Choose one result in your talk. List the people and conditions that made it poss
 
 Can a listener distinguish past contribution from the decision you are requesting? Is any claim of impact supported by a measure?
 
-**Related patterns:** Explain who helped produce the result, Explain what this group can do within the larger system, Invite learners to correct what you think you know, Say who should take the next step, Share credit without denying your own contribution, Thank people by naming what they did, Name the barrier before offering help, Say what your role lets you do—and what it does not
+**Related patterns:**
+
+- Explain who helped produce the result
+- Explain what this group can do within the larger system
+- Invite learners to correct what you think you know
+- Say who should take the next step
+- Share credit without denying your own contribution
+- Thank people by naming what they did
+- Name the barrier before offering help
+- Say what your role lets you do—and what it does not
 
 ### Build connection without putting people on the spot
 
@@ -304,7 +346,7 @@ In an interview, Dwayne Johnson describes lessons he received from his father, t
 
 Johnson also describes needing support from the audience after his father's death. These are his accounts of family and grief. The transcript cannot tell us what his daughters privately thought or how every listener felt.
 
-[Read the source analysis](full-context-interview-24.md). Caption numbers 0–44: parenting commitments and a concrete message; 45–66: the father's teaching followed by the daughters' teaching; 429–455: receiving support from an audience. Caption positions do not supply verified timing.
+[Read the source analysis](full-context-interview-24.md). Caption numbers 0–44: parenting commitments and a concrete message. Captions 45–66: the father's teaching followed by the daughters' teaching. Captions 429–455: receiving support from an audience. Caption positions do not supply verified timing.
 
 #### What this example does not show
 
@@ -324,7 +366,16 @@ Read one personal example from your draft. Mark who owns the story, what the aud
 
 Could a listener disagree, stay quiet or use another access mode without being treated as uncaring? Does the story belong in this talk?
 
-**Related patterns:** Show the role, the mismatch and the conditions for change, Name the standard by which you want the decision judged, Use brief humor, then return to the point, Show your experience without claiming to be always right, Leave room for loss when speaking about what continues, Name what continues without erasing the loss, Move from judging a decision to remembering a person, Tell a personal story, then return to the shared task
+**Related patterns:**
+
+- Show the role, the mismatch and the conditions for change
+- Name the standard by which you want the decision judged
+- Use brief humor, then return to the point
+- Show your experience without claiming to be always right
+- Leave room for loss when speaking about what continues
+- Name what continues without erasing the loss
+- Move from judging a decision to remembering a person
+- Tell a personal story, then return to the shared task
 
 ### Ask for a next step people can actually take
 
@@ -349,7 +400,7 @@ In an address to business leaders, Shakira names things companies can contribute
 
 She describes a local education program and then asks for policy changes. These are reported examples and proposals in a speech. The transcript does not show that the proposals were adopted or prove which part of the program produced a result.
 
-[Read the source analysis](full-context-address-65.md). Caption numbers 45–54: business capabilities and government qualification; 55–73: the local program and reported partnership; 74–76: the action list. Caption numbers are not playback seconds.
+[Read the source analysis](full-context-address-65.md). Caption numbers 45–54: business capabilities and government qualification. Captions 55–73: the local program and reported partnership. Captions 74–76: the action list. Caption numbers are not playback seconds.
 
 #### What this example does not show
 
@@ -369,7 +420,18 @@ Draft the last 30 seconds of a proposal. State the decision, owner, time or reso
 
 Can the audience repeat the request, its limit and the next check? Is there a safe way to say no or ask for a different option?
 
-**Related patterns:** Return the question to the people who can act on it, Give hope a next action, not a guaranteed ending, Name what people can actually choose, Choose a measure that answers the actual question, Treat a milestone as progress, not completion, Explain how these examples were chosen, Offer help without requiring people to take it, Make the first step clear and limited, Name the skill or support a hard moment calls for, Name what is hard and what can still be done
+**Related patterns:**
+
+- Return the question to the people who can act on it
+- Give hope a next action, not a guaranteed ending
+- Name what people can actually choose
+- Choose a measure that answers the actual question
+- Treat a milestone as progress, not completion
+- Explain how these examples were chosen
+- Offer help without requiring people to take it
+- Make the first step clear and limited
+- Name the skill or support a hard moment calls for
+- Name what is hard and what can still be done
 
 ## 22 broad themes
 
@@ -669,7 +731,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Say who should take the next step
 
-**Try this when:** A presentation ends with a moving account of one person's work, but the next participants do not know what they can carry forward or how responsibility will pass to them.
+**Try this when:** A presentation ends with a moving account of one person's work. But the next participants do not know what they can carry forward, or how responsibility will pass to them.
 
 **How to use it:** At the end of an update or proposal, distinguish people you are thanking from people you are asking to act. For each proposed transfer, state the next action, its resources and the acceptance step. Keep unresolved risks and support needs visible. A handoff is complete only when the receiving party has the information and authority it needs, not when the speaker finishes talking.
 
@@ -685,7 +747,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Show your experience without claiming to be always right
 
-**Try this when:** An introduction needs to show why you are worth hearing, but a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.
+**Try this when:** An introduction needs to show why you are worth hearing. But a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.
 
 **How to use it:** State the experience that qualifies you to address the topic, then remove a specific implication that would go too far. For example, practical experience with one setting does not make you an authority on every setting. Let the limit sharpen the contribution you can make. Do not invent an exaggerated credential merely to manufacture a charming correction.
 
@@ -693,7 +755,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Name what is hard and what can still be done
 
-**Try this when:** A description of helplessness leaves no room for a person's choices, but a sudden optimistic ending can erase the seriousness of what came before. The audience is asked to feel differently before being given a reason to reconsider.
+**Try this when:** A description of helplessness leaves no room for a person's choices. But a sudden hopeful ending can make what came before seem less serious. The audience is asked to feel differently before being given a reason to reconsider.
 
 **How to use it:** State what is difficult without exaggerating it for dramatic effect. Offer a concrete reason the initial interpretation may be incomplete: available help, a remaining option or a changed constraint. Preserve what that reason does not solve. If you have no basis for reassurance, honest acknowledgment may be more appropriate than manufacturing a hopeful turn.
 
@@ -703,7 +765,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 **Try this when:** A celebration turns a useful count into a finish line. After congratulating the team, you still need to explain what the number leaves unfinished without making the achievement seem meaningless.
 
-**How to use it:** When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. If the original milestone was genuinely the agreed endpoint, do not quietly convert celebration into an unapproved extension of people's commitments; present new work as a new decision.
+**How to use it:** When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. The original milestone may really have been the agreed endpoint. If so, do not quietly turn a celebration into a longer commitment that people never approved. Present new work as a new decision.
 
 [See its made-up example, practice task and limits](#pattern-metric_revaluation).
 
@@ -751,7 +813,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Tell listeners what to pay attention to
 
-**Try this when:** An opening, demonstration or audience activity is designed to attract attention, but the presentation never specifies what the audience should notice or understand as a result.
+**Try this when:** An opening, demonstration or audience activity is designed to attract attention. But the presentation never says what the audience should notice or understand as a result.
 
 **How to use it:** Before adding a surprising image, question or activity, write what it should help the audience distinguish. Choose details that serve that purpose and remove those that compete with it. After the example, state the intended connection. If you need evidence of understanding, ask for an explanation or task response rather than assuming that visible excitement supplied it.
 
@@ -761,7 +823,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 **Try this when:** An acknowledgment calls everyone amazing but gives the audience no account of what anyone did. The people doing less visible work may disappear behind the overall success.
 
-**How to use it:** Replace a general thank-you with a sentence naming what the person did: checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.
+**How to use it:** Replace a general thank-you with a sentence that names what the person did. For example, they checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.
 
 [See its made-up example, practice task and limits](#pattern-recognition_to_specific_credit).
 
@@ -783,7 +845,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Name what groups share without hiding their differences
 
-**Try this when:** A presentation needs to connect people or activities at different scales, but unity language can imply that their needs, beliefs or responsibilities are identical.
+**Try this when:** A presentation needs to connect people or activities at different scales. But words about unity can suggest that their needs, beliefs or responsibilities are the same.
 
 **How to use it:** List what each group wants, what it can decide and what it needs from the others. Use those details to write one specific statement of what they share. Check that statement with the groups before speaking for them. Include a difference that still matters to the proposal.
 
@@ -823,7 +885,7 @@ The first 18 are smaller speaking moves that can fit inside a larger theme. The 
 
 #### Tell a personal story, then return to the shared task
 
-**Try this when:** A personal account carries emotional weight, and you need to continue without pretending the feeling has disappeared or making the audience responsible for restoring your composure.
+**Try this when:** A personal account brings up strong feeling, and you need to continue. Do not pretend the feeling has gone. Do not make the audience responsible for helping you recover.
 
 **How to use it:** Decide how much personal detail the talk needs. Write a simple way back to the subject and keep another version without the sensitive part. You can pause, use notes or change course; you do not need to share something private to prove you are being sincere. Protect other people's privacy as carefully as your own.
 
@@ -880,7 +942,7 @@ These names describe possible patterns noticed while searching transcripts. Coun
 
 **Main point:** Tell listeners which questions or parts you will cover. As you move through the talk, use the same names so they can follow the plan. At the end, show how the parts answer the opening question. Include only sections that help with the audience's task, and promise only what you have time to explain.
 
-**When it may help:** Your material contains good points, but listeners cannot tell where they are, how the pieces relate or when you have answered the question you announced.
+**When it may help:** Your material contains good points. But listeners cannot tell where they are, how the pieces relate or when you have answered the question you announced.
 
 **How to try it:** Start from the audience's decision and choose the smallest set of sections needed to support it. Give each section a question, a contribution and a closing sentence. At the end, answer the announced questions in the same order. If the scope changes during discussion, say which section you are postponing instead of silently abandoning the promise.
 
@@ -914,7 +976,7 @@ Near the end, he briefly repeats the lessons and returns to the idea of changing
 
 **Search matches:** 147 videos. No one has checked every match.
 
-[Source analysis](full-context-address-67.md) — Caption numbers 44–62: the ten-lesson promise; 63–259: the ten story-and-lesson units; 260–276: the compressed closing return. Caption references are positions, not playback times.
+[Source analysis](full-context-address-67.md) — Caption numbers 44–62: the ten-lesson promise. Captions 63–259: the ten story-and-lesson units. Captions 260–276: the compressed closing return. Caption references are positions, not playback times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [3:30](https://www.youtube.com/watch?v=lJP4b36pTuw&t=210s), [4:55](https://www.youtube.com/watch?v=lJP4b36pTuw&t=295s), [18:42](https://www.youtube.com/watch?v=lJP4b36pTuw&t=1122s).
 
@@ -923,7 +985,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** Before choosing an opening image, question or activity, decide what you want listeners to notice. Choose an example that makes that feature clear, then explain why it matters. If you compare two labels, say whether people should look at their wording, size or placement. An example can be memorable while its intended point remains unclear.
 
-**When it may help:** An opening, demonstration or audience activity is designed to attract attention, but the presentation never specifies what the audience should notice or understand as a result.
+**When it may help:** An opening, demonstration or audience activity is designed to attract attention. But the presentation never says what the audience should notice or understand as a result.
 
 **How to try it:** Before adding a surprising image, question or activity, write what it should help the audience distinguish. Choose details that serve that purpose and remove those that compete with it. After the example, state the intended connection. If you need evidence of understanding, ask for an explanation or task response rather than assuming that visible excitement supplied it.
 
@@ -953,11 +1015,11 @@ These passages raise different questions about expression, attention and underst
 
 **Check:** What should attention accomplish here? Do the example's details serve that purpose? Can you distinguish interest from understanding, and have you given the audience a clear bridge to the main point?
 
-**Limit:** Example of what can go wrong: a presenter uses an elaborate animation about a minor feature, then concludes that the audience understood the system because everyone watched. Looking at the animation does not establish the intended understanding. Another failure chooses a joke whose subject overwhelms the actual point.
+**Limit:** Example of what can go wrong: a presenter uses a detailed animation about a minor feature. The presenter then concludes that the audience understood the system because everyone watched. Looking at the animation does not establish the intended understanding. Another failure chooses a joke whose subject overwhelms the actual point.
 
 **Search matches:** 23 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 121–147: expressing an intended meaning and watching listeners encounter it; 358–389: costumes and selection context. These are transcript positions rather than playback times; comprehension was not independently tested.
+[Source analysis](full-context-interview-27.md) — Caption numbers 121–147: expressing an intended meaning and watching listeners encounter it. Captions 358–389: costumes and selection context. These are transcript positions rather than playback times; comprehension was not independently tested.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [6:48](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=408s), [21:06](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1266s).
 
@@ -1000,7 +1062,7 @@ The new accusation leaves the earlier criticism unanswered. This is a fictional 
 
 **Search matches:** 2 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-06.md) — Caption numbers 59–79: a reply challenging conduct and responsibility; 89–107: the speaker turns to the people watching and criticizes them. This is scripted fiction with damaged captions and uncertain speaker turns. The scene has not been checked against the video and is not a model of respectful conduct.
+[Source analysis](full-context-scene-06.md) — Caption numbers 59–79: a reply challenging conduct and responsibility. Captions 89–107: the speaker turns to the people watching and criticizes them. This is scripted fiction with damaged captions and uncertain speaker turns. The scene has not been checked against the video and is not a model of respectful conduct.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [3:12](https://www.youtube.com/watch?v=loKvDbJ7PHQ&t=192s), [5:13](https://www.youtube.com/watch?v=loKvDbJ7PHQ&t=313s).
 
@@ -1017,7 +1079,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 Summary of the linked transcript analysis.
 
-In the Terminator excerpt, an explanation of a machine's inner construction and human-looking exterior leads to a warning about what ordinary responses, such as bargaining, will not accomplish.
+In the Terminator excerpt, a character explains a machine's inner construction and its human-looking outside. This leads to a warning about what ordinary responses, such as bargaining, will not achieve.
 
 The dialogue moves from what the fictional machine is to what its description means for the listener. The captions are damaged, and the scene supplies neither real engineering evidence nor a reason to describe people this way.
 
@@ -1043,7 +1105,7 @@ The dialogue moves from what the fictional machine is to what its description me
 
 **Search matches:** 3 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-09.md) — Caption numbers 0–13: the fictional machine's composition and identification difficulty; 25–30: unavailable responses and a threat warning. This is a fictional dialogue excerpt with mixed turns and damaged wording, not real engineering evidence or verified delivery.
+[Source analysis](full-context-scene-09.md) — Caption numbers 0–13: the fictional machine's composition and identification difficulty. Captions 25–30: unavailable responses and a threat warning. This is a fictional dialogue excerpt with mixed turns and damaged wording, not real engineering evidence or verified delivery.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:02](https://www.youtube.com/watch?v=ZKbZMIP4XUE&t=2s), [1:25](https://www.youtube.com/watch?v=ZKbZMIP4XUE&t=85s).
 
@@ -1070,7 +1132,7 @@ The closing returns to the table as a place for children to take part. These exa
 
 **Before:** We will send the work over when it is ready. Everyone should maintain a high standard of readiness.
 
-**After:** For this invented handoff, ready means the next team can start its review: the draft is attached, unresolved questions are marked and a contact is named. It does not mean the draft is approved for publication. A polished file without its open questions is not ready for this handoff; a rougher file with the necessary review context may be. These standards are our proposed working agreement for the pilot.
+**After:** For this invented handoff, ready means the next team can start its review. The draft is attached, unresolved questions are marked and a contact is named. It does not mean the draft is approved for publication. A polished file without its open questions is not ready for this handoff; a rougher file with the necessary review context may be. These standards are our proposed working agreement for the pilot.
 
 **Why this change may help:** The definition changes how cases would be classified. It distinguishes readiness for review from readiness to publish and gives a near miss that exposes the difference. Calling the agreement proposed prevents the presenter from implying that everyone has already accepted it.
 
@@ -1088,7 +1150,7 @@ The closing returns to the table as a place for children to take part. These exa
 
 **Search matches:** 117 videos. No one has checked every match.
 
-[Source analysis](full-context-address-68.md) — Caption numbers 8–20: power, strength and the use of a voice; 21–30: childhood exclusion; 80–86: participation, questions and shared power. These references are caption positions rather than playback seconds.
+[Source analysis](full-context-address-68.md) — Caption numbers 8–20: power, strength and the use of a voice. Captions 21–30: childhood exclusion. Captions 80–86: participation, questions and shared power. These references are caption positions rather than playback seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:38](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=38s), [1:48](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=108s), [6:57](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=417s).
 
@@ -1127,11 +1189,11 @@ At the end, she returns to the dinner table as a place where every child should 
 
 **Check:** Does the returning image mean something more precise than it did at the start? Is the change supported by the intervening material? Could the image make the audience infer a result or promise you have not established?
 
-**Limit:** Example of what can go wrong: a speaker opens with a locked door and closes by declaring all doors open, while the proposal leaves the admission rules unchanged. The symbolic resolution conceals an unresolved barrier. Another failure is choosing a vivid image that suggests properties the actual system does not have.
+**Limit:** Example of what can go wrong: a speaker opens with a locked door and closes by declaring all doors open. Yet the proposal leaves the admission rules unchanged. The symbolic resolution conceals an unresolved barrier. Another failure is choosing a vivid image that suggests properties the actual system does not have.
 
 **Search matches:** 167 videos. No one has checked every match.
 
-[Source analysis](full-context-address-68.md) — Caption numbers 21–30: dismissal from a childhood dinner conversation; 56–70: a child's question and the speaker's limit; 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.
+[Source analysis](full-context-address-68.md) — Caption numbers 21–30: dismissal from a childhood dinner conversation. Captions 56–70: a child's question and the speaker's limit. Captions 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [1:48](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=108s), [4:53](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=293s), [6:57](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=417s).
 
@@ -1174,7 +1236,7 @@ The passage moves from the size of a problem to the people within it. The estima
 
 **Search matches:** 165 videos. No one has checked every match.
 
-[Source analysis](full-context-address-65.md) — Caption numbers 19–24: the source-era estimate and country-sized comparison; 25–30: individuals and circumstances of birth; 31–44: shared future concerns and children. These are transcript positions, not playback times.
+[Source analysis](full-context-address-65.md) — Caption numbers 19–24: the source-era estimate and country-sized comparison. Captions 25–30: individuals and circumstances of birth. Captions 31–44: shared future concerns and children. These are transcript positions, not playback times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:28](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=148s), [3:13](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=193s), [3:45](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=225s).
 
@@ -1183,7 +1245,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** Explain the steps between an action and the result you expect. For each step, say who acts, what they need and what could stop them. A new guide, for example, must reach people, make sense to them and help them complete the task before it can reduce support requests. Say which steps have been observed and which are still assumptions.
 
-**When it may help:** A proposal jumps from an action to a promised result: a new resource will make something easier to use, a training session will improve performance, or a campaign will change behavior. The listener cannot see how the change is supposed to work.
+**When it may help:** A proposal goes straight from an action to a promised result. For example, a new resource will make something easier to use. Or a training session will improve performance, or a campaign will change behavior. The listener cannot see how the change is supposed to work.
 
 **How to try it:** Find a promise such as ‘this will improve service’ in your draft. Replace it with the steps that would have to happen. Under each step, note what you have observed, what someone else reported and what you are assuming. Name a way each step could fail. If the result might have another cause, explain that too.
 
@@ -1217,7 +1279,7 @@ The account gives the audience steps and conditions to examine. It does not inde
 
 **Search matches:** 97 videos. No one has checked every match.
 
-[Source analysis](full-context-address-119.md) — Caption numbers 100–119: locating the issue; 120–149: the described sourcing, local sale and adoption barriers. These positions are not timestamps, and the project's health or economic effects are not independently established by this reading.
+[Source analysis](full-context-address-119.md) — Caption numbers 100–119: locating the issue. Captions 120–149: the described sourcing, local sale and adoption barriers. These positions are not timestamps, and the project's health or economic effects are not independently established by this reading.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [7:18](https://www.youtube.com/watch?v=A9fGG8gvE9U&t=438s), [9:09](https://www.youtube.com/watch?v=A9fGG8gvE9U&t=549s).
 
@@ -1242,7 +1304,7 @@ The examples make the claim easier to picture within the story. Familiarity does
 
 **Before:** Handoffs are everywhere, and poor handoffs explain all our problems.
 
-**After:** In this invented briefing, a handoff occurs when a booking becomes a room setup, when a submitted article becomes an editing task, and when a returned key becomes the next host's responsibility. These situations share a transfer of information or ownership. They illustrate what we mean by a handoff; they do not show that every delay has that cause. Today we will examine the room-setup transfer, where we have a specific missing-information example.
+**After:** In this invented briefing, a handoff occurs at three points. A booking becomes a room setup. A submitted article becomes an editing task. A returned key becomes the next host's responsibility. These situations share a transfer of information or ownership. They illustrate what we mean by a handoff; they do not show that every delay has that cause. Today we will examine the room-setup transfer, where we have a specific missing-information example.
 
 **Why this change may help:** The familiar settings establish a useful category, then the presentation narrows to one clear example. The shared connection is stated directly. The examples do not prove a general cause of organizational problems.
 
@@ -1260,7 +1322,7 @@ The examples make the claim easier to picture within the story. Familiarity does
 
 **Search matches:** 16 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-07.md) — Caption numbers 31–44: naming unease; 45–58: familiar settings; 59–65: the broader metaphor. This is scripted fiction with transcript limits, not evidence of real-world control, performer beliefs or successful persuasion.
+[Source analysis](full-context-scene-07.md) — Caption numbers 31–44: naming unease. Captions 45–58: familiar settings. Captions 59–65: the broader metaphor. This is scripted fiction with transcript limits, not evidence of real-world control, performer beliefs or successful persuasion.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:00](https://www.youtube.com/watch?v=gDadfh0ZdBM&t=120s), [2:35](https://www.youtube.com/watch?v=gDadfh0ZdBM&t=155s), [3:10](https://www.youtube.com/watch?v=gDadfh0ZdBM&t=190s).
 
@@ -1269,7 +1331,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** Name exactly what different groups share: a purpose, a question or work that depends on each other. Then explain where their needs and responsibilities differ. Hosts and visitors may both want a useful workshop while needing different information to take part. Check the shared purpose with the people concerned; saying ‘we all agree’ does not make it true.
 
-**When it may help:** A presentation needs to connect people or activities at different scales, but unity language can imply that their needs, beliefs or responsibilities are identical.
+**When it may help:** A presentation needs to connect people or activities at different scales. But words about unity can suggest that their needs, beliefs or responsibilities are the same.
 
 **How to try it:** List what each group wants, what it can decide and what it needs from the others. Use those details to write one specific statement of what they share. Check that statement with the groups before speaking for them. Include a difference that still matters to the proposal.
 
@@ -1303,7 +1365,7 @@ These are philosophical and religious claims in a composite text. The images do 
 
 **Search matches:** 15 videos. No one has checked every match.
 
-[Source analysis](full-context-historical-01.md) — Caption numbers 404–467: individuality, universal consciousness and an appeal to scientific unity; 553–599: colored-glass and thread imagery. These are transcript positions in a composite text, not verified original delivery or current scientific consensus.
+[Source analysis](full-context-historical-01.md) — Caption numbers 404–467: individuality, universal consciousness and an appeal to scientific unity. Captions 553–599: colored-glass and thread imagery. These are transcript positions in a composite text, not verified original delivery or current scientific consensus.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [17:58](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=1078s), [24:19](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=1459s).
 
@@ -1328,7 +1390,7 @@ The shared feature is the limited interval. The account does not equate travel d
 
 **Before:** Editing is like a marathon, so just keep pushing until you finish.
 
-**After:** In this invented workshop, reviewing a long text can be organized like checking a route one section at a time: first confirm the opening's direction, then inspect each transition, then check the destination. The comparison concerns the order of inspection. It does not mean writing has one correct path or that you should work without breaks. For this exercise, review just the transition between the first two sections.
+**After:** In this invented workshop, a long text is reviewed one section at a time. First confirm where the opening is heading. Then inspect each transition, and then check the ending. The comparison concerns the order of inspection. It does not mean writing has one correct path or that you should work without breaks. For this exercise, review just the transition between the first two sections.
 
 **Why this change may help:** The analogy transfers a sequence of checks and immediately limits the comparison. The limited task makes the relationship usable. It does not import endurance, competition or a single finish line merely because the image involves a route.
 
@@ -1379,7 +1441,7 @@ His grandmother cries. His grandfather later talks with him about kindness and c
 
 **Ways to adapt it:**
 
-1. For an executive audience, compress the setup and spend the saved time on the decision and its cost: what should change, who owns it, and how you will check the result.
+1. For an executive audience, shorten the setup and spend the saved time on the decision and its cost. Say what should change, who owns it, and how you will check the result.
 2. For new team members, explain the original measure before introducing its blind spot. They may not share the assumptions that made the first action seem sensible.
 3. For a sensitive or private event, use a clearly labeled hypothetical case or obtain permission. The lesson depends on the judgment, not on exposing an identifiable person.
 
@@ -1391,7 +1453,7 @@ His grandmother cries. His grandfather later talks with him about kindness and c
 
 **Search matches:** 170 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 0–25: travel with grandparents and the calculation; 26–43: the unexpected reaction; 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.
+[Source analysis](full-context-address-72.md) — Caption numbers 0–25: travel with grandparents and the calculation. Captions 26–43: the unexpected reaction. Captions 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:10](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=10s), [2:50](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=170s), [4:23](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=263s).
 
@@ -1434,7 +1496,7 @@ She does not conclude that plans are useless. She says plans can motivate people
 
 **Search matches:** 167 videos. No one has checked every match.
 
-[Source analysis](full-context-address-71.md) — Caption numbers 219–231: completed college checklist and delayed interpretation; 232–252: adult timetable and the parenthood account; 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.
+[Source analysis](full-context-address-71.md) — Caption numbers 219–231: completed college checklist and delayed interpretation. Captions 232–252: adult timetable and the parenthood account. Captions 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [13:33](https://www.youtube.com/watch?v=5mXFlne4JB8&t=813s), [14:27](https://www.youtube.com/watch?v=5mXFlne4JB8&t=867s), [15:41](https://www.youtube.com/watch?v=5mXFlne4JB8&t=941s).
 
@@ -1473,18 +1535,18 @@ The expected compliment makes the reversal clear. The childhood calculation is p
 
 **Check:** Was the original prediction clear before the reversal? Is the outcome described accurately? Does the new interpretation follow? Have you avoided using one event to make a claim about a whole group?
 
-**Limit:** Example of what can go wrong: a presenter withholds a known constraint and then reveals it as a surprise that makes a colleague's decision look absurd. The reversal depends on unfair narration. Another failure jumps from one unexpected reaction to a claim that an entire audience segment behaves that way.
+**Limit:** Example of what can go wrong: a presenter holds back a known constraint. The presenter then reveals it as a surprise that makes a colleague's decision look foolish. The reversal depends on unfair narration. Another failure jumps from one unexpected reaction to a claim that an entire audience segment behaves that way.
 
 **Search matches:** 3 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 0–25: calculating and the recalled smoking advertisement; 26–43: expected praise, tears and uncertainty; 44–51: the revised standard. Ordinals identify transcript positions, not verified media times.
+[Source analysis](full-context-address-72.md) — Caption numbers 0–25: calculating and the recalled smoking advertisement. Captions 26–43: expected praise, tears and uncertainty. Captions 44–51: the revised standard. Ordinals identify transcript positions, not verified media times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:10](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=10s), [2:50](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=170s), [4:23](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=263s).
 
 <a id="pattern-story_to_thesis"></a>
 #### Explain what the story shows—and what it does not
 
-**Main point:** After a story, explain what the event helps you see, then make a broader claim that the evidence can support. Keep an example, a possible explanation and proof that something is common separate. This pattern is about moving from the story to the point; the scene pattern is about shaping the event, and expectation reversal is about a prediction that proves wrong.
+**Main point:** After a story, explain what the event helps you see, then make a broader claim that the evidence can support. Keep an example, a possible explanation and proof that something is common separate. This pattern is about moving from the story to the point. The scene pattern is about shaping the event. Expectation reversal is about a prediction that proves wrong.
 
 **When it may help:** A presentation tells a vivid story and then announces a broad lesson. The audience may remember the event without seeing why that lesson follows, or may mistake a single case for proof of a general rule.
 
@@ -1520,7 +1582,7 @@ The connecting idea is that possessing an ability differs from deciding how to u
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 26–45: reaction and interpretation; 46–51: gifts-versus-choices main point; 52–68: extension toward the graduates. Caption numbers are not playback timestamps or verified delivery cues.
+[Source analysis](full-context-address-72.md) — Caption numbers 26–45: reaction and interpretation. Captions 46–51: gifts-versus-choices main point. Captions 52–68: extension toward the graduates. Caption numbers are not playback timestamps or verified delivery cues.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:50](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=170s), [4:46](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=286s), [5:14](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=314s).
 
@@ -1563,7 +1625,7 @@ Later, he gives more weight to the experience of the work while acknowledging th
 
 **Search matches:** 6 videos. No one has checked every match.
 
-[Source analysis](full-context-address-70.md) — Caption numbers 36–74: the initial equation and admission; 85–142: acting, recognition and reported dissatisfaction; 143–168: the revised standard. Caption positions are not playback times; this is the speaker's account, not a clinical finding or proof of what caused the change.
+[Source analysis](full-context-address-70.md) — Caption numbers 36–74: the initial equation and admission. Captions 85–142: acting, recognition and reported dissatisfaction. Captions 143–168: the revised standard. Caption positions are not playback times; this is the speaker's account, not a clinical finding or proof of what caused the change.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [3:08](https://www.youtube.com/watch?v=Bxjzi6Vn-_E&t=188s), [7:04](https://www.youtube.com/watch?v=Bxjzi6Vn-_E&t=424s), [11:37](https://www.youtube.com/watch?v=Bxjzi6Vn-_E&t=697s).
 
@@ -1602,11 +1664,11 @@ The later passage complicates a story of permanent transformation. It preserves 
 
 **Check:** What exactly was resolved? What changed? Is the next commitment specific and reviewable? Have you avoided both permanent-success language and the dismissal of genuine earlier progress?
 
-**Limit:** Example of what can go wrong: a presenter announces a problem permanently solved after one pilot, then dismisses later failures as exceptions that do not count. The completion claim has become impossible to challenge. Another failure uses unfinished work as a reason to avoid ever stating an accountable commitment.
+**Limit:** Example of what can go wrong: a presenter announces a problem solved for good after one pilot. The presenter then dismisses later failures as exceptions that do not count. The completion claim has become impossible to challenge. Another failure uses unfinished work as a reason to avoid ever stating an accountable commitment.
 
 **Search matches:** 18 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-24.md) — Caption numbers 306–341: the reported wrestling breakthrough; 362–410: renewed pressure, uncertainty, work and a new ability to act. Caption positions are not playback times, and later results are not independently checked here.
+[Source analysis](full-context-interview-24.md) — Caption numbers 306–341: the reported wrestling breakthrough. Captions 362–410: renewed pressure, uncertainty, work and a new ability to act. Caption positions are not playback times, and later results are not independently checked here.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [16:03](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=963s), [20:08](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=1208s).
 
@@ -1649,7 +1711,7 @@ The two passages give performance different roles in his account. They do not ma
 
 **Search matches:** 4 videos. No one has checked every match.
 
-[Source analysis](full-context-address-70.md) — Caption numbers 0–19: self-reported difficulty and confidence through characters; 158–168: performance as absorbed attention and a revised success account. These are transcript positions, not verified delivery or clinical evidence. Nothing is inferred from later events in the speaker's life.
+[Source analysis](full-context-address-70.md) — Caption numbers 0–19: self-reported difficulty and confidence through characters. Captions 158–168: performance as absorbed attention and a revised success account. These are transcript positions, not verified delivery or clinical evidence. Nothing is inferred from later events in the speaker's life.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:12](https://www.youtube.com/watch?v=Bxjzi6Vn-_E&t=12s), [12:54](https://www.youtube.com/watch?v=Bxjzi6Vn-_E&t=774s).
 
@@ -1692,7 +1754,7 @@ The account includes revisions and dead ends. It shows why capturing an idea and
 
 **Search matches:** 3 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 193–212: extended development; 246–284: adapting to locations and imperfect phone recordings; 621–647: revisions, dead ends and obligations. Caption numbers are not timestamps.
+[Source analysis](full-context-interview-27.md) — Caption numbers 193–212: extended development. Captions 246–284: adapting to locations and imperfect phone recordings. Captions 621–647: revisions, dead ends and obligations. Caption numbers are not timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [10:48](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=648s), [13:56](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=836s), [35:47](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=2147s).
 
@@ -1727,17 +1789,17 @@ Elsewhere in the same interview, she describes an idea that took years to develo
 
 1. For a time-limited Q&A, use one distinction and one answer. A long explanation of why the question is imperfect can consume the time needed to address it.
 2. For an expert audience, state exactly which assumption you are changing. They may agree with the original framing for reasons you have not considered.
-3. For a beginner, use a concrete case before naming the abstraction. 'Finding the report and knowing it is current are different tasks' is easier to examine than a slogan about strategy.
+3. For a beginner, use a concrete case before naming the abstraction. For example, 'Finding the report and knowing it is current are different tasks' is easier to check than a slogan about strategy.
 
 **Try it:** Write a question you expect to receive and underline what it assumes. Draft one answer using that assumption. Draft a second that names an important detail the question leaves out. Compare the answers: what changes once you include that detail? Finish with your decision or state what you still need to learn.
 
 **Check:** Can the questioner recognize their concern in the first sentence? Does the new distinction change the reasoning? Have you returned to the requested answer, or have you only supplied a more comfortable topic?
 
-**Limit:** Example of what can go wrong: asked whether a delivery will arrive Friday, a presenter discusses the company's commitment to quality without giving a date or uncertainty. The answer has changed the subject. State the known delivery status first; explain tradeoffs only as they bear on that status.
+**Limit:** Example of what can go wrong: a presenter is asked whether a delivery will arrive Friday. The presenter talks about the company's commitment to quality, without a date or any uncertainty. The answer has changed the subject. State the known delivery status first; explain tradeoffs only as they bear on that status.
 
 **Search matches:** 149 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response; 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.
+[Source analysis](full-context-interview-27.md) — Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response. Captions 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [5:11](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=311s), [10:48](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=648s).
 
@@ -1780,7 +1842,7 @@ Changing what the word refers to changes the answer. This upload combines histor
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-historical-01.md) — Caption numbers 35–51: the organizing question; 52–77: the term redefinition and gravity analogy. The available upload combines historical texts; these positions do not establish one continuous original speech, an original voice or playback timing.
+[Source analysis](full-context-historical-01.md) — Caption numbers 35–51: the organizing question. Captions 52–77: the term redefinition and gravity analogy. The available upload combines historical texts; these positions do not establish one continuous original speech, an original voice or playback timing.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [1:25](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=85s), [2:09](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=129s).
 
@@ -1819,11 +1881,11 @@ The named day gives the speech a focus without making it the limit of the respon
 
 **Check:** Does the audience still know your main point after you add the limit? Is the limit close enough to the claim to survive quotation? Does it tell the listener what changes in their decision?
 
-**Limit:** Example of what can go wrong: 'This always works, though results may vary.' The qualification does not repair the absolute promise because it never says which results, for whom, or under what conditions. Replace the promise with the strongest claim your evidence supports.
+**Limit:** Example of what can go wrong: 'This always works, though results may vary.' The added caution does not fix the absolute promise. It never says which results, for whom, or under what conditions. Replace the promise with the strongest claim your evidence supports.
 
 **Search matches:** 163 videos. No one has checked every match.
 
-[Source analysis](full-context-address-73.md) — Caption numbers 40–68: family commemoration and the named day; 69–74: the date provides emphasis while every day deserves attention; 84–91: a milestone is revisited without imposing a cap on future work. Positions refer to transcript text, not seconds.
+[Source analysis](full-context-address-73.md) — Caption numbers 40–68: family commemoration and the named day. Captions 69–74: the date provides emphasis while every day deserves attention. Captions 84–91: a milestone is revisited without imposing a cap on future work. Positions refer to transcript text, not seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [4:05](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=245s), [7:01](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=421s), [8:23](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=503s).
 
@@ -1866,7 +1928,7 @@ His answer changes how he weighs the choice. It does not remove the cost of leav
 
 **Search matches:** 149 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 85–92: the boss's caution and time for reflection; 93–98: the speaker's anticipated-regret reasoning. Caption positions are not playback seconds.
+[Source analysis](full-context-address-72.md) — Caption numbers 85–92: the boss's caution and time for reflection. Captions 93–98: the speaker's anticipated-regret reasoning. Caption positions are not playback seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [8:03](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=483s), [8:51](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=531s).
 
@@ -1877,7 +1939,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **When it may help:** A successful risk story makes a bold action sound like a general rule. The memorable invitation survives while the conditions, costs and reasons to stop disappear.
 
-**How to try it:** For a small, low-risk proposal, say what you are asking people to commit to, what could go wrong and when you will review the plan. For serious health, safety, financial or other specialist risks, follow the proper expert process; do not make up advice in a speech. Make it clear when people may stop or opt out.
+**How to try it:** For a small, low-risk proposal, say what you are asking people to commit to. Also say what could go wrong and when you will review the plan. For serious health, safety, financial or other specialist risks, follow the proper expert process; do not make up advice in a speech. Make it clear when people may stop or opt out.
 
 **Source example — William McRaven: an acknowledged risky maneuver and an absolute persistence ending**
 
@@ -1891,7 +1953,7 @@ The contrast lets us examine a stated risk and a missing limit. The selected tra
 
 **Before:** We have to be bold. Let us change everything and commit to making it work no matter what.
 
-**After:** In this hypothetical proposal, let us try the new format for one optional special issue, with no more than two volunteer evenings spent on layout. The regular edition stays unchanged. If the template still cannot be read comfortably on a phone after the first review, we pause and revise it rather than spend the second evening adding more content. We are testing a format within a time limit, not proving our commitment by continuing indefinitely.
+**After:** In this hypothetical proposal, let us try the new format for one optional special issue, with no more than two volunteer evenings spent on layout. The regular edition stays unchanged. After the first review, the template may still be hard to read on a phone. If so, we pause and revise it, rather than spend the second evening adding more content. We are testing a format within a time limit, not proving our commitment by continuing indefinitely.
 
 **Why this change may help:** The invitation names a limited experiment, preserves the regular service and includes an observable reason to reconsider. The stop condition is tied to the purpose of the work rather than to embarrassment about changing course.
 
@@ -1909,7 +1971,7 @@ The contrast lets us examine a stated risk and a missing limit. The selected tra
 
 **Search matches:** 110 videos. No one has checked every match.
 
-[Source analysis](full-context-address-67.md) — Caption numbers 162–181: obstacle technique and acknowledged injury risk; 251–259: the bell and categorical persistence instruction. Caption positions are not playback times; no tactical or physical practice instruction is offered here.
+[Source analysis](full-context-address-67.md) — Caption numbers 162–181: obstacle technique and acknowledged injury risk. Captions 251–259: the bell and categorical persistence instruction. Caption positions are not playback times; no tactical or physical practice instruction is offered here.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [11:41](https://www.youtube.com/watch?v=lJP4b36pTuw&t=701s), [18:00](https://www.youtube.com/watch?v=lJP4b36pTuw&t=1080s).
 
@@ -1952,7 +2014,7 @@ Later, she first says a career path is never linear, then softens the statement 
 
 **Search matches:** 70 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 285–304: a broad they formulation narrowed to him; 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.
+[Source analysis](full-context-interview-27.md) — Caption numbers 285–304: a broad they formulation narrowed to him. Captions 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [16:15](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=975s), [35:47](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=2147s).
 
@@ -2038,7 +2100,7 @@ A later summary needs to use the corrected version. Keeping the first wording co
 
 **Search matches:** 4 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 285–304: broad relationship wording narrowed to one him; 305–316: preference for known characters. These are caption positions, not verified playback times or independent biographical evidence.
+[Source analysis](full-context-interview-27.md) — Caption numbers 285–304: broad relationship wording narrowed to one him. Captions 305–316: preference for known characters. These are caption positions, not verified playback times or independent biographical evidence.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [16:15](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=975s), [17:29](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1049s).
 
@@ -2081,7 +2143,7 @@ The objection changes what needs explaining next. This is scripted dialogue with
 
 **Search matches:** 9 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-09.md) — Caption numbers 0–13: technical description and interruptions; 14–20: present feasibility, future origin and qualifications. This is fictional dialogue with mixed turns and damaged captions, not engineering evidence or inspected performance timing.
+[Source analysis](full-context-scene-09.md) — Caption numbers 0–13: technical description and interruptions. Captions 14–20: present feasibility, future origin and qualifications. This is fictional dialogue with mixed turns and damaged captions, not engineering evidence or inspected performance timing.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:02](https://www.youtube.com/watch?v=ZKbZMIP4XUE&t=2s), [0:44](https://www.youtube.com/watch?v=ZKbZMIP4XUE&t=44s).
 
@@ -2124,7 +2186,7 @@ The language example does not establish the past-life claim. This is a reading o
 
 **Search matches:** 3 videos. No one has checked every match.
 
-[Source analysis](full-context-historical-01.md) — Caption numbers 184–208: the memory objection and familiar-language analogy; 209–256: a separate question whose answer retains an explicit unknown. The source is a composite text with caption damage, not verified original audio; ordinals are not timestamps.
+[Source analysis](full-context-historical-01.md) — Caption numbers 184–208: the memory objection and familiar-language analogy. Captions 209–256: a separate question whose answer retains an explicit unknown. The source is a composite text with caption damage, not verified original audio; ordinals are not timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [8:09](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=489s), [9:06](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=546s).
 
@@ -2169,7 +2231,7 @@ Later, she describes her foundation as one part of wider work. The speech gives 
 
 **Search matches:** 158 videos. No one has checked every match.
 
-[Source analysis](full-context-address-73.md) — Caption numbers 11–18: personal encounters; 19–29: clinical and related workers; 30–39: outreach, geography, partners and donors; 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.
+[Source analysis](full-context-address-73.md) — Caption numbers 11–18: personal encounters. Captions 19–29: clinical and related workers. Captions 30–39: outreach, geography, partners and donors. Captions 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [1:25](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=85s), [2:15](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=135s), [3:06](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=186s), [7:32](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=452s).
 
@@ -2194,7 +2256,7 @@ She describes a local education program and then asks for policy changes. These 
 
 **Before:** We all need to take ownership and fix the application experience.
 
-**After:** In this hypothetical organization, the product team can redesign the status page, but it cannot decide eligibility or promise response dates on behalf of the review team. I am asking product to prototype a page that shows the current stage, review operations to define the stage labels and an owner from each team to check the handoff weekly during a pilot. Policy changes remain with the policy group. Today's request is permission to test clearer status information, not a promise of faster decisions.
+**After:** In this made-up organization, the product team can redesign the status page. But it cannot decide who is eligible, or promise response dates for the review team. I am asking product to build a trial page that shows the current stage. I am asking review operations to define the stage labels. And I am asking an owner from each team to check the handoff weekly during a pilot. Policy changes remain with the policy group. Today's request is permission to test clearer status information, not a promise of faster decisions.
 
 **Why this change may help:** The request assigns work according to authority and distinguishes communication improvements from decision speed. The dependencies remain visible. The speaker has a limited next step to propose without pretending that the audience controls the whole system.
 
@@ -2212,7 +2274,7 @@ She describes a local education program and then asks for policy changes. These 
 
 **Search matches:** 91 videos. No one has checked every match.
 
-[Source analysis](full-context-address-65.md) — Caption numbers 45–54: business capabilities and government qualification; 55–73: the local program and reported partnership; 74–76: the action list. Caption numbers are not playback seconds.
+[Source analysis](full-context-address-65.md) — Caption numbers 45–54: business capabilities and government qualification. Captions 55–73: the local program and reported partnership. Captions 74–76: the action list. Caption numbers are not playback seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [5:26](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=326s), [6:26](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=386s), [8:33](https://www.youtube.com/watch?v=5rbyzJf4ZuQ&t=513s).
 
@@ -2255,7 +2317,7 @@ Johnson also describes needing support from the audience after his father's deat
 
 **Search matches:** 2 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-24.md) — Caption numbers 0–44: parenting commitments and a concrete message; 45–66: the father's teaching followed by the daughters' teaching; 429–455: receiving support from an audience. Caption positions do not supply verified timing.
+[Source analysis](full-context-interview-24.md) — Caption numbers 0–44: parenting commitments and a concrete message. Captions 45–66: the father's teaching followed by the daughters' teaching. Captions 429–455: receiving support from an audience. Caption positions do not supply verified timing.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:10](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=10s), [2:35](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=155s), [23:42](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=1422s).
 
@@ -2264,7 +2326,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** When work passes to someone else, say who will act next, what they need and which decisions they can make. Explain who will still help or remain responsible, and how to raise a problem. Check that the next person has agreed to the work. Naming them in a presentation does not mean they have accepted it.
 
-**When it may help:** A presentation ends with a moving account of one person's work, but the next participants do not know what they can carry forward or how responsibility will pass to them.
+**When it may help:** A presentation ends with a moving account of one person's work. But the next participants do not know what they can carry forward, or how responsibility will pass to them.
 
 **How to try it:** At the end of an update or proposal, distinguish people you are thanking from people you are asking to act. For each proposed transfer, state the next action, its resources and the acceptance step. Keep unresolved risks and support needs visible. A handoff is complete only when the receiving party has the information and authority it needs, not when the speaker finishes talking.
 
@@ -2290,15 +2352,15 @@ She later names teams, students, communities and organizations as part of the wo
 2. For a community initiative, agree roles with participants before presenting them as owners. Public recognition should not impose duties they did not choose.
 3. For a senior leader's closing, identify the next decision owner and the support the leader still owes. Delegation is incomplete if responsibility moves but authority and resources do not.
 
-**Try it:** Draft a handoff in five lines: who acts next, what they do, what resources they have, who remains responsible and how to check that the handoff is complete. Ask which missing line would stop the next person from starting.
+**Try it:** Draft a handoff in five lines. Say who acts next, what they do and what resources they have. Then say who remains responsible and how to check that the handoff is complete. Ask which missing line would stop the next person from starting.
 
 **Check:** Is this an accepted transfer or only a request? Can the receiver act with the authority and resources supplied? Is continuing responsibility clear, and is there a route to raise a problem after the presentation ends?
 
-**Limit:** Example of what can go wrong: a presenter announces that local volunteers will maintain a service indefinitely, though nobody has asked them or funded the work. Naming a group does not create capacity or consent. Another failure hands over a plan without disclosing an unresolved dependency that blocks the first action.
+**Limit:** Example of what can go wrong: a presenter announces that local volunteers will keep a service running with no end date. Nobody has asked them or paid for the work. Naming a group does not create capacity or consent. Another failure hands over a plan without disclosing an unresolved dependency that blocks the first action.
 
 **Search matches:** 2 videos. No one has checked every match.
 
-[Source analysis](full-context-address-119.md) — Caption numbers 120–149: the described local supply and participation chain; 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.
+[Source analysis](full-context-address-119.md) — Caption numbers 120–149: the described local supply and participation chain. Captions 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [9:09](https://www.youtube.com/watch?v=A9fGG8gvE9U&t=549s), [11:14](https://www.youtube.com/watch?v=A9fGG8gvE9U&t=674s).
 
@@ -2323,7 +2385,7 @@ The closing changes who and what the speech emphasizes. That change in wording d
 
 **Before:** I do not deserve this at all. It is really everyone else's award. But let me explain how I built the publication.
 
-**After:** For this invented acceptance: thank you for recognizing my editing work. I would like this occasion to make the publication's continuing work visible too: contributors who report local events, people who check names and dates, and the delivery volunteers who bring each issue to readers. The finished issue carries an editor's name, but it rests on that recurring effort. That is what I hope we recognize tonight.
+**After:** For this invented acceptance: thank you for recognizing my editing work. I would like this occasion to show the publication's continuing work too. That includes contributors who report local events and people who check names and dates. It also includes the delivery volunteers who bring each issue to readers. The finished issue carries an editor's name, but it rests on that recurring effort. That is what I hope we recognize tonight.
 
 **Why this change may help:** The speaker accepts the relevant credit, then changes the closing focus to an identifiable shared effort. The final sentence stays there. It does not convert recognition into a request for unpaid expansion or deny the editor's real role.
 
@@ -2341,7 +2403,7 @@ The closing changes who and what the speech emphasizes. That change in wording d
 
 **Search matches:** 2 videos. No one has checked every match.
 
-[Source analysis](full-context-address-68.md) — Caption numbers 8–20: the speaker's account of power; 80–83: the inclusive table callback; 84–86: recognition redirected to the organization and shared power. Caption positions are not verified media times or audience-response evidence.
+[Source analysis](full-context-address-68.md) — Caption numbers 8–20: the speaker's account of power. Captions 80–83: the inclusive table callback. Captions 84–86: recognition redirected to the organization and shared power. Caption positions are not verified media times or audience-response evidence.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:38](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=38s), [6:57](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=417s), [7:15](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=435s).
 
@@ -2352,7 +2414,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **When it may help:** An acknowledgment calls everyone amazing but gives the audience no account of what anyone did. The people doing less visible work may disappear behind the overall success.
 
-**How to try it:** Replace a general thank-you with a sentence naming what the person did: checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.
+**How to try it:** Replace a general thank-you with a sentence that names what the person did. For example, they checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.
 
 **Source example — Aishwarya Rai Bachchan: recognition expands into named kinds of work**
 
@@ -2366,7 +2428,7 @@ Naming different kinds of work makes the acknowledgment more specific. The pract
 
 **Before:** Thank you to our incredible volunteers. None of this would have been possible without you.
 
-**After:** In this invented opening, the installation volunteers checked each label against the object list, the welcome team rehearsed the visitor route, and the records group tracked the loans and return dates. Those jobs made the exhibition ready to open and made its responsibilities visible. We will thank the named contributors in the program using the details they have approved.
+**After:** In this invented opening, the installation volunteers checked each label against the object list. The welcome team rehearsed the visitor route. The records group tracked the loans and return dates. Those jobs made the exhibition ready to open and made its responsibilities visible. We will thank the named contributors in the program using the details they have approved.
 
 **Why this change may help:** The acknowledgment describes three distinct contributions and avoids claiming that gratitude proves visitor satisfaction. Approval of names and details prevents public thanks from becoming unwanted disclosure. The phrasing recognizes preparation and recordkeeping alongside the visible installation.
 
@@ -2384,7 +2446,7 @@ Naming different kinds of work makes the acknowledgment more specific. The pract
 
 **Search matches:** 18 videos. No one has checked every match.
 
-[Source analysis](full-context-address-73.md) — Caption numbers 19–29: clinical roles; 30–39: outreach, government partners and donors; 92–96: repeated closing thanks. These are caption positions, not playback times; the reading does not independently verify institutional outcomes.
+[Source analysis](full-context-address-73.md) — Caption numbers 19–29: clinical roles. Captions 30–39: outreach, government partners and donors. Captions 92–96: repeated closing thanks. These are caption positions, not playback times; the reading does not independently verify institutional outcomes.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:15](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=135s), [3:06](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=186s), [9:06](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=546s).
 
@@ -2401,7 +2463,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 Summary of the linked transcript analysis.
 
-In the account attributed to Lucila Takjerad in the local review, her mother wants to join a list connected with refuge in France but cannot write her name. A stranger writes it for her.
+The local review attributes this account to Lucila Takjerad. In it, her mother wants to join a list connected with refuge in France, but cannot write her name. A stranger writes it for her.
 
 The family is said to immigrate months later. The help addresses one specific obstacle; the story does not establish that this act alone caused the move or resolved every later difficulty.
 
@@ -2427,7 +2489,7 @@ The family is said to immigrate months later. The help addresses one specific ob
 
 **Search matches:** 10 videos. No one has checked every match.
 
-[Source analysis](full-context-address-66.md) — Caption numbers 25–50: the list, inability to write a name and the stranger's help; 49–65: migration, loss and retrospective alternatives; 103–125: modest actions and the responsibility to do more. Identity spelling varies in the available material; caption positions are not timestamps.
+[Source analysis](full-context-address-66.md) — Caption numbers 25–50: the list, inability to write a name and the stranger's help. Captions 49–65: migration, loss and retrospective alternatives. Captions 103–125: modest actions and the responsibility to do more. Identity spelling varies in the available material; caption positions are not timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [1:31](https://www.youtube.com/watch?v=4CL9gWgg6l4&t=91s), [3:08](https://www.youtube.com/watch?v=4CL9gWgg6l4&t=188s), [6:19](https://www.youtube.com/watch?v=4CL9gWgg6l4&t=379s).
 
@@ -2462,7 +2524,7 @@ The account puts a possible contribution beside a real knowledge limit. Being ab
 2. For a specialist speaking outside their field, distinguish transferable experience from subject expertise. A respected credential does not settle every adjacent question.
 3. For a public advocate, provide access to the people doing and experiencing the work. Avoid making their entire role the confirmation of your account.
 
-**Try it:** Complete four statements: my role gives me access to; I can use it to; I am not qualified or authorized to decide; the appropriate next person or process is. Build an introduction that includes all four without becoming a recital of disclaimers.
+**Try it:** Complete four statements. The first starts “My role gives me access to”. The second starts “I can use it to”. The third starts “I am not qualified or authorized to decide”. The fourth starts “The right next person or process is”. Build an introduction that includes all four without becoming a recital of disclaimers.
 
 **Check:** Is the contribution concrete? Does the platform serve the task rather than become the task? Are expertise and authority boundaries clear, with a useful route for questions beyond them?
 
@@ -2470,7 +2532,7 @@ The account puts a possible contribution beside a real knowledge limit. Being ab
 
 **Search matches:** 14 videos. No one has checked every match.
 
-[Source analysis](full-context-address-68.md) — Caption numbers 8–20: power through a voice; 34–51: reported viewer feedback and entry into philanthropy; 56–70: the child's question and lack of an answer. These are transcript positions, not playback times; no clinical benefit is established.
+[Source analysis](full-context-address-68.md) — Caption numbers 8–20: power through a voice. Captions 34–51: reported viewer feedback and entry into philanthropy. Captions 56–70: the child's question and lack of an answer. These are transcript positions, not playback times; no clinical benefit is established.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:38](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=38s), [3:04](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=184s), [4:53](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=293s).
 
@@ -2507,7 +2569,7 @@ His story includes both a personal choice and permission from someone else. The 
 2. For a leadership presentation, examine permission and consequences as well as invitations to speak. An open microphone alone does not establish that disagreement is safe or consequential.
 3. For a personal introduction, share only the identity details relevant to your contribution and comfortable for you to disclose. The audience does not require access to your whole private life.
 
-**Try it:** Write four lines: what someone was expected to do, why that was difficult for them, what help or change became available and what remains difficult. Use those facts to tell the story without relying on the phrase ‘be yourself.’
+**Try it:** Write four lines. Say what someone was expected to do, and why that was difficult for them. Then say what help or change became available, and what remains difficult. Use those facts to tell the story without relying on the phrase ‘be yourself.’
 
 **Check:** Does the story name a specific expectation and the person's choices? Can readers see what support changed? Have you blamed someone for conditions outside their control or treated sharing private details as proof that they belong?
 
@@ -2515,7 +2577,7 @@ His story includes both a personal choice and permission from someone else. The 
 
 **Search matches:** 141 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-24.md) — Caption numbers 269–305: name and performance instructions; 306–341: request for microphone time and granted permission; 362–410: renewed identity difficulty in another setting. Caption positions are not verified playback times or independent outcome evidence.
+[Source analysis](full-context-interview-24.md) — Caption numbers 269–305: name and performance instructions. Captions 306–341: request for microphone time and granted permission. Captions 362–410: renewed identity difficulty in another setting. Caption positions are not verified playback times or independent outcome evidence.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [13:55](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=835s), [16:03](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=963s), [20:08](https://www.youtube.com/watch?v=KLe7Rxkrj94&t=1208s).
 
@@ -2558,7 +2620,7 @@ The story asks how the use of an ability affects another person. It does not sho
 
 **Search matches:** 123 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 17–45: the calculation, unexpected hurt and kindness/cleverness distinction; 46–51: the broader interpretation; 99–112: later moral alternatives. These are transcript positions rather than playback times.
+[Source analysis](full-context-address-72.md) — Caption numbers 17–45: the calculation, unexpected hurt and kindness/cleverness distinction. Captions 46–51: the broader interpretation. Captions 99–112: later moral alternatives. These are transcript positions rather than playback times.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:00](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=120s), [4:46](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=286s), [9:24](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=564s).
 
@@ -2567,7 +2629,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** If you joke about a shared habit, include your own part in it. A speaker discussing confusing file names might admit to creating ‘Final Really Final.’ Then return to the naming problem the group needs to solve. Decide whether the joke fits the people and occasion; including yourself does not guarantee that others will find it funny.
 
-**When it may help:** You want a lighter moment before discussing a shared habit, but a joke about the audience can put you above the people you need to work with. The humor may also distract from the actual point.
+**When it may help:** You want a lighter moment before discussing a shared habit. But a joke about the audience can put you above the people you need to work with. The humor may also distract from the actual point.
 
 **How to try it:** Choose a low-stakes behavior you genuinely share. Make the mismatch concrete, keep the joke brief and connect it to the next point. Avoid borrowing a comedian's personal references or treating disclosure of a serious mistake as a punchline. If the observation only works by making another group look foolish, find a different opening.
 
@@ -2593,7 +2655,7 @@ That change is visible in the wording. The transcript does not establish whether
 2. For an unfamiliar audience, explain the setting in ordinary language. A reference that requires institutional history can make belonging feel conditional on already being an insider.
 3. For a sensitive or high-stakes topic, omit the joke if it could trivialize the harm. Warmth can come from clarity, attention and respectful acknowledgment without a comic opening.
 
-**Try it:** Write a one-sentence observation about a harmless habit you share, one sentence that includes your own participation and one sentence connecting it to the actual topic. Remove the first two sentences and check that the presentation still makes sense.
+**Try it:** Write one sentence about a harmless habit you share. Write one sentence that includes your own part in it. Then write one sentence that connects it to the actual topic. Remove the first two sentences and check that the presentation still makes sense.
 
 **Check:** Who is the joke's target? Are the consequences low-stakes for them? Is your participation genuine? Can you proceed naturally if nobody laughs, without explaining why they should have?
 
@@ -2601,7 +2663,7 @@ That change is visible in the wording. The transcript does not establish whether
 
 **Search matches:** 45 videos. No one has checked every match.
 
-[Source analysis](full-context-address-71.md) — Caption numbers 0–26: local references and comic exaggeration; 98–118: literal house names and the return to the speaker's own show titles. These are caption positions; laughter, delivery and audience agreement were not measured.
+[Source analysis](full-context-address-71.md) — Caption numbers 0–26: local references and comic exaggeration. Captions 98–118: literal house names and the return to the speaker's own show titles. These are caption positions; laughter, delivery and audience agreement were not measured.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:12](https://www.youtube.com/watch?v=5mXFlne4JB8&t=12s), [6:32](https://www.youtube.com/watch?v=5mXFlne4JB8&t=392s).
 
@@ -2610,7 +2672,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** Name a limit, exception or mistake right beside a claim about yourself. This keeps the useful experience while correcting an inflated impression. The contrast can be funny, but it should not hide real skill or turn into a joke about a habit everyone shares.
 
-**When it may help:** An introduction needs to show why you are worth hearing, but a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.
+**When it may help:** An introduction needs to show why you are worth hearing. But a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.
 
 **How to try it:** State the experience that qualifies you to address the topic, then remove a specific implication that would go too far. For example, practical experience with one setting does not make you an authority on every setting. Let the limit sharpen the contribution you can make. Do not invent an exaggerated credential merely to manufacture a charming correction.
 
@@ -2687,7 +2749,7 @@ These are stated intentions and personal testimony in the source. The continued 
 
 **Search matches:** 69 videos. No one has checked every match.
 
-[Source analysis](full-context-memorial-01.md) — Caption numbers 199–216: incomplete work distinguished from unfinished personal business; 378–414: organizational intentions; 454–456: return to personal address. These are transcript positions, not verified media times, current leadership facts or evidence of recovery.
+[Source analysis](full-context-memorial-01.md) — Caption numbers 199–216: incomplete work distinguished from unfinished personal business. Captions 378–414: organizational intentions. Captions 454–456: return to personal address. These are transcript positions, not verified media times, current leadership facts or evidence of recovery.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [11:48](https://www.youtube.com/watch?v=NVS_rFhurgg&t=708s), [22:46](https://www.youtube.com/watch?v=NVS_rFhurgg&t=1366s), [27:22](https://www.youtube.com/watch?v=NVS_rFhurgg&t=1642s).
 
@@ -2730,7 +2792,7 @@ The transcript places the passages in that order. Its damaged captions and unche
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-11.md) — Caption numbers 44–59: sorrow and personal tribute; 60–75: music markers and mission narration. This is fictional material with damaged captions and unverified edit continuity, not evidence that grief ends or that a musical transition causes an audience response.
+[Source analysis](full-context-scene-11.md) — Caption numbers 44–59: sorrow and personal tribute. Captions 60–75: music markers and mission narration. This is fictional material with damaged captions and unverified edit continuity, not evidence that grief ends or that a musical transition causes an audience response.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [5:00](https://www.youtube.com/watch?v=fHAOWLhrxhQ&t=300s), [6:07](https://www.youtube.com/watch?v=fHAOWLhrxhQ&t=367s).
 
@@ -2747,7 +2809,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 Summary of the linked transcript analysis.
 
-The Star Trek II excerpt moves from a comparison involving many, few and one to a memorial that acknowledges sorrow and sets aside debate about the deceased's wisdom. A personal tribute follows.
+The Star Trek II excerpt starts with a comparison of many, few and one. It moves to a memorial that admits sorrow and sets aside debate about whether the person who died was wise. A personal tribute follows.
 
 The passage changes from discussing a decision to remembering a person. This fictional dialogue has damaged captions; the tribute does not settle the earlier moral question.
 
@@ -2773,7 +2835,7 @@ The passage changes from discussing a decision to remembering a person. This fic
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-scene-11.md) — Caption numbers 24–33: a many/few/one rationale; 44–54: memorial language and a decision not to debate wisdom; 55–59: personal tribute. This is fictional dialogue with damaged captions and unverified speaker assignments, not an ethical proof or practical instruction.
+[Source analysis](full-context-scene-11.md) — Caption numbers 24–33: a many/few/one rationale. Captions 44–54: memorial language and a decision not to debate wisdom. Captions 55–59: personal tribute. This is fictional dialogue with damaged captions and unverified speaker assignments, not an ethical proof or practical instruction.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [2:22](https://www.youtube.com/watch?v=fHAOWLhrxhQ&t=142s), [5:00](https://www.youtube.com/watch?v=fHAOWLhrxhQ&t=300s), [5:37](https://www.youtube.com/watch?v=fHAOWLhrxhQ&t=337s).
 
@@ -2782,7 +2844,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **Main point:** Decide which part of a personal memory helps with the subject of the talk. After telling it, explain that connection and return to the shared task. Allow yourself to pause or leave out details you do not want to share. A planned sentence can help you find your place; it cannot guarantee how you will feel.
 
-**When it may help:** A personal account carries emotional weight, and you need to continue without pretending the feeling has disappeared or making the audience responsible for restoring your composure.
+**When it may help:** A personal account brings up strong feeling, and you need to continue. Do not pretend the feeling has gone. Do not make the audience responsible for helping you recover.
 
 **How to try it:** Decide how much personal detail the talk needs. Write a simple way back to the subject and keep another version without the sensitive part. You can pause, use notes or change course; you do not need to share something private to prove you are being sincere. Protect other people's privacy as carefully as your own.
 
@@ -2816,7 +2878,7 @@ This is her report of an experience. It does not establish a reliable way to con
 
 **Search matches:** 8 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 317–338: the reported onstage experience and crowd response; 339–357: evolving craft and hopes for listeners. Caption positions are not playback times; no performance or emotional state was independently observed.
+[Source analysis](full-context-interview-27.md) — Caption numbers 317–338: the reported onstage experience and crowd response. Captions 339–357: evolving craft and hopes for listeners. Caption positions are not playback times; no performance or emotional state was independently observed.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [18:18](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1098s), [19:51](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1191s).
 
@@ -2861,7 +2923,7 @@ The transcript shows the invitation. It does not show that graduates acted on it
 
 **Search matches:** 196 videos. No one has checked every match.
 
-[Source analysis](full-context-address-71.md) — Caption numbers 253–261: permission to revise plans with a planning qualification; 264–274: the recurring personal question turned toward graduates. These are caption positions, not playback times or verified audience response.
+[Source analysis](full-context-address-71.md) — Caption numbers 253–261: permission to revise plans with a planning qualification. Captions 264–274: the recurring personal question turned toward graduates. These are caption positions, not playback times or verified audience response.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [15:41](https://www.youtube.com/watch?v=5mXFlne4JB8&t=941s), [16:20](https://www.youtube.com/watch?v=5mXFlne4JB8&t=980s).
 
@@ -2900,11 +2962,11 @@ The story gives hope a visible action and depends on other people taking part. I
 
 **Check:** Is the next step clear and feasible? Does hope remain distinct from prediction? Are support and uncertainty visible, and can the action be useful without promising a transformed future?
 
-**Limit:** Example of what can go wrong: an organizer promises that a single event will restore community trust, then interprets modest attendance as a lack of commitment. The claim outruns the action and blames participants for an unrealistic promise. Another failure supplies an inspiring future with no identifiable first step.
+**Limit:** Example of what can go wrong: an organizer promises that a single event will restore community trust. The organizer then reads modest attendance as a lack of commitment. The claim outruns the action and blames participants for an unrealistic promise. Another failure supplies an inspiring future with no identifiable first step.
 
 **Search matches:** 189 videos. No one has checked every match.
 
-[Source analysis](full-context-address-67.md) — Caption numbers 220–250: one singer becomes a group; 260–276: difficulty, recalled lessons and a future-facing close. These positions are not playback times; the training conditions and audience effects were not independently verified.
+[Source analysis](full-context-address-67.md) — Caption numbers 220–250: one singer becomes a group. Captions 260–276: difficulty, recalled lessons and a future-facing close. These positions are not playback times; the training conditions and audience effects were not independently verified.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [15:48](https://www.youtube.com/watch?v=lJP4b36pTuw&t=948s), [18:42](https://www.youtube.com/watch?v=lJP4b36pTuw&t=1122s).
 
@@ -2943,11 +3005,11 @@ The questions move from having an ability to deciding what to do with it. The pa
 
 **Check:** Is the choice genuinely available? Who controls it? Are relevant alternatives missing? Does your account assign responsibility without pretending that circumstances and outcomes are fully under individual control?
 
-**Limit:** Example of what can go wrong: a speaker tells overextended volunteers that they can choose excellence or choose excuses, while leaving out the lack of time and resources. This turns a workload problem into a judgment about character. Another failure praises people for taking initiative but withholds the permission they need to act.
+**Limit:** Example of what can go wrong: a speaker tells overworked volunteers that they can choose excellence or choose excuses. The speaker leaves out their lack of time and resources. This turns a workload problem into a judgment about character. Another failure praises people for taking initiative but withholds the permission they need to act.
 
 **Search matches:** 154 videos. No one has checked every match.
 
-[Source analysis](full-context-address-72.md) — Caption numbers 46–68: gifts, choices and possibilities; 99–112: paired alternatives; 113–119: imagined later reflection. Caption positions are not verified playback times, and this is not a tested list of moral types.
+[Source analysis](full-context-address-72.md) — Caption numbers 46–68: gifts, choices and possibilities. Captions 99–112: paired alternatives. Captions 113–119: imagined later reflection. Caption positions are not verified playback times, and this is not a tested list of moral types.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [4:46](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=286s), [9:24](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=564s), [11:03](https://www.youtube.com/watch?v=2u2Sd9MeFUc&t=663s).
 
@@ -2990,7 +3052,7 @@ The exchange keeps the performer's preference and audience response as different
 
 **Search matches:** 153 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 431–454: enjoyment of making a video; 484–507: preferred performances followed by a question about crowd response. Caption positions are not verified timing; no audience measurement was conducted in this reading.
+[Source analysis](full-context-interview-27.md) — Caption numbers 431–454: enjoyment of making a video. Captions 484–507: preferred performances followed by a question about crowd response. Caption positions are not verified timing; no audience measurement was conducted in this reading.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [25:20](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1520s), [28:29](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1709s).
 
@@ -3001,7 +3063,7 @@ Video links use the saved start time for each cited caption range; the recording
 
 **When it may help:** A celebration turns a useful count into a finish line. After congratulating the team, you still need to explain what the number leaves unfinished without making the achievement seem meaningless.
 
-**How to try it:** When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. If the original milestone was genuinely the agreed endpoint, do not quietly convert celebration into an unapproved extension of people's commitments; present new work as a new decision.
+**How to try it:** When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. The original milestone may really have been the agreed endpoint. If so, do not quietly turn a celebration into a longer commitment that people never approved. Present new work as a new decision.
 
 **Source example — Aishwarya Rai Bachchan: surgery totals return as motivation rather than a cap**
 
@@ -3033,7 +3095,7 @@ The speech keeps the achievement while pointing to unfinished work. Its procedur
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-address-73.md) — Caption numbers 0–10: the reported milestone and wordplay; 84–87: the figures as motivation; 88–91: rejection of a cap on future work. Caption numbers are not playback times; the totals and medical outcomes are not independently verified here.
+[Source analysis](full-context-address-73.md) — Caption numbers 0–10: the reported milestone and wordplay. Captions 84–87: the figures as motivation. Captions 88–91: rejection of a cap on future work. Caption numbers are not playback times; the totals and medical outcomes are not independently verified here.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [0:12](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=12s), [8:23](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=503s), [8:47](https://www.youtube.com/watch?v=kTw_KyXcHIc&t=527s).
 
@@ -3076,7 +3138,7 @@ The selected questions do not necessarily represent all fans, and a possible rew
 
 **Search matches:** 6 videos. No one has checked every match.
 
-[Source analysis](full-context-interview-27.md) — Caption numbers 80–99: many submitted questions and few selected; 358–389: costumes within a possible meet-and-greet selection setting. Caption positions are not timestamps; no representative audience survey was inspected.
+[Source analysis](full-context-interview-27.md) — Caption numbers 80–99: many submitted questions and few selected. Captions 358–389: costumes within a possible meet-and-greet selection setting. Caption positions are not timestamps; no representative audience survey was inspected.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [4:22](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=262s), [21:06](https://www.youtube.com/watch?v=l2ojUrbq8EM&t=1266s).
 
@@ -3119,7 +3181,7 @@ The passage separates a possible use from a requirement. The composite source al
 
 **Search matches:** 1 videos. No one has checked every match.
 
-[Source analysis](full-context-historical-01.md) — Caption numbers 468–499: symbolic practices and aids to attention; 500–534: stages, the garment comparison and supports not required for everyone. The upload is a composite, and these are caption positions, not verified original delivery or timestamps.
+[Source analysis](full-context-historical-01.md) — Caption numbers 468–499: symbolic practices and aids to attention. Captions 500–534: stages, the garment comparison and supports not required for everyone. The upload is a composite, and these are caption positions, not verified original delivery or timestamps.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [20:38](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=1238s), [22:07](https://www.youtube.com/watch?v=vPDQOB7pRRM&t=1327s).
 
@@ -3154,7 +3216,7 @@ She also describes later participation as both rewarding and difficult. This exa
 2. For a volunteer role, distinguish an observation visit from training and responsibility. Participants should know when expectations change.
 3. For a professional network, offer a useful first interaction without demanding personal disclosure, a public introduction or an immediate reciprocal favor.
 
-**Try it:** Write an invitation stating what to do first, how long it takes, what preparation is needed, another way to take part and any later commitment. Ask which requirement could still keep someone from joining and what you could change.
+**Try it:** Write an invitation that says what to do first, how long it takes and what preparation is needed. Add another way to take part, and any later commitment. Ask which requirement could still keep someone from joining and what you could change.
 
 **Check:** Can a newcomer understand the first step? Is the commitment honestly limited? Are hidden costs visible, and can someone decline further involvement without being misrepresented?
 
@@ -3162,7 +3224,7 @@ She also describes later participation as both rewarding and difficult. This exa
 
 **Search matches:** 12 videos. No one has checked every match.
 
-[Source analysis](full-context-address-68.md) — Caption numbers 41–51: the Marlo Thomas invitation and gala experience; 52–55: later participation described as both rewarding and difficult. These are caption positions, not playback times; the account does not show that everyone could take part.
+[Source analysis](full-context-address-68.md) — Caption numbers 41–51: the Marlo Thomas invitation and gala experience. Captions 52–55: later participation described as both rewarding and difficult. These are caption positions, not playback times; the account does not show that everyone could take part.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [3:37](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=217s), [4:30](https://www.youtube.com/watch?v=dKe3WbGR7Xs&t=270s).
 
@@ -3205,16 +3267,16 @@ Reading those passages together keeps support alongside individual effort. The t
 
 **Search matches:** 12 videos. No one has checked every match.
 
-[Source analysis](full-context-address-67.md) — Caption numbers 83–97: coordinated paddling and help; 139–161: fatigue and a claimed training benefit; 200–219: darkness during a diving task and composure. These are caption positions, not practical training instructions or verified safety findings.
+[Source analysis](full-context-address-67.md) — Caption numbers 83–97: coordinated paddling and help. Captions 139–161: fatigue and a claimed training benefit. Captions 200–219: darkness during a diving task and composure. These are caption positions, not practical training instructions or verified safety findings.
 
 Video links use the saved start time for each cited caption range; the recording was not checked here: [6:24](https://www.youtube.com/watch?v=lJP4b36pTuw&t=384s), [10:16](https://www.youtube.com/watch?v=lJP4b36pTuw&t=616s), [14:13](https://www.youtube.com/watch?v=lJP4b36pTuw&t=853s).
 
 <a id="pattern-despair_to_hope"></a>
 #### Name what is hard and what can still be done
 
-**Main point:** After describing a difficulty, give a concrete reason that the situation may allow more than it first seemed: help is available, an option remains or a condition has changed. Explain what this new information leaves unresolved. Offer the audience a reason to reconsider without telling them how they should feel.
+**Main point:** After describing a difficulty, give a concrete reason that more may be possible than it first seemed. For example, help is available, an option remains or a condition has changed. Explain what this new information leaves unresolved. Offer the audience a reason to reconsider without telling them how they should feel.
 
-**When it may help:** A description of helplessness leaves no room for a person's choices, but a sudden optimistic ending can erase the seriousness of what came before. The audience is asked to feel differently before being given a reason to reconsider.
+**When it may help:** A description of helplessness leaves no room for a person's choices. But a sudden hopeful ending can make what came before seem less serious. The audience is asked to feel differently before being given a reason to reconsider.
 
 **How to try it:** State what is difficult without exaggerating it for dramatic effect. Offer a concrete reason the initial interpretation may be incomplete: available help, a remaining option or a changed constraint. Preserve what that reason does not solve. If you have no basis for reassurance, honest acknowledgment may be more appropriate than manufacturing a hopeful turn.
 
@@ -3292,7 +3354,7 @@ The opening credits the volunteers and gives the committee the request at once. 
 
 The imagined street scene helps the audience picture why missing details matter. It is clearly made up; it does not claim that a real visitor reacted this way. The number that follows gives a separate fact about the records. The example explains the problem; the count shows its size in this invented case.
 
-The plan is limited: show a cleared set of photographs, collect possible details, mark what is uncertain and review the notes. A meeting cannot turn a memory into verified history. The speaker also answers the concern about staff time by making the proposal smaller and allowing it to be postponed if no one can do the work.
+The plan is limited: show a cleared set of photographs, collect possible details, mark what is uncertain and review the notes. A meeting cannot turn a memory into verified history. The speaker also answers the concern about staff time. The proposal becomes smaller, and it can be postponed if no one can do the work.
 
 The ending repeats the difference between scanning and adding context, then asks the committee to approve one session. It does not add a new claim at the last moment. Several speaking choices support the same request, but the presentation does not name those techniques.
 
@@ -3356,13 +3418,13 @@ That may suit a willing one-to-one conversation. In a presentation or work meeti
 
 Made-up practice example. Before: ‘Go around the room and tell us a family memory that shows why this archive matters.’ Some people may have a story they want to share. Others may be new to the area, prefer privacy or simply want to discuss the plan.
 
-After: ‘What would you need to know before helping at the workshop: what the task involves, how much time it takes or how we handle uncertain answers? You can answer now, send a question afterward or pass.’
+After: ‘What would you need to know before helping at the workshop? What the task involves, how much time it takes or how we handle uncertain answers? You can answer now, send a question afterward or pass.’
 
 The new question invites a useful response without asking for a personal history. The alternatives give people something specific to consider while leaving room for another concern. For your own meeting, ask about the decision or task first; leave personal stories to people who choose to offer them.
 
 ### Repairing an awkward moment: be direct, but check safety
 
-In a video about awkward interviews, Charisma on Command suggests reading an unclear comment generously in one example, naming discomfort in another, and asking a direct question about whether the interviewer should continue a topic. [Watch ‘What to Say When a Conversation Gets Awkward’ around 1:38–2:07 and 2:48–2:52](https://www.youtube.com/watch?v=_2tXNCxg8hs&t=98s).
+In a video about awkward interviews, Charisma on Command suggests three moves. In one example, read an unclear comment generously. In another, name the discomfort. Or ask a direct question about whether the interviewer should continue a topic. [Watch ‘What to Say When a Conversation Gets Awkward’ around 1:38–2:07 and 2:48–2:52](https://www.youtube.com/watch?v=_2tXNCxg8hs&t=98s).
 
 The useful choice is to address the moment instead of answering with another dig. But ‘assume good intent’ is not safe advice for every situation. If someone is threatening, harassing or using their power against you, protect yourself and set a clear limit; you do not owe them a friendly interpretation.
 
@@ -3376,7 +3438,7 @@ The question helps identify the concern; the reply then admits a missing part of
 
 A Charisma on Command video about respect contrasts trying to prove one's worth with a calmer example. The presenter makes this point while discussing fictional characters, not a measured study of real audiences. [Watch ‘Trying to Get Respect Doesn’t Work, This Does’ around 8:25–9:04](https://www.youtube.com/watch?v=Tg_yavuXU6g&t=505s).
 
-For a presentation, a useful adaptation is to replace claims such as ‘I’m the expert’ with the facts listeners need: what you did, what changed, what remains uncertain and who contributed. This is a drafting suggestion—not a proven way to earn respect.
+For a presentation, replace claims such as ‘I’m the expert’ with the facts listeners need. Say what you did, what changed, what remains uncertain and who contributed. This is a drafting suggestion—not a proven way to earn respect.
 
 Made-up practice example. Before: ‘As the person who understands this collection best, I can tell you the workshop will succeed.’ The speaker asks the committee to accept a prediction because of their position.
 
@@ -3402,7 +3464,9 @@ Both ask the speaker to keep a clear route while allowing the wording to change.
 
 Companion chapter: [01. Know the route, not every sentence](companion/speaking-practice.html#chapter-01)
 
-Related patterns: Tell listeners where the talk is going, then follow that plan
+Related patterns:
+
+- Tell listeners where the talk is going, then follow that plan
 
 ### 02. Let the pause do its job — Not covered here
 
@@ -3418,7 +3482,11 @@ Both focus on answering what is known, correcting a mistaken assumption and nami
 
 Companion chapter: [03. Give the answer you can stand behind](companion/speaking-practice.html#chapter-03)
 
-Related patterns: Answer the decision behind the question, State your point and its limits, Correct the assumption before supplying the detail
+Related patterns:
+
+- Answer the decision behind the question
+- State your point and its limits
+- Correct the assumption before supplying the detail
 
 ### 04. Give the room somewhere to go — Close fit
 
@@ -3426,7 +3494,10 @@ Both help listeners understand the purpose of a talk before they hear its detail
 
 Companion chapter: [04. Give the room somewhere to go](companion/speaking-practice.html#chapter-04)
 
-Related patterns: Tell listeners where the talk is going, then follow that plan, Tell listeners what to pay attention to
+Related patterns:
+
+- Tell listeners where the talk is going, then follow that plan
+- Tell listeners what to pay attention to
 
 ### 05. Prepare for a listener, not an empty page — Related, but different
 
@@ -3434,7 +3505,11 @@ The companion idea starts before drafting; these patterns describe choices made 
 
 Companion chapter: [05. Prepare for a listener, not an empty page](companion/speaking-practice.html#chapter-05)
 
-Related patterns: Name who you are addressing when the request changes, Return the question to the people who can act on it, Tell listeners what to pay attention to
+Related patterns:
+
+- Name who you are addressing when the request changes
+- Return the question to the people who can act on it
+- Tell listeners what to pay attention to
 
 ### 06. Give the short answer a complete job — Related, but different
 
@@ -3442,7 +3517,11 @@ Both make the main point easier to follow, but the 55 patterns do not directly t
 
 Companion chapter: [06. Give the short answer a complete job](companion/speaking-practice.html#chapter-06)
 
-Related patterns: Tell listeners where the talk is going, then follow that plan, Define key words with a clear example, Translate the description into what it means for the listener
+Related patterns:
+
+- Tell listeners where the talk is going, then follow that plan
+- Define key words with a clear example
+- Translate the description into what it means for the listener
 
 ### 07. Make your contribution clear — Close fit
 
@@ -3450,7 +3529,11 @@ Both replace a vague claim about the speaker with specific work, people and limi
 
 Companion chapter: [07. Make your contribution clear](companion/speaking-practice.html#chapter-07)
 
-Related patterns: Thank people by naming what they did, Explain who helped produce the result, Say what your role lets you do—and what it does not
+Related patterns:
+
+- Thank people by naming what they did
+- Explain who helped produce the result
+- Say what your role lets you do—and what it does not
 
 ### 08. Follow the person, not your list of questions — Related, but different
 
@@ -3458,7 +3541,10 @@ Both make room for another person, but a live follow-up depends on what that per
 
 Companion chapter: [08. Follow the person, not your list of questions](companion/speaking-practice.html#chapter-08)
 
-Related patterns: Return the question to the people who can act on it, Invite learners to correct what you think you know
+Related patterns:
+
+- Return the question to the people who can act on it
+- Invite learners to correct what you think you know
 
 ### 09. Repair the exchange, not your image — Close fit
 
@@ -3466,7 +3552,11 @@ Both address what was misunderstood or uncomfortable instead of protecting the s
 
 Companion chapter: [09. Repair the exchange, not your image](companion/speaking-practice.html#chapter-09)
 
-Related patterns: Correct the exact claim that went too far, Answer the decision behind the question, Explain the question before answering it
+Related patterns:
+
+- Correct the exact claim that went too far
+- Answer the decision behind the question
+- Explain the question before answering it
 
 ### 10. Let the voice reveal the meaning — Not covered here
 
@@ -3482,7 +3572,11 @@ Both treat humor as a choice about what the room notices, not just as a line tha
 
 Companion chapter: [11. Make room for a shared smile](companion/speaking-practice.html#chapter-11)
 
-Related patterns: Use brief humor, then return to the point, Show your experience without claiming to be always right, Say what you expected before describing what happened
+Related patterns:
+
+- Use brief humor, then return to the point
+- Show your experience without claiming to be always right
+- Say what you expected before describing what happened
 
 ### 12. Answer the challenge without auditioning for respect — Close fit
 
@@ -3490,7 +3584,11 @@ Both separate the useful issue in a challenge from the status or blame attached 
 
 Companion chapter: [12. Answer the challenge without auditioning for respect](companion/speaking-practice.html#chapter-12)
 
-Related patterns: State the strongest objection fairly, then answer it, Answer the decision behind the question, State your point and its limits
+Related patterns:
+
+- State the strongest objection fairly, then answer it
+- Answer the decision behind the question
+- State your point and its limits
 
 ### 13. Put the difficult part on the table — Close fit
 
@@ -3498,7 +3596,11 @@ Both name the strongest reason a proposal may fail and keep that reason beside t
 
 Companion chapter: [13. Put the difficult part on the table](companion/speaking-practice.html#chapter-13)
 
-Related patterns: State the strongest objection fairly, then answer it, Keep the cost and stopping condition beside the invitation, Show where the explanation stops short of proof
+Related patterns:
+
+- State the strongest objection fairly, then answer it
+- Keep the cost and stopping condition beside the invitation
+- Show where the explanation stops short of proof
 
 ### 14. Build the explanation one useful layer at a time — Close fit
 
@@ -3506,7 +3608,11 @@ Both move from naming an idea to explaining how it works and why the steps matte
 
 Companion chapter: [14. Build the explanation one useful layer at a time](companion/speaking-practice.html#chapter-14)
 
-Related patterns: Define key words with a clear example, Explain the intermediate steps between action and outcome, Answer the interruption, then continue the explanation
+Related patterns:
+
+- Define key words with a clear example
+- Explain the intermediate steps between action and outcome
+- Answer the interruption, then continue the explanation
 
 ### 15. Rehearse the return, not only the run-through — Related, but different
 
@@ -3514,7 +3620,11 @@ The patterns can help with an interruption, but they do not test whether rehears
 
 Companion chapter: [15. Rehearse the return, not only the run-through](companion/speaking-practice.html#chapter-15)
 
-Related patterns: Correct the exact claim that went too far, Answer the interruption, then continue the explanation, Answer the decision behind the question
+Related patterns:
+
+- Correct the exact claim that went too far
+- Answer the interruption, then continue the explanation
+- Answer the decision behind the question
 
 ### 16. Show why this belongs in their day — Close fit
 
@@ -3522,7 +3632,11 @@ Both connect a subject to what this audience needs to understand or decide.
 
 Companion chapter: [16. Show why this belongs in their day](companion/speaking-practice.html#chapter-16)
 
-Related patterns: Tell listeners where the talk is going, then follow that plan, Tell listeners what to pay attention to, Name who you are addressing when the request changes
+Related patterns:
+
+- Tell listeners where the talk is going, then follow that plan
+- Tell listeners what to pay attention to
+- Name who you are addressing when the request changes
 
 ### 17. Let the surprise finish the sentence — Related, but different
 
@@ -3530,7 +3644,11 @@ Both use a changed expectation, but a comic turn also depends on timing and the 
 
 Companion chapter: [17. Let the surprise finish the sentence](companion/speaking-practice.html#chapter-17)
 
-Related patterns: Use brief humor, then return to the point, Say what you expected before describing what happened, Return to an earlier image to add meaning
+Related patterns:
+
+- Use brief humor, then return to the point
+- Say what you expected before describing what happened
+- Return to an earlier image to add meaning
 
 ### 18. Find the moment when something changes — Close fit
 
@@ -3538,7 +3656,11 @@ Both build a story around a change, then explain what that change means.
 
 Companion chapter: [18. Find the moment when something changes](companion/speaking-practice.html#chapter-18)
 
-Related patterns: Use one scene to explain your point, Say what you expected before describing what happened, Explain what the story shows—and what it does not
+Related patterns:
+
+- Use one scene to explain your point
+- Say what you expected before describing what happened
+- Explain what the story shows—and what it does not
 
 ### 19. Have a view, and give it somewhere to go — Related, but different
 
@@ -3546,7 +3668,11 @@ The patterns cover the claim, reasons and response; they do not require every ta
 
 Companion chapter: [19. Have a view, and give it somewhere to go](companion/speaking-practice.html#chapter-19)
 
-Related patterns: Name the standard by which you want the decision judged, State the strongest objection fairly, then answer it, Return the question to the people who can act on it
+Related patterns:
+
+- Name the standard by which you want the decision judged
+- State the strongest objection fairly, then answer it
+- Return the question to the people who can act on it
 
 ### 20. Make it possible to approach you — Related, but different
 
@@ -3554,7 +3680,11 @@ The overlap is about making room for others. Words alone cannot show whether a s
 
 Companion chapter: [20. Make it possible to approach you](companion/speaking-practice.html#chapter-20)
 
-Related patterns: Return the question to the people who can act on it, Invite learners to correct what you think you know, Explain who helped produce the result
+Related patterns:
+
+- Return the question to the people who can act on it
+- Invite learners to correct what you think you know
+- Explain who helped produce the result
 
 ### 21. Give the idea enough time — Not covered here
 
@@ -3570,7 +3700,12 @@ Both make the requested next step specific and keep it within what the audience 
 
 Companion chapter: [22. Ask for the decision this conversation can support](companion/speaking-practice.html#chapter-22)
 
-Related patterns: Return the question to the people who can act on it, Give hope a next action, not a guaranteed ending, Make the first step clear and limited, Explain what this group can do within the larger system
+Related patterns:
+
+- Return the question to the people who can act on it
+- Give hope a next action, not a guaranteed ending
+- Make the first step clear and limited
+- Explain what this group can do within the larger system
 
 ### 23. Make the message clear without replacing your voice — Related, but different
 
@@ -3578,7 +3713,11 @@ The patterns clarify terms and steps; the larger idea of understandable speech a
 
 Companion chapter: [23. Make the message clear without replacing your voice](companion/speaking-practice.html#chapter-23)
 
-Related patterns: Define key words with a clear example, Translate the description into what it means for the listener, Answer the interruption, then continue the explanation
+Related patterns:
+
+- Define key words with a clear example
+- Translate the description into what it means for the listener
+- Answer the interruption, then continue the explanation
 
 ### 24. Turn the late answer into a useful rehearsal — Related, but different
 
@@ -3586,7 +3725,11 @@ Both learn from a missed moment, but one is a later practice method and the othe
 
 Companion chapter: [24. Turn the late answer into a useful rehearsal](companion/speaking-practice.html#chapter-24)
 
-Related patterns: Ask whether the goal itself was wrong, Correct the exact claim that went too far, Name what is unfinished and what you will do next
+Related patterns:
+
+- Ask whether the goal itself was wrong
+- Correct the exact claim that went too far
+- Name what is unfinished and what you will do next
 
 ### 25. Show what you heard before adding what you think — Related, but different
 
@@ -3594,7 +3737,11 @@ Both leave room for another person's meaning; the patterns do not directly measu
 
 Companion chapter: [25. Show what you heard before adding what you think](companion/speaking-practice.html#chapter-25)
 
-Related patterns: Invite learners to correct what you think you know, Name who you are addressing when the request changes, Return the question to the people who can act on it
+Related patterns:
+
+- Invite learners to correct what you think you know
+- Name who you are addressing when the request changes
+- Return the question to the people who can act on it
 
 ### 26. Tell them what kind of conversation this is — Close fit
 
@@ -3602,7 +3749,11 @@ Both tell people what is happening and what kind of response is expected of them
 
 Companion chapter: [26. Tell them what kind of conversation this is](companion/speaking-practice.html#chapter-26)
 
-Related patterns: Name who you are addressing when the request changes, Tell listeners where the talk is going, then follow that plan, Return the question to the people who can act on it
+Related patterns:
+
+- Name who you are addressing when the request changes
+- Tell listeners where the talk is going, then follow that plan
+- Return the question to the people who can act on it
 
 ### 27. Give the unexpected answer a beginning and an end — Related, but different
 
@@ -3610,7 +3761,11 @@ Both give an answer a clear route, but this pattern set does not establish that 
 
 Companion chapter: [27. Give the unexpected answer a beginning and an end](companion/speaking-practice.html#chapter-27)
 
-Related patterns: Answer the decision behind the question, Explain what the story shows—and what it does not, Tell listeners where the talk is going, then follow that plan
+Related patterns:
+
+- Answer the decision behind the question
+- Explain what the story shows—and what it does not
+- Tell listeners where the talk is going, then follow that plan
 
 ## Sources and notes
 

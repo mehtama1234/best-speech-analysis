@@ -26,7 +26,7 @@ LESSONS = {
         "principle": "Build the story around a choice. First show what the person was trying to do. Then show what happened that their first measure of success missed. Only then name the larger idea. The audience can compare the intended result with the consequence. This is one possible reading of the story, not a measured audience effect.",
         "source_title": "Jeff Bezos: cleverness, kindness and a childhood calculation",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 0–25: travel with grandparents and the calculation; 26–43: the unexpected reaction; 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.",
+        "source_passages": "Caption numbers 0–25: travel with grandparents and the calculation. Captions 26–43: the unexpected reaction. Captions 44–51: the kindness/cleverness distinction and gifts/choices approach. These are caption positions, not seconds.",
         "source_reading": [
             "The setup makes the child's working definition of success understandable. He likes calculating. While travelling with his grandparents, he uses a remembered smoking advertisement to estimate years of life lost. He expects admiration for his arithmetic. The precision belongs to the anecdote; it is not a reliable medical estimate.",
             "The grandmother cries. That response interrupts the expected reward and creates the story's central question: what has the clever child failed to notice? The speaker then describes uncertainty about how his grandfather will respond. Delaying the explanation gives the reaction a place in the reasoning.",
@@ -38,7 +38,7 @@ LESSONS = {
         "after": "In this hypothetical case, we closed a support ticket in four minutes. The dashboard called it fast. The customer wrote back because the answer explained the setting but never told her what to click. We had optimized the reply, not the resolution. For next week's pilot, let's track whether the customer can take the next step as well as how quickly we respond.",
         "worked_explanation": "The four-minute ticket gives one measure of success. The return message shows what that measure missed. The last sentence proposes a small test. The story does not claim to describe every ticket or prove that the proposed measure will work.",
         "variations": [
-            "For an executive audience, compress the setup and spend the saved time on the decision and its cost: what should change, who owns it, and how you will check the result.",
+            "For an executive audience, shorten the setup and spend the saved time on the decision and its cost. Say what should change, who owns it, and how you will check the result.",
             "For new team members, explain the original measure before introducing its blind spot. They may not share the assumptions that made the first action seem sensible.",
             "For a sensitive or private event, use a clearly labeled hypothetical case or obtain permission. The lesson depends on the judgment, not on exposing an identifiable person."
         ],
@@ -52,7 +52,7 @@ LESSONS = {
         "principle": "Explain what the earlier plan was meant to achieve, what you learned and what you changed. Say which parts of the plan still make sense. These details let listeners compare the old and new decisions and judge your reasons. Announcing a dramatic change without explaining it leaves them guessing.",
         "source_title": "Mindy Kaling: the completed college checklist and the changed adult timetable",
         "source_writeup": "writeups/full-context-address-71.md",
-        "source_passages": "Caption numbers 219–231: completed college checklist and delayed interpretation; 232–252: adult timetable and the parenthood account; 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.",
+        "source_passages": "Caption numbers 219–231: completed college checklist and delayed interpretation. Captions 232–252: adult timetable and the parenthood account. Captions 253–261: permission to revise, with a concession that plans can motivate. Caption positions are not playback timestamps.",
         "source_reading": [
             "Kaling first describes a college checklist that she completed. This is more precise than a generic story about plans failing: the opening establishes that structured ambition once served her. She asks the audience to keep listening before treating the list as boasting.",
             "The adult checklist then has a different outcome. Its ages and schedules matter. The contrast is not simply between doing something and never doing it; it includes doing it outside the order she once expected. The account of parenthood introduces a feared absence of the conventional support scene and then names support from family and friends.",
@@ -81,7 +81,7 @@ LESSONS.update({
         "principle": "Check whether the question gives you enough room to answer accurately. If someone asks whether A or B comes first, the process may start with something else. Say what the question leaves out, explain the actual order and give an example. Then return to what the person wanted to know. Changing the question is useful only if it helps you answer their concern.",
         "source_title": "Taylor Swift: an idea or feeling before the music-versus-lyrics choice",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response; 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.",
+        "source_passages": "Caption numbers 100–120: music-versus-lyrics question and the idea/feeling response. Captions 193–212: a later account distinguishes initial inspiration from extended development. These are caption positions, not playback times.",
         "source_reading": [
             "The interviewer asks whether music or lyrics comes first. The offered alternatives are recognizable components of a song. Swift instead describes starting with an idea or feeling. This keeps the topic—how composition begins—while changing the categories used to explain it.",
             "She follows with an autobiographical composition example and an account of metaphor connecting an experience to something different. The example gives the revised explanation a particular case. We can inspect the structure without reproducing song lyrics or treating one artist's process as a rule for every songwriter.",
@@ -95,9 +95,9 @@ LESSONS.update({
         "variations": [
             "For a time-limited Q&A, use one distinction and one answer. A long explanation of why the question is imperfect can consume the time needed to address it.",
             "For an expert audience, state exactly which assumption you are changing. They may agree with the original framing for reasons you have not considered.",
-            "For a beginner, use a concrete case before naming the abstraction. 'Finding the report and knowing it is current are different tasks' is easier to examine than a slogan about strategy."
+            "For a beginner, use a concrete case before naming the abstraction. For example, 'Finding the report and knowing it is current are different tasks' is easier to check than a slogan about strategy."
         ],
-        "failure_case": "Example of what can go wrong: asked whether a delivery will arrive Friday, a presenter discusses the company's commitment to quality without giving a date or uncertainty. The answer has changed the subject. State the known delivery status first; explain tradeoffs only as they bear on that status.",
+        "failure_case": "Example of what can go wrong: a presenter is asked whether a delivery will arrive Friday. The presenter talks about the company's commitment to quality, without a date or any uncertainty. The answer has changed the subject. State the known delivery status first; explain tradeoffs only as they bear on that status.",
         "exercise": "Write a question you expect to receive and underline what it assumes. Draft one answer using that assumption. Draft a second that names an important detail the question leaves out. Compare the answers: what changes once you include that detail? Finish with your decision or state what you still need to learn.",
         "self_check": "Can the questioner recognize their concern in the first sentence? Does the new distinction change the reasoning? Have you returned to the requested answer, or have you only supplied a more comfortable topic?"
     },
@@ -107,7 +107,7 @@ LESSONS.update({
         "principle": "A claim may apply only at a certain time, to a certain group or in a certain situation. Say where it applies and where it does not. Attach that limit to the part of the claim it changes. A named condition tells the audience more than a general maybe.",
         "source_title": "Aishwarya Rai Bachchan: a commemorative date within ongoing work",
         "source_writeup": "writeups/full-context-address-73.md",
-        "source_passages": "Caption numbers 40–68: family commemoration and the named day; 69–74: the date provides emphasis while every day deserves attention; 84–91: a milestone is revisited without imposing a cap on future work. Positions refer to transcript text, not seconds.",
+        "source_passages": "Caption numbers 40–68: family commemoration and the named day. Captions 69–74: the date provides emphasis while every day deserves attention. Captions 84–91: a milestone is revisited without imposing a cap on future work. Positions refer to transcript text, not seconds.",
         "source_reading": [
             "The speaker connects a named day to her account of honoring her late father. The date marks a time to pay attention and contribute. The speech does not test whether the day changed anyone's behavior.",
             "The next qualification expands the underlying commitment beyond that date. November 20 supplies emphasis while every day deserves to be a day of smiles. A listener who extracted only the named occasion could miss this distinction between a focal moment and continuing responsibility.",
@@ -123,7 +123,7 @@ LESSONS.update({
             "For a technical audience, identify the assumption that would invalidate the conclusion. A specific condition is easier to test than a general appeal to caution.",
             "For a public announcement, repeat the limit where you ask people to act. Someone who only sees the invitation still needs to know what the offer includes."
         ],
-        "failure_case": "Example of what can go wrong: 'This always works, though results may vary.' The qualification does not repair the absolute promise because it never says which results, for whom, or under what conditions. Replace the promise with the strongest claim your evidence supports.",
+        "failure_case": "Example of what can go wrong: 'This always works, though results may vary.' The added caution does not fix the absolute promise. It never says which results, for whom, or under what conditions. Replace the promise with the strongest claim your evidence supports.",
         "exercise": "Take one headline from your draft and write the broadest interpretation a reasonable listener might give it. If that interpretation exceeds your evidence, revise the headline itself. Name one condition that changes the conclusion and one practical consequence of that condition.",
         "self_check": "Does the audience still know your main point after you add the limit? Is the limit close enough to the claim to survive quotation? Does it tell the listener what changes in their decision?"
     },
@@ -133,7 +133,7 @@ LESSONS.update({
         "principle": "Specific thanks can show how people contributed to a result. Name the work, connect it to the result and explain what another person's work made possible. Check that each person is credited accurately. A polished list does not prove who caused the result or whether it worked.",
         "source_title": "Aishwarya Rai Bachchan: widening credit from personal encounters to care, access and funding",
         "source_writeup": "writeups/full-context-address-73.md",
-        "source_passages": "Caption numbers 11–18: personal encounters; 19–29: clinical and related workers; 30–39: outreach, geography, partners and donors; 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.",
+        "source_passages": "Caption numbers 11–18: personal encounters. Captions 19–29: clinical and related workers. Captions 30–39: outreach, geography, partners and donors. Captions 75–83: the speaker's own contribution situated within the larger effort. These are caption numbers rather than playback times.",
         "source_reading": [
             "The address begins its account of significance with reported personal encounters. It then names doctors, nurses, speech therapists, orthodontists and other workers. The transition widens attention from the visible speaker to the people performing different parts of the work.",
             "Outreach personnel, people working in difficult geographies, government partners and donors extend the account. The review reads the sequence as spanning care, access and funding. A summary centered only on the celebrity's involvement would remove that distributed account.",
@@ -162,7 +162,7 @@ LESSONS.update({
         "principle": "State the concern fairly enough that the person raising it would recognize it. Say which part you accept and how it affects your proposal. You may need to answer a factual question, reduce the request or explain why you think a cost is worth accepting. If the cost remains, keep it clear in your recommendation.",
         "source_title": "Jeff Bezos: a respected boss's caution about leaving a good job",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 85–92: the boss's caution and time for reflection; 93–98: the speaker's anticipated-regret reasoning. Caption positions are not playback seconds.",
+        "source_passages": "Caption numbers 85–92: the boss's caution and time for reflection. Captions 93–98: the speaker's anticipated-regret reasoning. Caption positions are not playback seconds.",
         "source_reading": [
             "The boss enters the story as an admired person who listens. His concern is specific: an entrepreneurial idea looks different when pursuing it requires leaving an already good job. The speaker acknowledges the logic. This matters because the account preserves a real opportunity cost instead of inventing an unimaginative opponent.",
             "Reflection separates receiving the objection from deciding. The reported choice is then explained through anticipated regret: the speaker weighs trying and failing against never trying. That changes the standard by which he evaluates the risk; it does not disprove the boss's observation about the attractive job.",
@@ -188,7 +188,7 @@ LESSONS.update({
         "principle": "A useful correction replaces the exact part of a claim that was wrong. Name the mistaken word, give the accurate version and explain whether the change affects the decision. Match the correction to the error: a corrected pronoun needs little explanation; a changed number may require a new conclusion. Correcting an error is a responsibility, not a performance of humility.",
         "source_title": "Taylor Swift: narrowing a pronoun and softening an absolute",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 285–304: a broad they formulation narrowed to him; 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.",
+        "source_passages": "Caption numbers 285–304: a broad they formulation narrowed to him. Captions 621–647: never-linear language softened to very rarely. These references identify transcript positions, not media times.",
         "source_reading": [
             "In the relationship-writing exchange, the movement from a broad pronoun to a singular one changes the number of people the anecdote appears to concern. An analyst who preserves only the first formulation can turn one account into an apparent pattern of repeated incidents. The repaired version must govern the summary.",
             "Later, a discussion of career development includes an absolute about a path never being linear, immediately softened to very rarely. The qualification leaves room for exceptions. It remains personal advice in an interview, not a measured frequency estimate about creative careers.",
@@ -214,7 +214,7 @@ LESSONS.update({
         "principle": "Show the steps between having an idea and finishing the work. Explain how you recorded the idea, developed it, chose what to keep and prepared it for use. At each step, name a decision and what helped you make it. Include any failed attempts or unresolved problems that matter. A reader can then try a specific step instead of being told only to work hard.",
         "source_title": "Taylor Swift: developing ideas over time and recording them while travelling",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 193–212: extended development; 246–284: adapting to locations and imperfect phone recordings; 621–647: revisions, dead ends and obligations. Caption numbers are not timestamps.",
+        "source_passages": "Caption numbers 193–212: extended development. Captions 246–284: adapting to locations and imperfect phone recordings. Captions 621–647: revisions, dead ends and obligations. Caption numbers are not timestamps.",
         "source_reading": [
             "The interview distinguishes an initial idea from a song's longer development. A rapid beginning and years of later work describe different parts of the process. Compressing them into one duration produces either a misleading myth of instant completion or a misleading claim that every idea requires years.",
             "Asked about writing locations, Swift describes adapting to travel rather than requiring a single ideal room. Capturing ideas on a phone is one practical response. The account also retains recordings that later sound like mumbling. Capture creates a trace, but the trace can fail to preserve enough information to develop the idea.",
@@ -243,7 +243,7 @@ LESSONS.update({
         "principle": "Describe the steps: a person tries to take part, meets a specific barrier, gets help suited to that barrier and can move forward. Keep the larger conditions in view. Removing one obstacle may help someone continue, but it does not guarantee the final result or change later decisions controlled by other organizations.",
         "source_title": "Lucila Takjerad, as identified in the local review: a stranger helps a mother enter her name",
         "source_writeup": "writeups/full-context-address-66.md",
-        "source_passages": "Caption numbers 25–50: the list, inability to write a name and the stranger's help; 49–65: migration, loss and retrospective alternatives; 103–125: modest actions and the responsibility to do more. Identity spelling varies in the available material; caption positions are not timestamps.",
+        "source_passages": "Caption numbers 25–50: the list, inability to write a name and the stranger's help. Captions 49–65: migration, loss and retrospective alternatives. Captions 103–125: modest actions and the responsibility to do more. Identity spelling varies in the available material; caption positions are not timestamps.",
         "source_reading": [
             "In the narrated market encounter, the mother wants to join a list associated with refuge in France but cannot write her name. A stranger notices and writes it for her. The help is concrete enough to explain why it matters: it addresses the task at the exact point where she cannot proceed.",
             "The family is said to immigrate months later. The sequence gives the gesture significance, but it does not establish that writing the name alone caused the move or every later opportunity. Eligibility, processing and other institutional conditions remain outside the brief incident. The speaker also retains sadness about people left behind, so opportunity does not erase loss.",
@@ -265,11 +265,11 @@ LESSONS.update({
     },
     "orientation_and_roadmap": {
         "title": "Tell listeners where the talk is going, then follow that plan",
-        "problem": "Your material contains good points, but listeners cannot tell where they are, how the pieces relate or when you have answered the question you announced.",
+        "problem": "Your material contains good points. But listeners cannot tell where they are, how the pieces relate or when you have answered the question you announced.",
         "principle": "Tell listeners which questions or parts you will cover. As you move through the talk, use the same names so they can follow the plan. At the end, show how the parts answer the opening question. Include only sections that help with the audience's task, and promise only what you have time to explain.",
         "source_title": "William McRaven: ten announced lessons, ten story units and a recap",
         "source_writeup": "writeups/full-context-address-67.md",
-        "source_passages": "Caption numbers 44–62: the ten-lesson promise; 63–259: the ten story-and-lesson units; 260–276: the compressed closing return. Caption references are positions, not playback times.",
+        "source_passages": "Caption numbers 44–62: the ten-lesson promise. Captions 63–259: the ten story-and-lesson units. Captions 260–276: the compressed closing return. Caption references are positions, not playback times.",
         "source_reading": [
             "The address explicitly promises ten lessons before delivering them. Bed inspection, coordinated paddling, a smaller crew and later training stories form successive units. A recurring change-the-world cue helps mark the movement from a particular story to its proposed broader lesson.",
             "The concrete objects differ while the larger frame recurs. The close compresses earlier stories into imperatives and returns to the institutional slogan. The structural promise is therefore observable at the beginning, through the sequence and in the ending; it is not just a list placed on an introductory slide and forgotten.",
@@ -295,7 +295,7 @@ LESSONS.update({
         "principle": "Introduce an object, phrase or situation early in the talk, then return to it after you have explained something that changes its meaning. A locked door might first describe a problem and later stand for a choice about who gets access. Make that change clear. Repeating an image can connect two parts of a talk; the claims in those parts still need evidence.",
         "source_title": "Jennifer Aniston: the table moves from exclusion to a place for questions",
         "source_writeup": "writeups/full-context-address-68.md",
-        "source_passages": "Caption numbers 21–30: dismissal from a childhood dinner conversation; 56–70: a child's question and the speaker's limit; 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.",
+        "source_passages": "Caption numbers 21–30: dismissal from a childhood dinner conversation. Captions 56–70: a child's question and the speaker's limit. Captions 80–86: the inclusive table callback and redirected recognition. These are caption numbers, not timestamps.",
         "source_reading": [
             "The table first appears in a childhood account of being dismissed from a conversation for having nothing interesting to contribute. In that setting it represents conditional participation: a child's place in the exchange depends on an adult's judgment of the child's worth.",
             "Later, a child asks what cancer is, and the speaker describes not feeling equipped to answer. The transcript supplies no substantive medical explanation. The episode therefore introduces a question with value even though the adult lacks an answer; it does not portray expertise that the source never demonstrates.",
@@ -311,7 +311,7 @@ LESSONS.update({
             "For a personal address, return to an object that genuinely belongs to the remembered event. Do not manufacture a quotation or add sensory details you cannot substantiate.",
             "For a technical explanation, state where a metaphor stops matching the system. A bridge can suggest connection; it cannot explain permissions, failure states or data ownership by itself."
         ],
-        "failure_case": "Example of what can go wrong: a speaker opens with a locked door and closes by declaring all doors open, while the proposal leaves the admission rules unchanged. The symbolic resolution conceals an unresolved barrier. Another failure is choosing a vivid image that suggests properties the actual system does not have.",
+        "failure_case": "Example of what can go wrong: a speaker opens with a locked door and closes by declaring all doors open. Yet the proposal leaves the admission rules unchanged. The symbolic resolution conceals an unresolved barrier. Another failure is choosing a vivid image that suggests properties the actual system does not have.",
         "exercise": "Write an opening image in two sentences. Under it, write what that image means. Draft a closing return and name exactly what has changed. Identify the paragraph in the middle that earns the change; if none does, revise the argument before polishing the ending.",
         "self_check": "Does the returning image mean something more precise than it did at the start? Is the change supported by the intervening material? Could the image make the audience infer a result or promise you have not established?"
     },
@@ -321,7 +321,7 @@ LESSONS.update({
         "principle": "Show what each person learned from the other. For example, a manager may teach a procedure while a new colleague points out a missing step in its instructions. Explain what changed because of that discovery. The manager may still be responsible for the procedure. Saying that everyone learned from everyone tells us little unless you name the learning.",
         "source_title": "Dwayne Johnson with Oprah: learning from a father, then from daughters",
         "source_writeup": "writeups/full-context-interview-24.md",
-        "source_passages": "Caption numbers 0–44: parenting commitments and a concrete message; 45–66: the father's teaching followed by the daughters' teaching; 429–455: receiving support from an audience. Caption positions do not supply verified timing.",
+        "source_passages": "Caption numbers 0–44: parenting commitments and a concrete message. Captions 45–66: the father's teaching followed by the daughters' teaching. Captions 429–455: receiving support from an audience. Caption positions do not supply verified timing.",
         "source_reading": [
             "The opening discussion makes a parenting commitment concrete through a message that need not receive a reply. The account gives an example of what an absence of conditions could look like. It remains the guest's report, not independent evidence of the daughters' experience or of parenting quality.",
             "The interview then moves from what the father taught the guest to what his daughters taught him. The host's question is part of the structure: the change in direction is elicited in dialogue. A summary that credits the guest alone with every turn would erase the interviewer’s contribution.",
@@ -350,7 +350,7 @@ LESSONS.update({
         "principle": "A total and one person's story answer different questions. A total shows how many cases there are. One example shows how a problem happens. Return to the total to show what that example can—and cannot—tell us. Say when you change from the group to one person. Do not let one vivid story stand in for the total, or imply that everyone has the same experience.",
         "source_title": "Shakira: a large estimate, the difficulty of seeing individuals and an audience's own children",
         "source_writeup": "writeups/full-context-address-65.md",
-        "source_passages": "Caption numbers 19–24: the source-era estimate and country-sized comparison; 25–30: individuals and circumstances of birth; 31–44: shared future concerns and children. These are transcript positions, not playback times.",
+        "source_passages": "Caption numbers 19–24: the source-era estimate and country-sized comparison. Captions 25–30: individuals and circumstances of birth. Captions 31–44: shared future concerns and children. These are transcript positions, not playback times.",
         "source_reading": [
             "The address gives an estimate of 250 million children at risk and compares it with the number of people in a large country. That figure comes from the speech; this lesson does not verify it or present it as current. The speaker uses it to show size before changing perspective.",
             "The speaker says that as the number grows, it becomes harder to see each person. The passage then asks listeners to imagine that the children being discussed could be their own. This invites the audience to picture the people in the total; it does not show that their feelings changed.",
@@ -376,7 +376,7 @@ LESSONS.update({
         "principle": "Ask the group for something it can decide or do. Name the people, funding or permission needed from others, and say who remains responsible for each part. For example, a business may offer space while a public body decides eligibility. Explain how the roles fit together. One story of cooperation does not show that a whole program works.",
         "source_title": "Shakira: business capabilities, government responsibility and a local partnership account",
         "source_writeup": "writeups/full-context-address-65.md",
-        "source_passages": "Caption numbers 45–54: business capabilities and government qualification; 55–73: the local program and reported partnership; 74–76: the action list. Caption numbers are not playback seconds.",
+        "source_passages": "Caption numbers 45–54: business capabilities and government qualification. Captions 55–73: the local program and reported partnership. Captions 74–76: the action list. Caption numbers are not playback seconds.",
         "source_reading": [
             "The question of what listeners can do is answered with capabilities attributed to the business audience: strategy, assets, staff and organizational capacity. The audience is not merely asked to care. It is addressed as a group with resources and particular kinds of work it could undertake.",
             "The suggestion to act where government leaves gaps is qualified immediately: government should be reengaged rather than excused from responsibility. The later school-building account includes government as a strategic partner. Removing those sentences would turn a shared-responsibility argument into a replacement argument the transcript does not support.",
@@ -385,7 +385,7 @@ LESSONS.update({
         "transfer": "List what must happen for the proposal to work. Beside each task, name who can approve it, who will do it and what they need. Use that list to write the request for this audience. If an essential decision belongs to someone outside the room, say who must be consulted before the plan can proceed.",
         "worked_title": "Requesting a cross-team pilot for faster application responses",
         "before": "We all need to take ownership and fix the application experience.",
-        "after": "In this hypothetical organization, the product team can redesign the status page, but it cannot decide eligibility or promise response dates on behalf of the review team. I am asking product to prototype a page that shows the current stage, review operations to define the stage labels and an owner from each team to check the handoff weekly during a pilot. Policy changes remain with the policy group. Today's request is permission to test clearer status information, not a promise of faster decisions.",
+        "after": "In this made-up organization, the product team can redesign the status page. But it cannot decide who is eligible, or promise response dates for the review team. I am asking product to build a trial page that shows the current stage. I am asking review operations to define the stage labels. And I am asking an owner from each team to check the handoff weekly during a pilot. Policy changes remain with the policy group. Today's request is permission to test clearer status information, not a promise of faster decisions.",
         "worked_explanation": "The request assigns work according to authority and distinguishes communication improvements from decision speed. The dependencies remain visible. The speaker has a limited next step to propose without pretending that the audience controls the whole system.",
         "variations": [
             "For a single-team meeting, state the team's contribution and the external decision it depends on. Do not assign another team a deadline without its agreement.",
@@ -405,7 +405,7 @@ LESSONS.update({
         "principle": "Say what a word means in this discussion. Give an example that fits and a similar example that does not. If ‘complete’ means the draft has been reviewed and approved, a draft that has merely been submitted is still unfinished. The definition tells listeners how you are using the word; you still need evidence before saying the work meets it.",
         "source_title": "Jennifer Aniston: defining power through a use of one's voice",
         "source_writeup": "writeups/full-context-address-68.md",
-        "source_passages": "Caption numbers 8–20: power, strength and the use of a voice; 21–30: childhood exclusion; 80–86: participation, questions and shared power. These references are caption positions rather than playback seconds.",
+        "source_passages": "Caption numbers 8–20: power, strength and the use of a voice. Captions 21–30: childhood exclusion. Captions 80–86: participation, questions and shared power. These references are caption positions rather than playback seconds.",
         "source_reading": [
             "The address connects power with using a voice to support and connect people. It also distinguishes feeling strong from thinking of oneself as powerful. That distinction separates an internal description from a proposed relational use: what a person does with the opportunity to speak.",
             "The childhood dinner account supplies a concrete opposing case, in which a child's contribution is dismissed. The later table callback gives participation a more inclusive interpretation. These episodes help explain the speaker's chosen meaning of power; they are not independent proof of every contribution attributed to her platform.",
@@ -414,7 +414,7 @@ LESSONS.update({
         "transfer": "Find a word that listeners must understand to judge your recommendation. Write what it means here, one example that fits and one similar example that does not. Choose a difference someone could check. If the audience already uses a formal definition, state it and explain any more limited meaning you need for this discussion.",
         "worked_title": "Defining ready in a project handoff",
         "before": "We will send the work over when it is ready. Everyone should maintain a high standard of readiness.",
-        "after": "For this invented handoff, ready means the next team can start its review: the draft is attached, unresolved questions are marked and a contact is named. It does not mean the draft is approved for publication. A polished file without its open questions is not ready for this handoff; a rougher file with the necessary review context may be. These standards are our proposed working agreement for the pilot.",
+        "after": "For this invented handoff, ready means the next team can start its review. The draft is attached, unresolved questions are marked and a contact is named. It does not mean the draft is approved for publication. A polished file without its open questions is not ready for this handoff; a rougher file with the necessary review context may be. These standards are our proposed working agreement for the pilot.",
         "worked_explanation": "The definition changes how cases would be classified. It distinguishes readiness for review from readiness to publish and gives a near miss that exposes the difference. Calling the agreement proposed prevents the presenter from implying that everyone has already accepted it.",
         "variations": [
             "For a technical presentation, pair the definition with an input, an output or a test case. Avoid using three equally unfamiliar terms to explain the first.",
@@ -431,7 +431,7 @@ LESSONS.update({
         "principle": "Check whether a word in the question has more than one meaning. State the meaning you are using, then answer the concern. For example, ‘finished’ could mean drafted or approved; those meanings lead to different answers about whether work is ready. Explain the difference openly. Do not quietly change a word's meaning to make a difficult question disappear.",
         "source_title": "The Vivekananda-labeled composite text: a book objection answered through a different account of Vedas",
         "source_writeup": "writeups/full-context-historical-01.md",
-        "source_passages": "Caption numbers 35–51: the organizing question; 52–77: the term redefinition and gravity analogy. The available upload combines historical texts; these positions do not establish one continuous original speech, an original voice or playback timing.",
+        "source_passages": "Caption numbers 35–51: the organizing question. Captions 52–77: the term redefinition and gravity analogy. The available upload combines historical texts; these positions do not establish one continuous original speech, an original voice or playback timing.",
         "source_reading": [
             "The passage in the transcript anticipates an objection about a timeless book. Its response presents Vedas as accumulated spiritual laws rather than treating the objection solely as a question about a physical book's beginning. The change of meaning alters what would count as an answer.",
             "A gravity analogy accompanies the explanation. Within the argument, it helps distinguish the discovery or articulation of a law from the law's proposed existence. That analogy explains the kind of distinction being asserted; it does not verify the theological claim or make it equivalent to an established scientific law.",
@@ -457,7 +457,7 @@ LESSONS.update({
         "principle": "Say exactly which part of the explanation still needs evidence. An example may show what could happen; a description may explain how it could happen. Neither alone shows that it did happen. Name the missing observation: for example, did people who used the revised instructions finish the task? This gives the audience a specific question to investigate.",
         "source_title": "The Vivekananda-labeled composite text: familiar-language recall and the claim about past lives",
         "source_writeup": "writeups/full-context-historical-01.md",
-        "source_passages": "Caption numbers 184–208: the memory objection and familiar-language analogy; 209–256: a separate question whose answer retains an explicit unknown. The source is a composite text with caption damage, not verified original audio; ordinals are not timestamps.",
+        "source_passages": "Caption numbers 184–208: the memory objection and familiar-language analogy. Captions 209–256: a separate question whose answer retains an explicit unknown. The source is a composite text with caption damage, not verified original audio; ordinals are not timestamps.",
         "source_reading": [
             "The memory objection is answered with a comparison involving access to a familiar language. The comparison offers a way to think about something learned but not currently in awareness. That is the explanatory role visible in the argument in the transcript.",
             "The further claim concerns access to past lives. Showing that people can recall a language already learned does not independently establish that different claim. The missing bridge is not merely another vivid example of ordinary memory; it is evidence bearing on the proposed past-life access itself. The local review supplies no such demonstration.",
@@ -483,7 +483,7 @@ LESSONS.update({
         "principle": "Explain what the help is for and who might find it useful. Say whether people must use it or can choose another way. For example, a worksheet may help someone prepare without being required for participation. If you call something optional, make sure declining it does not quietly prevent people from taking part.",
         "source_title": "The Vivekananda-labeled composite text: images as aids, with an explicit noncompulsion qualification",
         "source_writeup": "writeups/full-context-historical-01.md",
-        "source_passages": "Caption numbers 468–499: symbolic practices and aids to attention; 500–534: stages, the garment comparison and supports not required for everyone. The upload is a composite, and these are caption positions, not verified original delivery or timestamps.",
+        "source_passages": "Caption numbers 468–499: symbolic practices and aids to attention. Captions 500–534: stages, the garment comparison and supports not required for everyone. The upload is a composite, and these are caption positions, not verified original delivery or timestamps.",
         "source_reading": [
             "The argument in the transcript defends material images by comparing symbolic practices across traditions and presenting images as aids to attention. The focus is the job the support is said to do, rather than the bare presence of an object.",
             "The following passage uses stages and a one-size-garment contrast, then explicitly states that these supports are not needed or compulsory for everyone. That qualification prevents a defense of one practice from automatically becoming a universal instruction to adopt it.",
@@ -508,11 +508,11 @@ LESSONS.update({
 LESSONS.update({
     "humor_rapport_and_self_undercut": {
         "title": "Use brief humor, then return to the point",
-        "problem": "You want a lighter moment before discussing a shared habit, but a joke about the audience can put you above the people you need to work with. The humor may also distract from the actual point.",
+        "problem": "You want a lighter moment before discussing a shared habit. But a joke about the audience can put you above the people you need to work with. The humor may also distract from the actual point.",
         "principle": "If you joke about a shared habit, include your own part in it. A speaker discussing confusing file names might admit to creating ‘Final Really Final.’ Then return to the naming problem the group needs to solve. Decide whether the joke fits the people and occasion; including yourself does not guarantee that others will find it funny.",
         "source_title": "Mindy Kaling: literal house names and the titles of her own shows",
         "source_writeup": "writeups/full-context-address-71.md",
-        "source_passages": "Caption numbers 0–26: local references and comic exaggeration; 98–118: literal house names and the return to the speaker's own show titles. These are caption positions; laughter, delivery and audience agreement were not measured.",
+        "source_passages": "Caption numbers 0–26: local references and comic exaggeration. Captions 98–118: literal house names and the return to the speaker's own show titles. These are caption positions; laughter, delivery and audience agreement were not measured.",
         "source_reading": [
             "The opening uses alumni, regional and campus references to situate the address in a particular community. Its exaggerations are comic material, not factual reports about paid laughter, the weather or a medical procedure. A literal summary would distort the opening's function.",
             "Later, the speaker jokes about literal house names and then connects that criticism to the literal titles of her own shows. The same standard now applies to the teller. The turn changes the joke's direction: it is no longer only an outsider judging a local habit.",
@@ -529,7 +529,7 @@ LESSONS.update({
             "For a sensitive or high-stakes topic, omit the joke if it could trivialize the harm. Warmth can come from clarity, attention and respectful acknowledgment without a comic opening."
         ],
         "failure_case": "Example of what can go wrong: a manager jokes that everyone is bad at planning, including them, while only junior staff face penalties for delays. Self-inclusion in the wording does not equalize the consequences. Another failure repeats the joke after no response, making the audience responsible for reassuring the speaker.",
-        "exercise": "Write a one-sentence observation about a harmless habit you share, one sentence that includes your own participation and one sentence connecting it to the actual topic. Remove the first two sentences and check that the presentation still makes sense.",
+        "exercise": "Write one sentence about a harmless habit you share. Write one sentence that includes your own part in it. Then write one sentence that connects it to the actual topic. Remove the first two sentences and check that the presentation still makes sense.",
         "self_check": "Who is the joke's target? Are the consequences low-stakes for them? Is your participation genuine? Can you proceed naturally if nobody laughs, without explaining why they should have?"
     },
     "metric_revaluation": {
@@ -538,13 +538,13 @@ LESSONS.update({
         "principle": "Keep the number, but explain what it does and does not show. Say what work it records, then name what remains to be done. The number may still be useful; it just does not prove that the whole job is finished. Recognize the work already done before describing what comes next.",
         "source_title": "Aishwarya Rai Bachchan: surgery totals return as motivation rather than a cap",
         "source_writeup": "writeups/full-context-address-73.md",
-        "source_passages": "Caption numbers 0–10: the reported milestone and wordplay; 84–87: the figures as motivation; 88–91: rejection of a cap on future work. Caption numbers are not playback times; the totals and medical outcomes are not independently verified here.",
+        "source_passages": "Caption numbers 0–10: the reported milestone and wordplay. Captions 84–87: the figures as motivation. Captions 88–91: rejection of a cap on future work. Caption numbers are not playback times; the totals and medical outcomes are not independently verified here.",
         "source_reading": [
             "The address opens by celebrating a reported 500,000 cleft surgeries over eighteen years. The source uses that count to establish an occasion for recognition. The count is not automatically a unique-patient total, a description of sustained benefit or evidence that every need has been met.",
             "Near the end, the years and totals return as sources of inspiration and motivation. The next passage calls them merely numbers and rejects a limit on future work. Read together, the passages change what the count authorizes: recognition of progress, not permission to stop.",
             "Summarizing this as numbers do not matter would discard the very milestone around which the address is organized. The more precise reading preserves two claims at once: the contribution merits acknowledgment, and the mission extends beyond this total. The transcript does not show whether that closing led to continued action."
         ],
-        "transfer": "When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. If the original milestone was genuinely the agreed endpoint, do not quietly convert celebration into an unapproved extension of people's commitments; present new work as a new decision.",
+        "transfer": "When closing a project phase or celebrating a target, name the unit and the completed work accurately. Then state the next need in its own terms. The original milestone may really have been the agreed endpoint. If so, do not quietly turn a celebration into a longer commitment that people never approved. Present new work as a new decision.",
         "worked_title": "Celebrating a community archive's digitization milestone",
         "before": "We have scanned ten thousand pages. The archive is now accessible to everyone.",
         "after": "In this fictional archive project, ten thousand scanned pages mark a real achievement by our volunteers. They do not mean the collection is fully usable: some scans still need descriptive records, and readers need a way to find what they contain. Let us celebrate the scanning milestone and decide separately how to staff the next phase of cataloging. The completed count matters; it is not a measure of every reader's access.",
@@ -560,11 +560,11 @@ LESSONS.update({
     },
     "hands_off": {
         "title": "Say who should take the next step",
-        "problem": "A presentation ends with a moving account of one person's work, but the next participants do not know what they can carry forward or how responsibility will pass to them.",
+        "problem": "A presentation ends with a moving account of one person's work. But the next participants do not know what they can carry forward, or how responsibility will pass to them.",
         "principle": "When work passes to someone else, say who will act next, what they need and which decisions they can make. Explain who will still help or remain responsible, and how to raise a problem. Check that the next person has agreed to the work. Naming them in a presentation does not mean they have accepted it.",
         "source_title": "Manushi Chhillar: a local project expands through partners and shared credit",
         "source_writeup": "writeups/full-context-address-119.md",
-        "source_passages": "Caption numbers 120–149: the described local supply and participation chain; 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.",
+        "source_passages": "Caption numbers 120–149: the described local supply and participation chain. Captions 150–195: teams, communities, organizations and wider ownership. The source's catalog label is hands_off; the lesson treats it as a platform handoff, not withdrawal of responsibility. Ordinals are not playback seconds.",
         "source_reading": [
             "The address describes an idea developing through family-supported awareness sessions and a wider local program. Women sourcing and selling sanitary pads, social barriers at the point of purchase and affordability concerns give the account a chain of actors and constraints. The review does not establish the program's safety, affordability, continued use or effects.",
             "The later passage distributes credit across teams, young women, students, local communities, organizations and public officials. This expands the account beyond the speaker's personal platform. The named roles suggest a wider network carrying the work rather than a solitary achiever acting everywhere.",
@@ -580,8 +580,8 @@ LESSONS.update({
             "For a community initiative, agree roles with participants before presenting them as owners. Public recognition should not impose duties they did not choose.",
             "For a senior leader's closing, identify the next decision owner and the support the leader still owes. Delegation is incomplete if responsibility moves but authority and resources do not."
         ],
-        "failure_case": "Example of what can go wrong: a presenter announces that local volunteers will maintain a service indefinitely, though nobody has asked them or funded the work. Naming a group does not create capacity or consent. Another failure hands over a plan without disclosing an unresolved dependency that blocks the first action.",
-        "exercise": "Draft a handoff in five lines: who acts next, what they do, what resources they have, who remains responsible and how to check that the handoff is complete. Ask which missing line would stop the next person from starting.",
+        "failure_case": "Example of what can go wrong: a presenter announces that local volunteers will keep a service running with no end date. Nobody has asked them or paid for the work. Naming a group does not create capacity or consent. Another failure hands over a plan without disclosing an unresolved dependency that blocks the first action.",
+        "exercise": "Draft a handoff in five lines. Say who acts next, what they do and what resources they have. Then say who remains responsible and how to check that the handoff is complete. Ask which missing line would stop the next person from starting.",
         "self_check": "Is this an accepted transfer or only a request? Can the receiver act with the authority and resources supplied? Is continuing responsibility clear, and is there a route to raise a problem after the presentation ends?"
     }
 })
@@ -589,7 +589,7 @@ LESSONS.update({
 LESSONS.update({
     "self_undercut": {
         "title": "Show your experience without claiming to be always right",
-        "problem": "An introduction needs to show why you are worth hearing, but a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.",
+        "problem": "An introduction needs to show why you are worth hearing. But a list of achievements can make it sound as if your status makes your advice always right. Empty self-deprecation creates the opposite problem: the audience cannot tell what you know how to do.",
         "principle": "Name a limit, exception or mistake right beside a claim about yourself. This keeps the useful experience while correcting an inflated impression. The contrast can be funny, but it should not hide real skill or turn into a joke about a habit everyone shares.",
         "source_title": "Mindy Kaling: an alumni-success boast immediately meets an exception",
         "source_writeup": "writeups/full-context-address-71.md",
@@ -619,7 +619,7 @@ LESSONS.update({
         "principle": "Say what you expected before revealing what happened. Then explain why the difference changed your view of the original action. If a quick reply was meant to help but left someone confused, show what you had overlooked. That makes the surprise relevant to your point. One surprise still cannot tell you how often the same problem occurs.",
         "source_title": "Jeff Bezos: anticipated praise gives way to a grandmother's tears",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 0–25: calculating and the recalled smoking advertisement; 26–43: expected praise, tears and uncertainty; 44–51: the revised standard. Ordinals identify transcript positions, not verified media times.",
+        "source_passages": "Caption numbers 0–25: calculating and the recalled smoking advertisement. Captions 26–43: expected praise, tears and uncertainty. Captions 44–51: the revised standard. Ordinals identify transcript positions, not verified media times.",
         "source_reading": [
             "The childhood setup makes the expectation intelligible: the child likes calculating and works out a precise-sounding estimate using a remembered smoking advertisement. The source preserves uncertainty about the advertisement, and the calculation is not a valid individual lifespan estimate. Its role in the story is to make the child's anticipated achievement visible.",
             "The child expects praise for cleverness but reports the grandmother crying instead. That reaction creates the reversal. The following uncertainty about what the grandfather will do gives the unexplained outcome a place in the narrative before the interpretation arrives.",
@@ -635,7 +635,7 @@ LESSONS.update({
             "For a personal story, keep the other person's reaction within what you actually know. A visible action is not permission to invent their entire inner experience.",
             "For a demonstration, reveal the expected result before running the example, but disclose any staging. A constructed surprise is a teaching device, not a naturally observed failure."
         ],
-        "failure_case": "Example of what can go wrong: a presenter withholds a known constraint and then reveals it as a surprise that makes a colleague's decision look absurd. The reversal depends on unfair narration. Another failure jumps from one unexpected reaction to a claim that an entire audience segment behaves that way.",
+        "failure_case": "Example of what can go wrong: a presenter holds back a known constraint. The presenter then reveals it as a surprise that makes a colleague's decision look foolish. The reversal depends on unfair narration. Another failure jumps from one unexpected reaction to a claim that an entire audience segment behaves that way.",
         "exercise": "Complete four sentences: ‘I expected ____. I expected that because ____. Instead, ____. Now I would check ____.’ Read the first three aloud. Can a listener explain why the result surprised you? If not, add the missing detail about what you expected.",
         "self_check": "Was the original prediction clear before the reversal? Is the outcome described accurately? Does the new interpretation follow? Have you avoided using one event to make a claim about a whole group?"
     },
@@ -645,7 +645,7 @@ LESSONS.update({
         "principle": "Tell listeners what response you are asking for: a question, a discussion, a decision or a small action. Address the people who can give that response and leave room for disagreement or refusal. Asking someone to comment does not assign them the work. Check what they actually agree to before describing the next step as settled.",
         "source_title": "Mindy Kaling: a personal possibility question becomes a question for graduates",
         "source_writeup": "writeups/full-context-address-71.md",
-        "source_passages": "Caption numbers 253–261: permission to revise plans with a planning qualification; 264–274: the recurring personal question turned toward graduates. These are caption positions, not playback times or verified audience response.",
+        "source_passages": "Caption numbers 253–261: permission to revise plans with a planning qualification. Captions 264–274: the recurring personal question turned toward graduates. These are caption positions, not playback times or verified audience response.",
         "source_reading": [
             "Before the close, the address permits changes to a planned order of life events while retaining the possibility that structured ambition can motivate. That context matters: the invitation does not require abandoning every plan or treating uncertainty as inherently preferable.",
             "The speaker then recalls a question about whether she could have such a life and turns the question toward the graduates. The change in addressee shifts the immediate work from following an autobiography to considering one's own possibilities. The audience is now grammatically inside the question.",
@@ -696,11 +696,11 @@ LESSONS.update({
     },
     "cause_and_mechanism": {
         "title": "Explain the intermediate steps between action and outcome",
-        "problem": "A proposal jumps from an action to a promised result: a new resource will make something easier to use, a training session will improve performance, or a campaign will change behavior. The listener cannot see how the change is supposed to work.",
+        "problem": "A proposal goes straight from an action to a promised result. For example, a new resource will make something easier to use. Or a training session will improve performance, or a campaign will change behavior. The listener cannot see how the change is supposed to work.",
         "principle": "Explain the steps between an action and the result you expect. For each step, say who acts, what they need and what could stop them. A new guide, for example, must reach people, make sense to them and help them complete the task before it can reduce support requests. Say which steps have been observed and which are still assumptions.",
         "source_title": "Manushi Chhillar: a project described through local supply, sellers and barriers",
         "source_writeup": "writeups/full-context-address-119.md",
-        "source_passages": "Caption numbers 100–119: locating the issue; 120–149: the described sourcing, local sale and adoption barriers. These positions are not timestamps, and the project's health or economic effects are not independently established by this reading.",
+        "source_passages": "Caption numbers 100–119: locating the issue. Captions 120–149: the described sourcing, local sale and adoption barriers. These positions are not timestamps, and the project's health or economic effects are not independently established by this reading.",
         "source_reading": [
             "The address moves from the large term empowerment to a specific setting and a described local project. Women source sanitary pads and sell them locally. That gives the listener actors and actions to inspect rather than leaving change as an abstract aspiration.",
             "The account also describes taboo and discomfort buying from a male shopkeeper, followed by an affordability consideration. These details identify conditions that might affect use even when a product exists. The chain therefore contains more than supplying an object: it includes the circumstances of obtaining it.",
@@ -726,7 +726,7 @@ LESSONS.update({
         "principle": "Sometimes a talk needs to move from naming or describing something to explaining why it matters. Make the link clear: say what a listener can conclude or do, and do not claim more than the description supports. This is more than replacing hard words with easy ones; it connects the facts to the decision or idea they support.",
         "source_title": "A Terminator dialogue excerpt: technical classification turns into a practical warning",
         "source_writeup": "writeups/full-context-scene-09.md",
-        "source_passages": "Caption numbers 0–13: the fictional machine's composition and identification difficulty; 25–30: unavailable responses and a threat warning. This is a fictional dialogue excerpt with mixed turns and damaged wording, not real engineering evidence or verified delivery.",
+        "source_passages": "Caption numbers 0–13: the fictional machine's composition and identification difficulty. Captions 25–30: unavailable responses and a threat warning. This is a fictional dialogue excerpt with mixed turns and damaged wording, not real engineering evidence or verified delivery.",
         "source_reading": [
             "The opening distinguishes a machine interior from a living exterior and compares older and newer units. Within the fiction, these details explain a claimed difficulty identifying the threat. They are world-building, not evidence about actual machines.",
             "The ending lists responses said to be unavailable, including bargaining and appeals to feeling, before describing a lethal threat. The language now concerns what ordinary responses will not accomplish. Technical classification has become action-relevant warning through repeated negative predicates.",
@@ -755,7 +755,7 @@ LESSONS.update({
         "principle": "Use a relevant question to find out what the listener needs explained. They may be unsure about a word, a starting assumption, a step or what the result means for them. Answer that part, then show where it fits in the explanation you were giving. If a question needs a longer discussion, say when you can address it and continue with the group.",
         "source_title": "A Terminator dialogue excerpt: a feasibility objection changes the explanatory frame",
         "source_writeup": "writeups/full-context-scene-09.md",
-        "source_passages": "Caption numbers 0–13: technical description and interruptions; 14–20: present feasibility, future origin and qualifications. This is fictional dialogue with mixed turns and damaged captions, not engineering evidence or inspected performance timing.",
+        "source_passages": "Caption numbers 0–13: technical description and interruptions. Captions 14–20: present feasibility, future origin and qualifications. This is fictional dialogue with mixed turns and damaged captions, not engineering evidence or inspected performance timing.",
         "source_reading": [
             "The excerpt begins with the machine's internal and external composition. Other concerns interrupt, including uncertainty about what the speaker wants and the need to change cars. The exchange therefore contains competing practical and explanatory tasks rather than an uninterrupted technical lecture.",
             "The objection that such a machine cannot yet be made exposes a time-frame conflict. The answer moves to a future origin and then qualifies that future as one possibility from the listener's perspective. The speaker also disclaims technical knowledge. Those limits belong to the explanation instead of being discarded as incidental dialogue.",
@@ -781,7 +781,7 @@ LESSONS.update({
         "principle": "Start with the question, then say what you observed that could help answer it. Name what was counted, what it was compared with and what the measure cannot tell you. Ask whether the measure fits the claim. This differs from the milestone lesson, which asks whether a count marks completion or progress.",
         "source_title": "Taylor Swift: favorite performances and greatest crowd response remain different questions",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 431–454: enjoyment of making a video; 484–507: preferred performances followed by a question about crowd response. Caption positions are not verified timing; no audience measurement was conducted in this reading.",
+        "source_passages": "Caption numbers 431–454: enjoyment of making a video. Captions 484–507: preferred performances followed by a question about crowd response. Caption positions are not verified timing; no audience measurement was conducted in this reading.",
         "source_reading": [
             "Asked about a favorite video, Swift emphasizes the experience of making it rather than supplying an objective ranking of the finished films. The answer's standard is therefore production experience. Treating that preference as evidence of the best finished product would change the question.",
             "Later, she names performances she enjoys. A follow-up asks whether these also produce the strongest crowd response. She does not provide a clear ranking, describing the crowd as consistently loud. The host's follow-up makes the distinction between performer enjoyment and audience response visible.",
@@ -807,16 +807,16 @@ LESSONS.update({
         "principle": "When asking people to try something, say what it could cost and when you would stop or review it. For a small project, that might mean a limit on hours or spending. Explain what must be in place before starting. One person's success cannot show that an attempt is safe for everyone. Serious safety decisions need the relevant expertise.",
         "source_title": "William McRaven: an acknowledged risky maneuver and an absolute persistence ending",
         "source_writeup": "writeups/full-context-address-67.md",
-        "source_passages": "Caption numbers 162–181: obstacle technique and acknowledged injury risk; 251–259: the bell and categorical persistence instruction. Caption positions are not playback times; no tactical or physical practice instruction is offered here.",
+        "source_passages": "Caption numbers 162–181: obstacle technique and acknowledged injury risk. Captions 251–259: the bell and categorical persistence instruction. Caption positions are not playback times; no tactical or physical practice instruction is offered here.",
         "source_reading": [
             "The obstacle story describes an alternative technique and a favorable outcome while acknowledging injury risk. The acknowledged downside must remain beside the result. A summary that retains only the successful maneuver would turn a selected account into a misleading recommendation.",
             "The final training story builds toward an instruction never to ring the bell signaling withdrawal. The passage in the transcript does not supply injury exceptions, changed goals or other stopping standards. Its categorical force is part of the speech, but the source does not establish that never stopping is appropriate across circumstances.",
             "Together these passages are useful for examining both an explicit limit and a missing one. The lesson does not prescribe the physical activities described. It asks how to prevent a presentation's motivational form from overruling the practical judgment its listeners still need to make."
         ],
-        "transfer": "For a small, low-risk proposal, say what you are asking people to commit to, what could go wrong and when you will review the plan. For serious health, safety, financial or other specialist risks, follow the proper expert process; do not make up advice in a speech. Make it clear when people may stop or opt out.",
+        "transfer": "For a small, low-risk proposal, say what you are asking people to commit to. Also say what could go wrong and when you will review the plan. For serious health, safety, financial or other specialist risks, follow the proper expert process; do not make up advice in a speech. Make it clear when people may stop or opt out.",
         "worked_title": "Proposing an experimental format for a community newsletter",
         "before": "We have to be bold. Let us change everything and commit to making it work no matter what.",
-        "after": "In this hypothetical proposal, let us try the new format for one optional special issue, with no more than two volunteer evenings spent on layout. The regular edition stays unchanged. If the template still cannot be read comfortably on a phone after the first review, we pause and revise it rather than spend the second evening adding more content. We are testing a format within a time limit, not proving our commitment by continuing indefinitely.",
+        "after": "In this hypothetical proposal, let us try the new format for one optional special issue, with no more than two volunteer evenings spent on layout. The regular edition stays unchanged. After the first review, the template may still be hard to read on a phone. If so, we pause and revise it, rather than spend the second evening adding more content. We are testing a format within a time limit, not proving our commitment by continuing indefinitely.",
         "worked_explanation": "The invitation names a limited experiment, preserves the regular service and includes an observable reason to reconsider. The stop condition is tied to the purpose of the work rather than to embarrassment about changing course.",
         "variations": [
             "For an internal pilot, make the resource ceiling and review point visible on the decision slide. A verbal qualification is easy to lose when the slide is forwarded alone.",
@@ -836,7 +836,7 @@ LESSONS.update({
         "principle": "Say which decision a person can make, what resources they have and who their choice affects. Separate that choice from circumstances they cannot control. A volunteer may choose which available shift to take while having no say over the event date. Do not judge every result as a sign of character or assume that everyone has the same options.",
         "source_title": "Jeff Bezos: gifts, choices and a sequence of closing alternatives",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 46–68: gifts, choices and possibilities; 99–112: paired alternatives; 113–119: imagined later reflection. Caption positions are not verified playback times, and this is not a tested list of moral types.",
+        "source_passages": "Caption numbers 46–68: gifts, choices and possibilities. Captions 99–112: paired alternatives. Captions 113–119: imagined later reflection. Caption positions are not verified playback times, and this is not a tested list of moral types.",
         "source_reading": [
             "After the childhood story, the speaker distinguishes gifts from choices. Praise of the students' abilities then leads to possibilities and questions about how those abilities will be used. The sequence changes the subject from possessing capability to exercising judgment with it.",
             "The closing pairs alternatives involving service, criticism, apology, relationships and persistence. The alternatives are morally weighted, not a complete decision tree. Their force depends partly on presenting one direction as preferable; they should not be mistaken for an exhaustive account of every listener's options.",
@@ -852,7 +852,7 @@ LESSONS.update({
             "For a personal story, name the support and alternatives that made your decision possible. A listener may share your values while reasonably choosing another path.",
             "For a classroom discussion, ask which options are missing before evaluating the options presented. The act of framing a choice can itself determine which responsibilities become visible."
         ],
-        "failure_case": "Example of what can go wrong: a speaker tells overextended volunteers that they can choose excellence or choose excuses, while leaving out the lack of time and resources. This turns a workload problem into a judgment about character. Another failure praises people for taking initiative but withholds the permission they need to act.",
+        "failure_case": "Example of what can go wrong: a speaker tells overworked volunteers that they can choose excellence or choose excuses. The speaker leaves out their lack of time and resources. This turns a workload problem into a judgment about character. Another failure praises people for taking initiative but withholds the permission they need to act.",
         "exercise": "Write four lines: the resource available, the decision within reach, the people affected and the constraint that remains. Turn them into a short invitation without using always, anyone or simply.",
         "self_check": "Is the choice genuinely available? Who controls it? Are relevant alternatives missing? Does your account assign responsibility without pretending that circumstances and outcomes are fully under individual control?"
     },
@@ -862,7 +862,7 @@ LESSONS.update({
         "principle": "Say what you consider a good or responsible outcome. Connect that standard to a specific decision and name any competing concern. Values help people judge a choice; they do not prove facts or remove the need to look at what happened. This differs from explaining who gets to choose: it asks what should guide the choice.",
         "source_title": "Jeff Bezos: kindness becomes a standard for evaluating cleverness",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 17–45: the calculation, unexpected hurt and kindness/cleverness distinction; 46–51: the broader interpretation; 99–112: later moral alternatives. These are transcript positions rather than playback times.",
+        "source_passages": "Caption numbers 17–45: the calculation, unexpected hurt and kindness/cleverness distinction. Captions 46–51: the broader interpretation. Captions 99–112: later moral alternatives. These are transcript positions rather than playback times.",
         "source_reading": [
             "The child's calculation is presented as an attempt to display cleverness. The grandmother's reported tears reveal a consequence that the original success standard missed. The story does not need the calculation to be medically valid for that narrative contrast to be intelligible; indeed, it is not a reliable individual lifespan estimate.",
             "The grandfather's distinction introduces kindness as a different standard for judging the action. The rhetorical question is no longer just whether the child can calculate, but how the use of that ability affects another person. The larger gifts-and-choices frame develops that interpretation.",
@@ -885,10 +885,10 @@ LESSONS.update({
     "story_to_thesis": {
         "title": "Explain what the story shows—and what it does not",
         "problem": "A presentation tells a vivid story and then announces a broad lesson. The audience may remember the event without seeing why that lesson follows, or may mistake a single case for proof of a general rule.",
-        "principle": "After a story, explain what the event helps you see, then make a broader claim that the evidence can support. Keep an example, a possible explanation and proof that something is common separate. This pattern is about moving from the story to the point; the scene pattern is about shaping the event, and expectation reversal is about a prediction that proves wrong.",
+        "principle": "After a story, explain what the event helps you see, then make a broader claim that the evidence can support. Keep an example, a possible explanation and proof that something is common separate. This pattern is about moving from the story to the point. The scene pattern is about shaping the event. Expectation reversal is about a prediction that proves wrong.",
         "source_title": "Jeff Bezos: a grandfather's distinction leads into gifts and choices",
         "source_writeup": "writeups/full-context-address-72.md",
-        "source_passages": "Caption numbers 26–45: reaction and interpretation; 46–51: gifts-versus-choices main point; 52–68: extension toward the graduates. Caption numbers are not playback timestamps or verified delivery cues.",
+        "source_passages": "Caption numbers 26–45: reaction and interpretation. Captions 46–51: gifts-versus-choices main point. Captions 52–68: extension toward the graduates. Caption numbers are not playback timestamps or verified delivery cues.",
         "source_reading": [
             "The narrated reaction changes the meaning of the child's calculation. The grandfather's kindness/cleverness distinction gives that reaction an interpretation instead of leaving the audience with an unexplained painful moment.",
             "The next passage turns to gifts and choices. The link is simple: having an ability is different from deciding how to use it. The story gives one example to think about; it does not provide a complete list of human abilities or decisions.",
@@ -917,16 +917,16 @@ LESSONS.update({
         "principle": "Name who did what and why it mattered. Check that the credit is accurate before sharing it. Unlike the broader lesson about shared work, this pattern focuses on thanking one person clearly without inventing results or sharing private details.",
         "source_title": "Aishwarya Rai Bachchan: recognition expands into named kinds of work",
         "source_writeup": "writeups/full-context-address-73.md",
-        "source_passages": "Caption numbers 19–29: clinical roles; 30–39: outreach, government partners and donors; 92–96: repeated closing thanks. These are caption positions, not playback times; the reading does not independently verify institutional outcomes.",
+        "source_passages": "Caption numbers 19–29: clinical roles. Captions 30–39: outreach, government partners and donors. Captions 92–96: repeated closing thanks. These are caption positions, not playback times; the reading does not independently verify institutional outcomes.",
         "source_reading": [
             "The address moves beyond the speaker's personal encounters to identify doctors, nurses, speech therapists, orthodontists and other workers. Naming different roles makes the recognition more concrete than a single statement that the team is wonderful.",
             "Outreach work, difficult geographies, government partners and donors extend the acknowledgment beyond the most visible clinical encounter. The speech thus makes several kinds of contribution available to notice. The local analysis does not establish every individual's responsibilities or the effects of each contribution.",
             "Repeated thanks close the address. The teaching adaptation below goes further by attaching an explicit action to each acknowledgment. That is a drafting method derived from the passage's specificity, not a claim that the transcript gives a complete contribution record or that the audience felt appreciated."
         ],
-        "transfer": "Replace a general thank-you with a sentence naming what the person did: checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.",
+        "transfer": "Replace a general thank-you with a sentence that names what the person did. For example, they checked the figures, arranged the room or explained a missing step. Add why that work mattered. Check the name and role, ask before sharing private details and make sure the wording does not give one person credit for everyone else's work.",
         "worked_title": "Thanking contributors at a local exhibition opening",
         "before": "Thank you to our incredible volunteers. None of this would have been possible without you.",
-        "after": "In this invented opening, the installation volunteers checked each label against the object list, the welcome team rehearsed the visitor route, and the records group tracked the loans and return dates. Those jobs made the exhibition ready to open and made its responsibilities visible. We will thank the named contributors in the program using the details they have approved.",
+        "after": "In this invented opening, the installation volunteers checked each label against the object list. The welcome team rehearsed the visitor route. The records group tracked the loans and return dates. Those jobs made the exhibition ready to open and made its responsibilities visible. We will thank the named contributors in the program using the details they have approved.",
         "worked_explanation": "The acknowledgment describes three distinct contributions and avoids claiming that gratitude proves visitor satisfaction. Approval of names and details prevents public thanks from becoming unwanted disclosure. The phrasing recognizes preparation and recordkeeping alongside the visible installation.",
         "variations": [
             "For a project report, include the person who identified a problem or challenged an assumption, not only those associated with the final delivery. Verify what changed because of the contribution.",
@@ -943,7 +943,7 @@ LESSONS.update({
         "principle": "When attention is on your achievement, use part of the occasion to show the work or people behind it. Accept your own contribution, then explain what else made it possible. End on the contribution you want listeners to notice. Giving someone credit does not assign them a new job or responsibility.",
         "source_title": "Jennifer Aniston: personal reflection closes with organizational recognition and shared power",
         "source_writeup": "writeups/full-context-address-68.md",
-        "source_passages": "Caption numbers 8–20: the speaker's account of power; 80–83: the inclusive table callback; 84–86: recognition redirected to the organization and shared power. Caption positions are not verified media times or audience-response evidence.",
+        "source_passages": "Caption numbers 8–20: the speaker's account of power. Captions 80–83: the inclusive table callback. Captions 84–86: recognition redirected to the organization and shared power. Caption positions are not verified media times or audience-response evidence.",
         "source_reading": [
             "Much of the address concerns the speaker's relationship with having a voice. Personal memories and reported encounters supply the route into the subject, but the ending does not simply certify her own transformation.",
             "The table callback places value on children's participation and questions even when adults lack answers. The final recognition then points toward the organization and power shared beyond the individual. The attention established by the personal narrative is used to make something larger visible.",
@@ -952,7 +952,7 @@ LESSONS.update({
         "transfer": "When receiving recognition, acknowledge your actual contribution without inflating or erasing it. Identify the wider effort the occasion can make visible and end on a concrete feature of that effort. Do not claim to speak for everyone involved or use the recognition to promise what another group has not agreed to deliver.",
         "worked_title": "Accepting recognition for a community publication",
         "before": "I do not deserve this at all. It is really everyone else's award. But let me explain how I built the publication.",
-        "after": "For this invented acceptance: thank you for recognizing my editing work. I would like this occasion to make the publication's continuing work visible too: contributors who report local events, people who check names and dates, and the delivery volunteers who bring each issue to readers. The finished issue carries an editor's name, but it rests on that recurring effort. That is what I hope we recognize tonight.",
+        "after": "For this invented acceptance: thank you for recognizing my editing work. I would like this occasion to show the publication's continuing work too. That includes contributors who report local events and people who check names and dates. It also includes the delivery volunteers who bring each issue to readers. The finished issue carries an editor's name, but it rests on that recurring effort. That is what I hope we recognize tonight.",
         "worked_explanation": "The speaker accepts the relevant credit, then changes the closing focus to an identifiable shared effort. The final sentence stays there. It does not convert recognition into a request for unpaid expansion or deny the editor's real role.",
         "variations": [
             "For an award speech, keep the acceptance clear before broadening the focus. A long refusal of praise can make the audience work to reassure you instead of noticing others.",
@@ -969,7 +969,7 @@ LESSONS.update({
         "principle": "Explain what your role lets you contribute. You might arrange a meeting, provide equipment, explain a process or draw attention to a problem. Say which decisions belong to someone else. A well-known supporter may help people hear about a service while qualified staff decide how that service is provided.",
         "source_title": "Jennifer Aniston: a public voice used for connection while a knowledge limit remains visible",
         "source_writeup": "writeups/full-context-address-68.md",
-        "source_passages": "Caption numbers 8–20: power through a voice; 34–51: reported viewer feedback and entry into philanthropy; 56–70: the child's question and lack of an answer. These are transcript positions, not playback times; no clinical benefit is established.",
+        "source_passages": "Caption numbers 8–20: power through a voice. Captions 34–51: reported viewer feedback and entry into philanthropy. Captions 56–70: the child's question and lack of an answer. These are transcript positions, not playback times; no clinical benefit is established.",
         "source_reading": [
             "The speaker defines power through using a voice to support and connect people. Reported messages from viewers lead her to reconsider her platform's value. Those messages describe her interpretation of feedback, not independently measured health outcomes.",
             "An invitation gives the account a route into philanthropic participation. The story therefore connects a public platform with a particular setting and activity rather than leaving service as an abstract claim about being influential.",
@@ -986,7 +986,7 @@ LESSONS.update({
             "For a public advocate, provide access to the people doing and experiencing the work. Avoid making their entire role the confirmation of your account."
         ],
         "failure_case": "Example of what can go wrong: a well-known host introduces a technical subject and then answers specialist questions from personal intuition. Visibility substitutes for evidence. Another failure claims to give people a voice while scripting every contribution they are allowed to make.",
-        "exercise": "Complete four statements: my role gives me access to; I can use it to; I am not qualified or authorized to decide; the appropriate next person or process is. Build an introduction that includes all four without becoming a recital of disclaimers.",
+        "exercise": "Complete four statements. The first starts “My role gives me access to”. The second starts “I can use it to”. The third starts “I am not qualified or authorized to decide”. The fourth starts “The right next person or process is”. Build an introduction that includes all four without becoming a recital of disclaimers.",
         "self_check": "Is the contribution concrete? Does the platform serve the task rather than become the task? Are expertise and authority boundaries clear, with a useful route for questions beyond them?"
     }
 })
@@ -998,7 +998,7 @@ LESSONS.update({
         "principle": "When a claim is too broad, correct who it applies to, how many people it covers, where it applies or when it happened. Then check the rest of the argument for the same error. Correcting a claim means more than changing one word: any conclusion that relied on the broader version may need to change too.",
         "source_title": "Taylor Swift: a plural relationship formulation corrected to a singular account",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 285–304: broad relationship wording narrowed to one him; 305–316: preference for known characters. These are caption positions, not verified playback times or independent biographical evidence.",
+        "source_passages": "Caption numbers 285–304: broad relationship wording narrowed to one him. Captions 305–316: preference for known characters. These are caption positions, not verified playback times or independent biographical evidence.",
         "source_reading": [
             "The relationship-writing exchange contains a broad they formulation that is corrected to him. The change affects how many people the account appears to concern. A summary that keeps only the first wording can incorrectly turn a singular anecdote into a repeated pattern.",
             "Use the corrected wording in later summaries. The question is not whether the first version was fluent or memorable, but which version of the claim the speaker finally kept. This passage does not independently verify several incidents.",
@@ -1024,7 +1024,7 @@ LESSONS.update({
         "principle": "Before drawing a broad conclusion from examples, say who could take part, how the examples were chosen and what people might gain. Those choices affect which observations reach the presenter and how people behave. They are different influences. Neither makes an example worthless, but both limit what it can show about people outside that setting.",
         "source_title": "Taylor Swift's interview: selected fan questions and a chance to meet her",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 80–99: many submitted questions and few selected; 358–389: costumes within a possible meet-and-greet selection setting. Caption positions are not timestamps; no representative audience survey was inspected.",
+        "source_passages": "Caption numbers 80–99: many submitted questions and few selected. Captions 358–389: costumes within a possible meet-and-greet selection setting. Caption positions are not timestamps; no representative audience survey was inspected.",
         "source_reading": [
             "The host reports many submitted questions while acknowledging that only a few can be used. The questions heard in the event therefore pass through a selection process. Describing them as highly voted does not establish that they represent every fan's priorities or people who did not submit questions.",
             "Later costume stories occur in a setting where audience members can be selected for a surprise meet-and-greet. That possible reward matters when interpreting conspicuous behavior. It is one relevant condition, not proof that every participant dressed a certain way for the same reason.",
@@ -1046,11 +1046,11 @@ LESSONS.update({
     },
     "purpose_attention_example": {
         "title": "Tell listeners what to pay attention to",
-        "problem": "An opening, demonstration or audience activity is designed to attract attention, but the presentation never specifies what the audience should notice or understand as a result.",
+        "problem": "An opening, demonstration or audience activity is designed to attract attention. But the presentation never says what the audience should notice or understand as a result.",
         "principle": "Before choosing an opening image, question or activity, decide what you want listeners to notice. Choose an example that makes that feature clear, then explain why it matters. If you compare two labels, say whether people should look at their wording, size or placement. An example can be memorable while its intended point remains unclear.",
         "source_title": "Taylor Swift: intended expression, listener encounters and conspicuous audience behavior",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 121–147: expressing an intended meaning and watching listeners encounter it; 358–389: costumes and selection context. These are transcript positions rather than playback times; comprehension was not independently tested.",
+        "source_passages": "Caption numbers 121–147: expressing an intended meaning and watching listeners encounter it. Captions 358–389: costumes and selection context. These are transcript positions rather than playback times; comprehension was not independently tested.",
         "source_reading": [
             "The interview includes an account of satisfaction when a line conveys what the speaker means, followed by observing listeners encounter those lines. This places intended expression and listener experience near each other, but the transcript does not provide an independent comprehension test.",
             "The costume examples describe visibly distinctive behavior in a context that includes possible selection for a meet-and-greet. Such behavior can attract notice while leaving the audience member's purpose or understanding uncertain. The example therefore makes attention visible without establishing every meaning attached to it.",
@@ -1066,7 +1066,7 @@ LESSONS.update({
             "For a public talk, connect a surprising fact explicitly to the question ahead. Surprise without a bridge can become the only thing listeners remember.",
             "For an interactive session, make the task and its purpose clear without demanding personal disclosure. Participation should contribute to the lesson, not merely make the room look active."
         ],
-        "failure_case": "Example of what can go wrong: a presenter uses an elaborate animation about a minor feature, then concludes that the audience understood the system because everyone watched. Looking at the animation does not establish the intended understanding. Another failure chooses a joke whose subject overwhelms the actual point.",
+        "failure_case": "Example of what can go wrong: a presenter uses a detailed animation about a minor feature. The presenter then concludes that the audience understood the system because everyone watched. Looking at the animation does not establish the intended understanding. Another failure chooses a joke whose subject overwhelms the actual point.",
         "exercise": "For each image, opening question or activity in your talk, write what it helps the audience notice. Remove or replace it if you cannot name a useful purpose. Then write a question asking listeners to explain the idea in their own words.",
         "self_check": "What should attention accomplish here? Do the example's details serve that purpose? Can you distinguish interest from understanding, and have you given the audience a clear bridge to the main point?"
     }
@@ -1079,7 +1079,7 @@ LESSONS.update({
         "principle": "Describe what a person was expected to do, why that role did not fit and what allowed them to contribute differently. A new employee might need time to read a proposal before discussing it, for example. Explain any change in permission, preparation or support. Speaking more confidently alone does not show that someone is accepted or has a say in decisions.",
         "source_title": "Dwayne Johnson with Oprah: an imposed wrestling role and permission to speak differently",
         "source_writeup": "writeups/full-context-interview-24.md",
-        "source_passages": "Caption numbers 269–305: name and performance instructions; 306–341: request for microphone time and granted permission; 362–410: renewed identity difficulty in another setting. Caption positions are not verified playback times or independent outcome evidence.",
+        "source_passages": "Caption numbers 269–305: name and performance instructions. Captions 306–341: request for microphone time and granted permission. Captions 362–410: renewed identity difficulty in another setting. Caption positions are not verified playback times or independent outcome evidence.",
         "source_reading": [
             "The guest describes an imposed name and instructions to smile as inconsistent with how he wanted to express himself. These concrete expectations make the conflict more specific than a general claim that he was not being authentic.",
             "A reported hostile crowd reaction precedes a request for live microphone time. Permission is granted in the story. The opportunity therefore includes another person's decision and institutional access; it is not produced solely by the speaker choosing to be confident.",
@@ -1096,7 +1096,7 @@ LESSONS.update({
             "For a personal introduction, share only the identity details relevant to your contribution and comfortable for you to disclose. The audience does not require access to your whole private life."
         ],
         "failure_case": "Example of what can go wrong: a manager invites everyone to be authentic but penalizes disagreement with the preferred plan. The invitation and the consequences conflict. Another failure presents one person's successful departure from a role as proof that everyone can do the same without cost.",
-        "exercise": "Write four lines: what someone was expected to do, why that was difficult for them, what help or change became available and what remains difficult. Use those facts to tell the story without relying on the phrase ‘be yourself.’",
+        "exercise": "Write four lines. Say what someone was expected to do, and why that was difficult for them. Then say what help or change became available, and what remains difficult. Use those facts to tell the story without relying on the phrase ‘be yourself.’",
         "self_check": "Does the story name a specific expectation and the person's choices? Can readers see what support changed? Have you blamed someone for conditions outside their control or treated sharing private details as proof that they belong?"
     },
     "authenticity_vs_performance": {
@@ -1105,7 +1105,7 @@ LESSONS.update({
         "principle": "Describe the public behavior you can see and keep claims about the person within what you know. A carefully rehearsed talk may express a belief the speaker holds. An emotional or awkward moment may still leave the facts uncertain. Explain what preparation or a particular role helps the speaker do; style alone cannot establish honesty or character.",
         "source_title": "Sushant Singh Rajput: inhabiting a character and speaking as oneself serve different functions",
         "source_writeup": "writeups/full-context-address-70.md",
-        "source_passages": "Caption numbers 0–19: self-reported difficulty and confidence through characters; 158–168: performance as absorbed attention and a revised success account. These are transcript positions, not verified delivery or clinical evidence. Nothing is inferred from later events in the speaker's life.",
+        "source_passages": "Caption numbers 0–19: self-reported difficulty and confidence through characters. Captions 158–168: performance as absorbed attention and a revised success account. These are transcript positions, not verified delivery or clinical evidence. Nothing is inferred from later events in the speaker's life.",
         "source_reading": [
             "The opening distinguishes confidence gained through inhabiting a character from difficulty speaking as himself. The speaker asks permission to falter. These are self-reports and anticipatory remarks, not observed diagnoses or proof that every unscripted statement is more sincere.",
             "Later, performance returns as an example of interest and attention in the present. The activity now has a different explanatory role: it illustrates absorption rather than cover for self-expression. Collapsing both passages into one psychological process would lose that difference.",
@@ -1131,7 +1131,7 @@ LESSONS.update({
         "principle": "Say what you tried to achieve and what actually happened. Then ask which part needs to change: the method, the target or the belief that reaching the target would help. Meeting an attendance target may still leave the audience's questions unanswered. Explain why you would change the measure, while keeping any missed commitments clear.",
         "source_title": "Sushant Singh Rajput: successive achievements do not resolve the original success equation",
         "source_writeup": "writeups/full-context-address-70.md",
-        "source_passages": "Caption numbers 36–74: the initial equation and admission; 85–142: acting, recognition and reported dissatisfaction; 143–168: the revised standard. Caption positions are not playback times; this is the speaker's account, not a clinical finding or proof of what caused the change.",
+        "source_passages": "Caption numbers 36–74: the initial equation and admission. Captions 85–142: acting, recognition and reported dissatisfaction. Captions 143–168: the revised standard. Caption positions are not playback times; this is the speaker's account, not a clinical finding or proof of what caused the change.",
         "source_reading": [
             "The account begins with money and recognition as ingredients of happiness and success. Admission and family celebration do not eliminate the reported sense of something missing. The disappointment concerns what the achievement was expected to deliver, not the absence of the achievement itself.",
             "A move into acting initially retains money and recognition as goals. Later success brings a reported high, costs and dissatisfaction. The sequence is therefore not simply a move from the wrong career into a passion that immediately solves everything; the old standard travels into the new setting.",
@@ -1160,7 +1160,7 @@ LESSONS.update({
         "principle": "Describe the result you hope for, then name one step someone can take now. Say who can do it, what it requires and why it may help. Keep uncertainty clear: agreeing to test an idea does not tell you whether it will work. The next step should be small enough to describe and assign.",
         "source_title": "William McRaven: collective singing and a closing return to change",
         "source_writeup": "writeups/full-context-address-67.md",
-        "source_passages": "Caption numbers 220–250: one singer becomes a group; 260–276: difficulty, recalled lessons and a future-facing close. These positions are not playback times; the training conditions and audience effects were not independently verified.",
+        "source_passages": "Caption numbers 220–250: one singer becomes a group. Captions 260–276: difficulty, recalled lessons and a future-facing close. These positions are not playback times; the training conditions and audience effects were not independently verified.",
         "source_reading": [
             "The mud-flat account describes one person singing and others joining. Conditions reportedly seem less harsh. The narrated change concerns experience and collective participation; it is not a measured change in temperature or evidence of a treatment effect.",
             "The example also depends on other people taking up the action. Removing their contribution would turn a shared event into a misleading account of one person accomplishing everything alone. The story supplies a visible action through which the speech discusses hope.",
@@ -1176,7 +1176,7 @@ LESSONS.update({
             "For a public campaign, separate the long-term vision from the immediate contribution. Explain how people can participate without claiming that each small action guarantees the whole outcome.",
             "For a personal address, describe a possibility rather than prescribing a life path. Listeners may reasonably choose different next steps under different constraints."
         ],
-        "failure_case": "Example of what can go wrong: an organizer promises that a single event will restore community trust, then interprets modest attendance as a lack of commitment. The claim outruns the action and blames participants for an unrealistic promise. Another failure supplies an inspiring future with no identifiable first step.",
+        "failure_case": "Example of what can go wrong: an organizer promises that a single event will restore community trust. The organizer then reads modest attendance as a lack of commitment. The claim outruns the action and blames participants for an unrealistic promise. Another failure supplies an inspiring future with no identifiable first step.",
         "exercise": "Write a closing in four sentences: desired future, next action, available support and what remains uncertain. Remove any guarantee that the action cannot establish. Check that the immediate contribution still sounds worthwhile.",
         "self_check": "Is the next step clear and feasible? Does hope remain distinct from prediction? Are support and uncertainty visible, and can the action be useful without promising a transformed future?"
     },
@@ -1186,7 +1186,7 @@ LESSONS.update({
         "principle": "Name what a hard task requires: preparation, coordination, deciding what comes first or asking for help. Explain how someone could obtain that skill or support. Do not assume that going through a difficult experience automatically teaches it, or that people should have to face avoidable hardship to learn.",
         "source_title": "William McRaven: composure in a narrated diving task, alongside coordination and support",
         "source_writeup": "writeups/full-context-address-67.md",
-        "source_passages": "Caption numbers 83–97: coordinated paddling and help; 139–161: fatigue and a claimed training benefit; 200–219: darkness during a diving task and composure. These are caption positions, not practical training instructions or verified safety findings.",
+        "source_passages": "Caption numbers 83–97: coordinated paddling and help. Captions 139–161: fatigue and a claimed training benefit. Captions 200–219: darkness during a diving task and composure. These are caption positions, not practical training instructions or verified safety findings.",
         "source_reading": [
             "The underwater-task passage transfers a description of darkness and danger into advice about composure in difficult moments. The named capability is more specific than simply being tough. The lesson analyzes that transfer without endorsing the literal activity or tactical account.",
             "Elsewhere, coordinated paddling emphasizes assistance and combined contribution. That context matters when interpreting the address's individual imperatives: support is present in the broader argument and should not disappear from a summary of capability.",
@@ -1212,7 +1212,7 @@ LESSONS.update({
         "principle": "Say what improved, what remains difficult and what you will do next. A successful first attempt may need more preparation when the setting changes. Name that continuing work instead of promising that the problem is solved forever. Make the commitment specific enough for someone to ask later whether you carried it out.",
         "source_title": "Dwayne Johnson with Oprah: an identity breakthrough followed by renewed difficulty in Hollywood",
         "source_writeup": "writeups/full-context-interview-24.md",
-        "source_passages": "Caption numbers 306–341: the reported wrestling breakthrough; 362–410: renewed pressure, uncertainty, work and a new ability to act. Caption positions are not playback times, and later results are not independently checked here.",
+        "source_passages": "Caption numbers 306–341: the reported wrestling breakthrough. Captions 362–410: renewed pressure, uncertainty, work and a new ability to act. Caption positions are not playback times, and later results are not independently checked here.",
         "source_reading": [
             "The wrestling account presents a consequential opportunity to speak differently after permission for microphone time is granted. The guest describes a breakthrough, but that part of the interview is not the end of the identity narrative.",
             "The later Hollywood passage says that pressure to change returned and that he spent years figuring out his identity again. The recurrence complicates the earlier never-looking-back formulation. A faithful account preserves the new difficulty instead of editing the story into a single irreversible transformation.",
@@ -1228,7 +1228,7 @@ LESSONS.update({
             "For a project handoff, document which conditions the solution assumes. The next owner needs to know what would make the earlier success insufficient.",
             "For a long-running initiative, name continuing maintenance separately from new development. A commitment should not hide unlimited work inside the word finished."
         ],
-        "failure_case": "Example of what can go wrong: a presenter announces a problem permanently solved after one pilot, then dismisses later failures as exceptions that do not count. The completion claim has become impossible to challenge. Another failure uses unfinished work as a reason to avoid ever stating an accountable commitment.",
+        "failure_case": "Example of what can go wrong: a presenter announces a problem solved for good after one pilot. The presenter then dismisses later failures as exceptions that do not count. The completion claim has become impossible to challenge. Another failure uses unfinished work as a reason to avoid ever stating an accountable commitment.",
         "exercise": "Write three columns: what is solved here, what remains uncertain and what now needs doing. Choose one unfinished task. Name who will do it, when they will review it and what they will check. Keep one sentence recognizing the work already completed.",
         "self_check": "What exactly was resolved? What changed? Is the next commitment specific and reviewable? Have you avoided both permanent-success language and the dismissal of genuine earlier progress?"
     }
@@ -1241,7 +1241,7 @@ LESSONS.update({
         "principle": "Make the first step easy to understand: what happens, how long it takes, what preparation is needed and what people are agreeing to. State any later commitment separately. Before calling participation easy, check what it requires from the person being invited, including time, travel, equipment or help.",
         "source_title": "Jennifer Aniston: a personal invitation provides a route into participation",
         "source_writeup": "writeups/full-context-address-68.md",
-        "source_passages": "Caption numbers 41–51: the Marlo Thomas invitation and gala experience; 52–55: later participation described as both rewarding and difficult. These are caption positions, not playback times; the account does not show that everyone could take part.",
+        "source_passages": "Caption numbers 41–51: the Marlo Thomas invitation and gala experience. Captions 52–55: later participation described as both rewarding and difficult. These are caption positions, not playback times; the account does not show that everyone could take part.",
         "source_reading": [
             "The address gives a particular invitation a place in the speaker's route into philanthropy. Rather than describing involvement as a spontaneous moral transformation, it names an encounter through which participation became concrete.",
             "A gala film reportedly contributes to a desire to become involved. This remains the speaker's retrospective account, not a measured conversion effect. Access to a named person's invitation and a gala also depends on circumstances that cannot be assumed for a general audience.",
@@ -1258,7 +1258,7 @@ LESSONS.update({
             "For a professional network, offer a useful first interaction without demanding personal disclosure, a public introduction or an immediate reciprocal favor."
         ],
         "failure_case": "Example of what can go wrong: an organizer advertises a casual introduction and then assigns attendees recurring shifts before they leave. The small invitation concealed the actual commitment. Another failure calls an event accessible while ignoring a fee, travel requirement or unavailable equipment.",
-        "exercise": "Write an invitation stating what to do first, how long it takes, what preparation is needed, another way to take part and any later commitment. Ask which requirement could still keep someone from joining and what you could change.",
+        "exercise": "Write an invitation that says what to do first, how long it takes and what preparation is needed. Add another way to take part, and any later commitment. Ask which requirement could still keep someone from joining and what you could change.",
         "self_check": "Can a newcomer understand the first step? Is the commitment honestly limited? Are hidden costs visible, and can someone decline further involvement without being misrepresented?"
     },
     "familiarity_to_scope": {
@@ -1267,7 +1267,7 @@ LESSONS.update({
         "principle": "Move from familiar examples to a clear statement of what your claim covers. Explain what the examples have in common and what they help explain. They do not show how common the pattern is. Unlike the pattern that moves between a total and one person, this one uses several everyday settings to explain an idea's range.",
         "source_title": "A Matrix dialogue excerpt: ordinary settings carry a sweeping account",
         "source_writeup": "writeups/full-context-scene-07.md",
-        "source_passages": "Caption numbers 31–44: naming unease; 45–58: familiar settings; 59–65: the broader metaphor. This is scripted fiction with transcript limits, not evidence of real-world control, performer beliefs or successful persuasion.",
+        "source_passages": "Caption numbers 31–44: naming unease. Captions 45–58: familiar settings. Captions 59–65: the broader metaphor. This is scripted fiction with transcript limits, not evidence of real-world control, performer beliefs or successful persuasion.",
         "source_reading": [
             "The dialogue first gives a name to an inarticulate feeling. The reply identifies the Matrix, but that textual response does not establish independent confirmation or full understanding of the account offered.",
             "The explanation then names the room, window, television, work, church and taxes. These settings connect a sweeping assertion to recognizable parts of ordinary life. Their familiarity makes the scope easier to picture without logically validating the assertion.",
@@ -1276,7 +1276,7 @@ LESSONS.update({
         "transfer": "Choose a few familiar situations that truly fit the idea you are explaining. Say what they have in common and what your claim does not cover. Use other evidence before saying the pattern is common or caused by something. Do not assume that recognizing an example means the audience agrees with your explanation.",
         "worked_title": "Introducing the idea of a handoff in a community organization",
         "before": "Handoffs are everywhere, and poor handoffs explain all our problems.",
-        "after": "In this invented briefing, a handoff occurs when a booking becomes a room setup, when a submitted article becomes an editing task, and when a returned key becomes the next host's responsibility. These situations share a transfer of information or ownership. They illustrate what we mean by a handoff; they do not show that every delay has that cause. Today we will examine the room-setup transfer, where we have a specific missing-information example.",
+        "after": "In this invented briefing, a handoff occurs at three points. A booking becomes a room setup. A submitted article becomes an editing task. A returned key becomes the next host's responsibility. These situations share a transfer of information or ownership. They illustrate what we mean by a handoff; they do not show that every delay has that cause. Today we will examine the room-setup transfer, where we have a specific missing-information example.",
         "worked_explanation": "The familiar settings establish a useful category, then the presentation narrows to one clear example. The shared connection is stated directly. The examples do not prove a general cause of organizational problems.",
         "variations": [
             "For a technical topic, choose contexts the audience actually knows and explain the common relationship. A familiar object with an unfamiliar process may still need explanation.",
@@ -1292,11 +1292,11 @@ LESSONS.update({
 LESSONS.update({
     "emotion_to_composure": {
         "title": "Tell a personal story, then return to the shared task",
-        "problem": "A personal account carries emotional weight, and you need to continue without pretending the feeling has disappeared or making the audience responsible for restoring your composure.",
+        "problem": "A personal account brings up strong feeling, and you need to continue. Do not pretend the feeling has gone. Do not make the audience responsible for helping you recover.",
         "principle": "Decide which part of a personal memory helps with the subject of the talk. After telling it, explain that connection and return to the shared task. Allow yourself to pause or leave out details you do not want to share. A planned sentence can help you find your place; it cannot guarantee how you will feel.",
         "source_title": "Taylor Swift: reported old feelings on stage and a shift toward the audience",
         "source_writeup": "writeups/full-context-interview-27.md",
-        "source_passages": "Caption numbers 317–338: the reported onstage experience and crowd response; 339–357: evolving craft and hopes for listeners. Caption positions are not playback times; no performance or emotional state was independently observed.",
+        "source_passages": "Caption numbers 317–338: the reported onstage experience and crowd response. Captions 339–357: evolving craft and hopes for listeners. Caption positions are not playback times; no performance or emotional state was independently observed.",
         "source_reading": [
             "A fan's question elicits an account of experiencing old feelings during performance. The answer describes a subsequent shift when the crowd responds. The sequence is the speaker's report of her experience, not an observation of every performance.",
             "The audience therefore appears in the account as part of the immediate setting rather than only a distant recipient of a finished song. That does not establish that audience response reliably changes emotional experience or that performers should depend on applause to continue.",
@@ -1318,8 +1318,8 @@ LESSONS.update({
     },
     "despair_to_hope": {
         "title": "Name what is hard and what can still be done",
-        "problem": "A description of helplessness leaves no room for a person's choices, but a sudden optimistic ending can erase the seriousness of what came before. The audience is asked to feel differently before being given a reason to reconsider.",
-        "principle": "After describing a difficulty, give a concrete reason that the situation may allow more than it first seemed: help is available, an option remains or a condition has changed. Explain what this new information leaves unresolved. Offer the audience a reason to reconsider without telling them how they should feel.",
+        "problem": "A description of helplessness leaves no room for a person's choices. But a sudden hopeful ending can make what came before seem less serious. The audience is asked to feel differently before being given a reason to reconsider.",
+        "principle": "After describing a difficulty, give a concrete reason that more may be possible than it first seemed. For example, help is available, an option remains or a condition has changed. Explain what this new information leaves unresolved. Offer the audience a reason to reconsider without telling them how they should feel.",
         "source_title": "The Vivekananda-labeled composite text: helplessness followed by spiritual affirmation",
         "source_writeup": "writeups/full-context-historical-01.md",
         "source_passages": "Caption numbers 257–316: storm, boat and crushing-force images followed by an affirming spiritual identity. The upload combines historical texts with damaged captions; it is not verified original delivery or evidence of listener relief.",
@@ -1344,11 +1344,11 @@ LESSONS.update({
     },
     "unity_across_scale": {
         "title": "Name what groups share without hiding their differences",
-        "problem": "A presentation needs to connect people or activities at different scales, but unity language can imply that their needs, beliefs or responsibilities are identical.",
+        "problem": "A presentation needs to connect people or activities at different scales. But words about unity can suggest that their needs, beliefs or responsibilities are the same.",
         "principle": "Name exactly what different groups share: a purpose, a question or work that depends on each other. Then explain where their needs and responsibilities differ. Hosts and visitors may both want a useful workshop while needing different information to take part. Check the shared purpose with the people concerned; saying ‘we all agree’ does not make it true.",
         "source_title": "The Vivekananda-labeled composite text: individuality, universal consciousness and connecting imagery",
         "source_writeup": "writeups/full-context-historical-01.md",
-        "source_passages": "Caption numbers 404–467: individuality, universal consciousness and an appeal to scientific unity; 553–599: colored-glass and thread imagery. These are transcript positions in a composite text, not verified original delivery or current scientific consensus.",
+        "source_passages": "Caption numbers 404–467: individuality, universal consciousness and an appeal to scientific unity. Captions 553–599: colored-glass and thread imagery. These are transcript positions in a composite text, not verified original delivery or current scientific consensus.",
         "source_reading": [
             "The argument responds to an objection about lost individuality by expanding toward universal consciousness and invoking scientific unity. This is the source's philosophical and theological claim; the invocation of science does not establish an independently verified convergence.",
             "Later imagery involving colored glass and a connecting thread returns to the question of apparent contradictions. The images offer a way to understand plurality through a common approach. They do not independently record agreement among the traditions being discussed.",
@@ -1386,7 +1386,7 @@ LESSONS.update({
         "transfer": "Write the source situation, the target situation and the exact relationship they share. Explain the target using that relationship, then state one important difference. If the analogy concerns another person's painful experience, do not presume it is welcome or equivalent to your chosen comparison. Often the more respectful choice is not to use it.",
         "worked_title": "Explaining how to review a long exhibition text",
         "before": "Editing is like a marathon, so just keep pushing until you finish.",
-        "after": "In this invented workshop, reviewing a long text can be organized like checking a route one section at a time: first confirm the opening's direction, then inspect each transition, then check the destination. The comparison concerns the order of inspection. It does not mean writing has one correct path or that you should work without breaks. For this exercise, review just the transition between the first two sections.",
+        "after": "In this invented workshop, a long text is reviewed one section at a time. First confirm where the opening is heading. Then inspect each transition, and then check the ending. The comparison concerns the order of inspection. It does not mean writing has one correct path or that you should work without breaks. For this exercise, review just the transition between the first two sections.",
         "worked_explanation": "The analogy transfers a sequence of checks and immediately limits the comparison. The limited task makes the relationship usable. It does not import endurance, competition or a single finish line merely because the image involves a route.",
         "variations": [
             "For a technical explanation, map the components explicitly and name properties that do not transfer. Familiar machinery can otherwise suggest false capabilities or failure modes.",
@@ -1403,7 +1403,7 @@ LESSONS.update({
         "principle": "Say what this part is for: judging a decision, reviewing the facts or remembering someone. A memorial can honor a relationship or contribution without settling every question about the person's choices. Keep those purposes separate; do not use a moving tribute to shut down fair questions elsewhere.",
         "source_title": "A Star Trek II excerpt: moral rationale gives way to commemoration",
         "source_writeup": "writeups/full-context-scene-11.md",
-        "source_passages": "Caption numbers 24–33: a many/few/one rationale; 44–54: memorial language and a decision not to debate wisdom; 55–59: personal tribute. This is fictional dialogue with damaged captions and unverified speaker assignments, not an ethical proof or practical instruction.",
+        "source_passages": "Caption numbers 24–33: a many/few/one rationale. Captions 44–54: memorial language and a decision not to debate wisdom. Captions 55–59: personal tribute. This is fictional dialogue with damaged captions and unverified speaker assignments, not an ethical proof or practical instruction.",
         "source_reading": [
             "The practical exchange compares many, few and one to explain why the characters act. The damaged captions do not let us reconstruct every action or the full reasoning from memory of the film.",
             "The clearer memorial passage acknowledges sorrow and treats the sacrifice as meaningful. It also says the proceedings will not debate the deceased's wisdom. That sentence marks a commemorative stance rather than supplying an argument that resolves the ethical question.",
@@ -1432,7 +1432,7 @@ LESSONS.update({
         "principle": "Acknowledge the loss before discussing any work that continues. If you describe what the loss means to you, speak for yourself and leave room for others to feel differently. Say which commitments you can make without assigning them to everyone else. Continuing a project or responsibility does not mean that grief has ended.",
         "source_title": "Erika Kirk's memorial address transcript: continuing work beside the pain of absence",
         "source_writeup": "writeups/full-context-memorial-01.md",
-        "source_passages": "Caption numbers 199–216: incomplete work distinguished from unfinished personal business; 378–414: organizational intentions; 454–456: return to personal address. These are transcript positions, not verified media times, current leadership facts or evidence of recovery.",
+        "source_passages": "Caption numbers 199–216: incomplete work distinguished from unfinished personal business. Captions 378–414: organizational intentions. Captions 454–456: return to personal address. These are transcript positions, not verified media times, current leadership facts or evidence of recovery.",
         "source_reading": [
             "The address distinguishes incomplete work from unfinished personal business while retaining the pain of missing a spouse. The coexistence matters: a statement about the relationship's meaning does not erase the stated loss.",
             "Later, the speech turns to organizational leadership, events and expansion intentions. Those are attributed plans in the source, not verified achievements or current facts. They show a move into ongoing responsibility without supplying evidence that mourning has ended.",
@@ -1458,7 +1458,7 @@ LESSONS.update({
         "principle": "Put two facts side by side: something has been lost, and some activity or responsibility continues. Do not say one caused or resolved the other unless the account supports that. This small pattern looks at how neighboring passages relate; the larger lesson is about speaking to people after a loss.",
         "source_title": "A Star Trek II excerpt: memorial loss followed by a new layer of mission narration",
         "source_writeup": "writeups/full-context-scene-11.md",
-        "source_passages": "Caption numbers 44–59: sorrow and personal tribute; 60–75: music markers and mission narration. This is fictional material with damaged captions and unverified edit continuity, not evidence that grief ends or that a musical transition causes an audience response.",
+        "source_passages": "Caption numbers 44–59: sorrow and personal tribute. Captions 60–75: music markers and mission narration. This is fictional material with damaged captions and unverified edit continuity, not evidence that grief ends or that a musical transition causes an audience response.",
         "source_reading": [
             "The memorial passage acknowledges sorrow while connecting the death to protected new life. It treats the sacrifice as meaningful within the fictional account, but that interpretation does not establish an obligation for real people to find equivalent meaning in loss.",
             "The personal tribute is followed by music markers and continuing exploration in mission narration. The latter is a new narrative layer. The available text supports identifying its place after the memorial, not reconstructing the exact edit, performance or musical effect.",
@@ -1484,7 +1484,7 @@ LESSONS.update({
         "principle": "Say when you turn from one person or group to another, and why the new group matters. Be clear about what you are asking of each group. Turning to a larger audience does not answer an earlier objection; keep unanswered questions visible. This differs from a general invitation because it is about changing who is being addressed.",
         "source_title": "A Scarface excerpt: interpersonal criticism becomes an accusation against observers",
         "source_writeup": "writeups/full-context-scene-06.md",
-        "source_passages": "Caption numbers 59–79: a reply challenging conduct and responsibility; 89–107: the speaker turns to the people watching and criticizes them. This is scripted fiction with damaged captions and uncertain speaker turns. The scene has not been checked against the video and is not a model of respectful conduct.",
+        "source_passages": "Caption numbers 59–79: a reply challenging conduct and responsibility. Captions 89–107: the speaker turns to the people watching and criticizes them. This is scripted fiction with damaged captions and uncertain speaker turns. The scene has not been checked against the video and is not a model of respectful conduct.",
         "source_reading": [
             "The earlier reply challenges supposed moral superiority and asks about practical responsibilities. Those criticisms remain part of the exchange and matter when interpreting the later speech.",
             "A plural address broadens the rhetorical audience and accuses observers of needing someone to label as bad. The speaker redirects moral scrutiny toward those judging him. The textual shift is visible even though exact on-screen addressees and scene blocking were not verified.",
