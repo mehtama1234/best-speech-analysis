@@ -24,7 +24,7 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from house_style_site import (  # noqa: E402
-    ROOT, WRITEUPS, counts, esc, fold_sections, hero, labels_key, next_step, numlabel, page, pipeline_figure, rel,
+    ROOT, WRITEUPS, counts, esc, fold_sections, hero, icon, scale_bars, labels_key, next_step, numlabel, page, pipeline_figure, rel,
     render_markdown,
 )
 
@@ -262,19 +262,19 @@ class Site:
         out = WRITEUPS / "index.html"
         r = lambda p: rel(out, p)  # noqa: E731
         routes = [
-            ("Write a talk", "A practice book with seven speaking problems and 55 entries. Each entry has an exercise. The book ends with a full sample talk.",
+            ("pencil", "Write a talk", "A practice book with seven speaking problems and 55 entries. Each entry has an exercise. The book ends with a full sample talk.",
              "Measured", "speaking-patterns-fieldbook.html", "Open the practice book"),
-            ("Learn the method", "One lesson, step by step. You start from a real example and put it in your own words. Then you practise it and ask a listener what they heard.",
+            ("check", "Learn the method", "One lesson, step by step. You start from a real example and put it in your own words. Then you practise it and ask a listener what they heard.",
              "", r(self.pages["writeups/start-here.md"]), "Start here"),
-            ("Choose a talk shape", "Six talk shapes, each a full order of steps for a whole talk. Each step has a tool to practise it.",
+            ("nodes", "Choose a talk shape", "Six talk shapes, each a full order of steps for a whole talk. Each step has a tool to practise it.",
              "Measured", "presentation-pattern-atlas.html", "Open the pattern atlas"),
-            ("Explain the project to others", "A plain guide for people who will review or share this work.", "", "stakeholder-tutorial.html", "Read the guide"),
-            ("Browse every pattern", "Search all 55 patterns. Each one has examples from the sources and ways to use it.",
+            ("badge", "Explain the project to others", "A plain guide for people who will review or share this work.", "", "stakeholder-tutorial.html", "Read the guide"),
+            ("lines", "Browse every pattern", "Search all 55 patterns. Each one has examples from the sources and ways to use it.",
              "Measured", "amazing-presentation-patterns.html", "Open the pattern browser"),
-            ("Read every write-up", f"All {n_docs} written reports from the project, each shown as a page.", "Measured", r(READ / "index.html"), "Open the library"),
+            ("database", "Read every write-up", f"All {n_docs} written reports from the project, each shown as a page.", "Measured", r(READ / "index.html"), "Open the library"),
         ]
-        cards = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}{numlabel(lab) if lab else ""}</p><a href="{esc(h)}">{esc(a)} &rarr;</a></li>'
-                        for t, d, lab, h, a in routes)
+        cards = "".join(f'<li><h3>{icon(ic)}<span>{esc(t)}</span></h3><p>{esc(d)}{numlabel(lab) if lab else ""}</p><a href="{esc(h)}">{esc(a)} &rarr;</a></li>'
+                        for ic, t, d, lab, h, a in routes)
         figure = pipeline_figure(
             [("Source list", "480 videos"), ("Transcripts", "395 with words"), ("Project reviews", "395, read once each"),
              ("Patterns", "55 possible"), ("Outside check", "Not run")],
@@ -289,12 +289,19 @@ class Site:
             ("Jobs passed", "0 of 18", "speaking jobs have passed every check", "Measured"),
             ("Audience effect", "Not known", "no audience test yet", "Not known"),
         ], "The study in numbers")
+        to_scale = scale_bars(
+            [("Videos in the source list", 480, False), ("Videos whose transcript has words", 395, True)],
+            title="How many listed videos have a transcript with words", unit="videos", n=2,
+            caption="Both bars count videos on the same scale, and both start at the same baseline. Each transcript with words was read once by the project.",
+            source="research/corpus-overview.json (video_count, nonempty_transcript_count)",
+        )
         body = f"""<main id="main" class="rs-main">
 {hero(kicker=["Speech study", "Home"], title_html="How talks are built, <em>read from real transcripts.</em>",
       opening=["This site holds one project's study of public speeches, interviews and conversations. It is for anyone who plans, gives or reviews a talk. You will find ways to open, explain, answer and close a talk. Each comes with a real example and a short exercise.",
                "The patterns are early findings, not proven rules. The project read each transcript once, on its own. Nobody outside the project has checked those readings. Nobody has tested the patterns on an audience."],
       figure_html=figure, meta=["possible patterns", "outside check: not run"])}
 {numbers}
+{to_scale}
 {labels_key()}
 <section aria-labelledby="routes-h"><h2 id="routes-h">Where to go</h2><ul class="rs-routes">{cards}</ul></section>
 <section class="rs-limits" aria-labelledby="limits-h"><h2 id="limits-h">What this study cannot tell you yet</h2>
