@@ -790,10 +790,10 @@ Core: 50 captions; prior reviewed-context overlap: 0.
 - **core** `xwbI8VOsDTo:00047` 252.91–272.6 s: The message never get across, but most importantly,if you are a person who is a role model – if
 - **core** `xwbI8VOsDTo:00048` 272.6–278.289 s: you’re a person who has been admired, anythingyou say could be believed, anything you utter
 - **core** `xwbI8VOsDTo:00049` 278.289–282.389 s: could be taken as truth.
-- **boundary_context** `xwbI8VOsDTo:00050` 282.389–289.87 s: My friend Nasser, he loved his father, idealizedhis father, he would do anything to make him
+- **boundary_context** `xwbI8VOsDTo:00050` 282.389–289.87 s: My friend [name withheld], he loved his father, idealizedhis father, he would do anything to make him
 - **boundary_context** `xwbI8VOsDTo:00051` 289.87–296.259 s: happy, but his father was the kind of personwho was not easy to impress and year after
-- **boundary_context** `xwbI8VOsDTo:00052` 296.259–299.86 s: year Nasser tried and his father’s like‘no’.
-- **boundary_context** `xwbI8VOsDTo:00053` 299.86–308.13 s: First year in college, Nasser have got straightA’s and he thought to himself this is it,
+- **boundary_context** `xwbI8VOsDTo:00052` 296.259–299.86 s: year [the friend] tried and his father’s like‘no’.
+- **boundary_context** `xwbI8VOsDTo:00053` 299.86–308.13 s: First year in college, [the friend] have got straightA’s and he thought to himself this is it,
 - **boundary_context** `xwbI8VOsDTo:00054` 308.13–311.449 s: this is what will finally make my dad proud.
 
 ## blind-v1:iStBvF0ALUc:0001
