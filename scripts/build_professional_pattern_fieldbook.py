@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 from fieldbook_editorial_lessons import LESSONS, READING_ROUTES
+from house_style_site import WRITEUPS, hero, icon, page, pipeline_figure, rel
 from fieldbook_book_sections import INTRODUCTION, WORKED_PRESENTATION, CONCLUSION, COMPANION_GUIDE
 from fieldbook_core_chapters import JOB_CHAPTERS
 from fieldbook_public_source_readings import PUBLIC_SOURCE_READINGS
@@ -406,12 +407,12 @@ def main() -> int:
     document = render(data)
     e = html.escape
     chapters = '<section class="chapters" id="core-jobs"><h2>Seven common presentation problems</h2><p>Start with the problem your talk needs to solve. Each chapter explains one, reads a real transcript example, says what that example cannot tell us, and gives you an exercise.</p><p><a href="speaking-patterns-fieldbook.md">Read the manuscript</a> · <a href="#pattern-catalog">Browse the 55 speaking patterns</a> · <a href="cross-repo-communication-source-map.md">See all speech, humor and communication sources</a> · <a href="fieldbook-editorial-brief.md">How this book was prepared</a></p><nav aria-label="Presentation problems" id="job-contents"><ol>'
-    chapters += "".join(f'<li><a href="#job-{e(chapter["id"])}">{e(chapter["title"])}</a></li>' for chapter in JOB_CHAPTERS)
+    chapters += "".join(f'<li><a href="#job-{e(chapter["id"])}">{icon(JOB_ICONS[chapter["id"]])}{e(chapter["title"])}</a></li>' for chapter in JOB_CHAPTERS)
     chapters += "</ol></nav>"
     for chapter in JOB_CHAPTERS:
         chapters += (
             f'<article class="chapter job-chapter" id="job-{e(chapter["id"])}">'
-            f'<p class="eyebrow">Speaking job</p><h2>{e(chapter["title"])}</h2>'
+            f'<p class="eyebrow">Speaking job</p><h2>{icon(JOB_ICONS[chapter["id"]])}{e(chapter["title"])}</h2>'
             f'<p class="job-question"><strong>Ask:</strong> {e(chapter["question"])}</p>'
             f'<h3>Main point</h3><p>{e(chapter["principle"])}</p>'
             f'<h3>A way to do it</h3><ol>{"".join("<li>" + e(step) + "</li>" for step in chapter["method"])}</ol>'
@@ -612,28 +613,6 @@ def main() -> int:
     document = document.replace("__FIELD_BOOK_CONTENT__", chapters)
     document = document.replace("Read the <a href='external-review-launch-manifest.md'>validation boundary</a> for the independent evidence still required.", "Read the <a href='#source-notes'>source and attribution notes</a> for the limits of these readings.")
     document = document.replace("<section class='catalog'>", "<section class='catalog' id='pattern-catalog'>")
-    document = document.replace('</style>', '''
-.chapter{max-width:780px;margin:48px auto 72px;font-size:1.08rem}
-header .nav{flex-wrap:wrap}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.case-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-@media(max-width:760px){.part-heading h2{font-size:1.5rem;overflow-wrap:anywhere}}
-.source-index{max-width:780px;margin:0 auto 60px}.source-index li{margin-bottom:16px;break-inside:avoid}
-@media print{body{background:#fff!important}.footer-note{display:none}.reading-route,.pattern-source-tail{break-inside:avoid}.source-example>p:first-child,.source-example>p:nth-child(2){break-after:avoid}.chapter p,.book-section p{orphans:3;widows:3}.part-heading + .chapter{break-before:auto}}
-.part-heading{margin:64px 0 24px;padding:28px;color:#fff;background:#17324d}.part-heading h2{font-size:2rem;margin:0 0 12px}.part-heading p{max-width:760px;margin:0}
-@media print{header.part-heading{display:block!important;background:none;color:#192126;border-bottom:1px solid #aaa;break-before:page;break-after:avoid}}
-.book-section{max-width:780px;margin:48px auto 72px;font-size:1.08rem}.book-section h2{font-size:2.4rem;line-height:1.2}.book-section h3{margin-top:32px;font-size:1.5rem}@media print{.book-section{break-before:page;font-size:11pt}.book-section h2,.book-section h3{break-after:avoid}}
-.job-chapter{border-top:3px solid var(--coral);padding-top:28px}.job-chapter h2{font-size:2.4rem;line-height:1.15}.job-chapter h3{font-size:1.45rem;margin-top:32px}.source-case{border-left:4px solid var(--blue);padding:2px 20px;margin:26px 0}.job-question,.index-note{background:#fff5dc;padding:16px 20px}.pattern-links{font-size:.92rem;color:var(--muted)}ul.pattern-links{margin-top:0}.print-index{display:none}.print-index li{margin:0 0 22px}.print-index li p{margin:4px 0}
-.theme-overview{max-width:780px;margin:48px auto 72px}.theme-overview .theme-item{border-top:1px solid var(--line);padding:12px 0 20px;break-inside:avoid}.theme-overview .theme-item h3{margin:16px 0 8px;font-size:1.4rem}.theme-overview .theme-item p{margin:8px 0}
-.subtheme-overview .subtheme-group{margin:38px 0}.subtheme-overview .subtheme-group>h3{font-size:1.8rem}.subtheme-overview .theme-item h4{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;margin:12px 0}.subtheme-overview .theme-item p{font-size:.98rem}
-@media print{.print-index{display:block!important;break-before:page;max-width:780px;margin:0 auto;font-size:9.5pt}.catalog{display:none!important}.job-chapter{break-before:page}.core-chapters{display:block}.chapters>nav{display:block}.chapters>nav ol{columns:2;column-gap:32px;margin:20px 0 0;padding-left:24px}.chapters>nav li{break-inside:avoid;margin:0 0 10px}.chapters>nav a{text-decoration:none}}
-.chapter h3{font-size:2.2rem;line-height:1.2}.chapter h4{margin:30px 0 10px;font-size:1.2rem}
-.chapter h5{font-size:1rem;margin:0}.source-note{font-size:.88rem;color:#52616a}
-.chapter-return{font-size:.9rem}#lesson-contents{display:grid;grid-template-columns:1fr 1fr;gap:24px}.reading-route{border-top:2px solid #d66b4e;padding:12px 0}.reading-route h3{font-size:1.5rem;margin:4px 0}.reading-route p{font-size:.95rem}#lesson-contents li{break-inside:avoid;margin-bottom:10px}a:focus-visible,button:focus-visible{outline:3px solid #d66b4e;outline-offset:4px}
-.before-after{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#edf2f4;padding:22px}
-dialog{max-width:760px;width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid #cfcac1;border-radius:8px;padding:24px}
-dialog::backdrop{background:#17324d99}dialog h2{font-size:1.8rem}dialog button{font:inherit;padding:8px 16px}
-@media(max-width:760px){.before-after{grid-template-columns:1fr}.chapter h3{font-size:1.7rem}#lesson-contents{grid-template-columns:1fr}}
-@media print{header,.featured,.catalog,dialog,.chapter-return{display:none!important}.hero{background:none!important;color:#192126;padding:0}.hero p{color:#192126;font-size:11pt;line-height:1.4;margin:4px 0}.hero h1{font-size:36pt;margin:8px 0 12px}.facts{display:none!important}.wrap{max-width:none;padding:0}.chapter{break-before:page;margin:0;max-width:none;font-size:11pt}.chapter h3{font-size:24pt}.chapter h4,.chapter h5{break-after:avoid}.before-after{display:block;background:none;border:1px solid #aaa}.before-after>div+div{margin-top:14px}.source-note{font-size:9pt}.intro{display:block;margin-bottom:8px}a{color:inherit}main{padding:0}@page{margin:20mm}}
-</style>''')
     document = document.replace("<script id='fieldbook-data'", '<dialog id="move-dialog" aria-labelledby="move-title"><button id="close-move" type="button">Close</button><div id="move-content"></div></dialog><script id=\'fieldbook-data\'')
     OUTPUT.write_text(document)
     manuscript = [
@@ -691,19 +670,33 @@ dialog::backdrop{background:#17324d99}dialog h2{font-size:1.8rem}dialog button{f
     return 0
 
 
+# An icon for each of the seven problems, from the house kit (the same icons the pattern atlas gives its talk shapes).
+JOB_ICONS = {"route": "nodes", "explain": "question", "change": "lines", "answer": "shield",
+             "responsibility": "badge", "relationship": "open-circle", "next-step": "check"}
+
+
+def book_figure() -> str:
+    """The house drawing for the book: the steps of "How to use this book" as a path, the last one in rust."""
+    return pipeline_figure(
+        [("Name the job", "what listeners need"), ("Choose a chapter", "that fits the job"),
+         ("Read the example", "and its limits"), ("Try it yourself", "in your own words")],
+        3, None, title="How to use this book",
+        caption="The steps in “How to use this book”, below, drawn as a path. The last step, trying the move with your own facts, is in rust.")
+
+
 def render(data: str) -> str:
-    return f"""<!doctype html>
-<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<meta name='description' content='Seven presentation chapters, 22 main themes, 33 smaller speaking moves, examples and exercises.'>
-<title>The Speaking Patterns Fieldbook</title><style>
-:root{{--ink:#192126;--muted:#657078;--paper:#fbfaf7;--card:#fff;--line:#e4e0d8;--navy:#17324d;--coral:#d66b4e;--gold:#d9a441;--blue:#2c668d}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}}a{{color:var(--blue)}}.serif,h1,h2,h3{{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}}.wrap{{max-width:1180px;margin:auto;padding:0 24px}}header{{background:var(--navy);color:#fff;padding:22px 0;border-bottom:5px solid var(--coral)}}header .nav{{display:flex;justify-content:space-between;gap:20px;align-items:center}}header a{{color:#fff;text-decoration:none;font-weight:700}}.eyebrow,.tag{{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:800}}.hero{{padding:78px 0 65px;background:linear-gradient(135deg,#17324d 0%,#254f69 58%,#d66b4e 160%);color:#fff}}.hero h1{{font-size:clamp(2.8rem,7vw,6.6rem);line-height:.98;max-width:900px;margin:16px 0 25px}}.hero p{{font-size:1.2rem;max-width:720px;color:#e8eef0}}.hero .facts{{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}}.fact{{border:1px solid #ffffff45;background:#ffffff12;border-radius:99px;padding:8px 15px}}main{{padding:45px 0 90px}}.intro{{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-bottom:55px}}.intro h2{{font-size:2.4rem;margin-top:0}}.note{{background:#fff5dc;border-left:5px solid var(--gold);padding:19px 22px;border-radius:4px}}.featured{{margin:40px 0 68px}}.featured h2,.catalog h2{{font-size:2.5rem}}.case-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}}.case{{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--coral);padding:24px;border-radius:5px;box-shadow:0 7px 20px #17324d0b}}.case h3{{font-size:1.45rem;margin:9px 0}}.case .principle{{font-size:1.03rem}}.case details{{margin-top:14px}}summary{{cursor:pointer;color:var(--blue);font-weight:750}}.case .label{{color:var(--coral);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}}.controls{{position:sticky;top:0;z-index:3;background:#fbfaf7ee;backdrop-filter:blur(10px);padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}}input,select{{font:inherit;padding:11px 13px;border:1px solid #cfcac1;border-radius:4px;background:#fff}}#search{{flex:1;min-width:250px}}.catalog-head{{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:20px}}.catalog-head p{{color:var(--muted)}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:15px}}.card{{background:#fff;border:1px solid var(--line);border-radius:5px;padding:20px;min-height:245px;display:flex;flex-direction:column}}.card h3{{font-size:1.25rem;margin:7px 0}}.card .form{{color:var(--blue);font-weight:650}}.card .use{{color:var(--muted);font-size:.93rem}}.card button{{margin-top:auto;align-self:start;border:0;background:var(--navy);color:#fff;padding:9px 12px;border-radius:4px;cursor:pointer;font:inherit}}.card[hidden]{{display:none}}.footer-note{{margin-top:55px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:.9rem}}@media(max-width:760px){{.intro{{grid-template-columns:1fr}}.hero{{padding-top:55px}}.catalog-head{{display:block}}}}
-</style><style>@media(max-width:760px){{.hero h1{{overflow-wrap:anywhere}}}}</style></head><body id='top'><header><div class='wrap nav'><a href='#top'>Clear speaking, in practice</a><span>The Speaking Patterns Fieldbook</span></div></header>
-<section class='hero'><div class='wrap'><div class='eyebrow'>A practical guide to clearer presentations</div><h1>Plan a clearer presentation.</h1><p>Use these seven chapters to explain ideas, tell useful stories, answer hard questions and make clear requests. The index groups 55 ideas into 22 main themes and 33 smaller patterns. Examples come from 17 selected transcript analyses. The wider project has full transcript reviews of 395 of its 480 videos, but this book does not repeat that review. No outside reviewer or listener study has tested these ideas.</p><div class='facts'><span class='fact'>7 practical chapters</span><span class='fact'>22 main themes</span><span class='fact'>33 smaller patterns</span><span class='fact'>17 source analyses</span></div></div></section>
-<main><div class='wrap'><section class='intro'><div><h2>Try the move in your own words.</h2><p>Use this book to make your point clearer, explain an unfamiliar idea, answer a hard question or give your audience a useful next step.</p><p>The examples show possible choices, not a style to copy. Use facts you can support and language that sounds like you.</p></div><div class='note'><b>How to use this book</b><ol><li>Name what you want your audience to understand or do.</li><li>Choose one of the seven chapters that fits that job.</li><li>Read the source example and its limits.</li><li>Try the idea with your own facts, then check what a listener understood.</li></ol></div></section>
+    body = f"""<main id="main" class="rs-main fb-book">
+{hero(kicker=["Practice book", "A practical guide to clearer presentations"], title_html="Plan a clearer <em>presentation.</em>",
+      opening=["Use these seven chapters to explain ideas, tell useful stories, answer hard questions and make clear requests. The index groups 55 ideas into 22 main themes and 33 smaller patterns. Examples come from 17 selected transcript analyses.",
+               "The wider project has full transcript reviews of 395 of its 480 videos, but this book does not repeat that review. No outside reviewer or listener study has tested these ideas."],
+      figure_html=book_figure(), meta=["7 practical chapters", "22 main themes", "33 smaller patterns", "17 source analyses"])}
+<div class='wrap'><section class='intro'><div><h2>Try the move in your own words.</h2><p>Use this book to make your point clearer, explain an unfamiliar idea, answer a hard question or give your audience a useful next step.</p><p>The examples show possible choices, not a style to copy. Use facts you can support and language that sounds like you.</p></div><div class='note'><b>How to use this book</b><ol><li>Name what you want your audience to understand or do.</li><li>Choose one of the seven chapters that fits that job.</li><li>Read the source example and its limits.</li><li>Try the idea with your own facts, then check what a listener understood.</li></ol></div></section>
 <section class='core-chapters'><div id='core-chapters-container'>__FIELD_BOOK_CONTENT__</div></section>
 <section class='catalog' id='pattern-catalog'><div class='eyebrow'>Pattern list</div><div class='catalog-head'><h2>55 speaking patterns—not 55 proven rules</h2><p id='count'></p></div><p class='index-note'>These are possible patterns noticed in transcript searches. The counts are search matches, not checked examples. Open an entry for a plain-language explanation, a made-up before-and-after example, a practice task and source notes.</p><div class='controls'><input id='search' type='search' placeholder='Search patterns, examples or presentation problems'><select id='category'><option value=''>All patterns</option><option value='core_theme'>Main themes</option><option value='structural_subtheme'>Structure patterns</option><option value='additional_subtheme'>Other patterns</option></select></div><div id='cards' class='grid'></div></section><p class='footer-note'>Other reviewers have not checked this advice, and we have not tested it with audiences. A pattern appearing often in search results does not show that it caused a response or will work in every setting. Read <a href='fieldbook-editorial-handoff.md'>what still needs review</a> for details.</p></div></main>
-<script id='fieldbook-data' type='application/json'>{data}</script><script>
+"""
+    return page(OUTPUT, title="The Speaking Patterns Fieldbook",
+                description="Seven presentation chapters, 22 main themes, 33 smaller speaking moves, examples and exercises.",
+                body=body + f"""<script id='fieldbook-data' type='application/json'>{data}</script><script>
 const model=JSON.parse(document.getElementById('fieldbook-data').textContent),cards=document.getElementById('cards'),count=document.getElementById('count'),search=document.getElementById('search'),category=document.getElementById('category');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 const categoryName=v=>({{core_theme:'Main theme',structural_subtheme:'Structure pattern',additional_subtheme:'Other pattern'}}[v]||'Pattern');
@@ -719,7 +712,8 @@ cards.addEventListener('click',event=>{{
 }});
 document.getElementById('close-move').onclick=()=>dialog.close();
 search.setAttribute('aria-label','Search the 55 speaking patterns');category.setAttribute('aria-label','Filter speaking patterns by type');
-search.oninput=renderCards;category.onchange=renderCards;renderCards();</script></body></html>"""
+search.oninput=renderCards;category.onchange=renderCards;renderCards();</script>""",
+                extra_head=f'<link rel="stylesheet" href="{rel(OUTPUT, WRITEUPS / "site/fieldbook.css")}">\n')
 
 
 if __name__ == "__main__":

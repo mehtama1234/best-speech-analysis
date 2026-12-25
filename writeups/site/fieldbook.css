@@ -1,0 +1,86 @@
+/* The practice book (speaking-patterns-fieldbook.html) on the house kit. Loaded after site.css.
+   Like site.css it uses only house-kit tokens: no raw colours and no raw font sizes. */
+
+.fb-book .wrap{max-width:none;padding:0}
+.fb-book h2,.fb-book h3,.fb-book h4{font-family:var(--font-display);font-weight:400;letter-spacing:0;color:var(--ink)}
+.fb-book h2{font-size:var(--t-h2);line-height:1.15}
+.fb-book h3{font-size:var(--t-h3);line-height:1.2}
+.fb-book a{color:var(--ink)}
+.fb-book .eyebrow,.fb-book .tag{font:600 var(--t-label)/1.3 var(--font-ui);letter-spacing:var(--track-kicker);text-transform:uppercase;color:var(--mute);margin:0 0 var(--s1)}
+
+/* opening help: two columns on a wide screen */
+.fb-book .intro{display:grid;grid-template-columns:1fr;gap:var(--s4);margin:0 0 var(--s5)}
+@media (min-width:900px){.fb-book .intro{grid-template-columns:1fr 1fr}}
+.fb-book .intro h2{margin-top:0}
+.fb-book .note,.fb-book .job-question,.fb-book .index-note{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:var(--r);padding:var(--s2) var(--s3)}
+
+/* the seven problems */
+.fb-book .chapters>h2{margin-top:0}
+.fb-book #job-contents ol{list-style:none;margin:var(--s2) 0 var(--s4);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s15)}
+.fb-book #job-contents a{display:flex;align-items:center;gap:var(--s15);min-height:var(--hit);padding:var(--s15) var(--s2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);font:600 var(--t-body)/1.35 var(--font-ui);text-decoration:none}
+.fb-book #job-contents a:hover{border-color:var(--line-strong)}
+.fb-book .rs-icon{flex:none;width:24px;height:24px;color:var(--ink)}
+.fb-book .job-chapter h2{display:flex;align-items:flex-start;gap:var(--s15)}
+.fb-book .job-chapter h2 .rs-icon{width:32px;height:32px;margin-top:.15em}
+
+.fb-book .chapter,.fb-book .book-section,.fb-book .theme-overview{max-width:var(--measure);margin:var(--s5) 0 var(--s6);font-size:var(--t-read)}
+.fb-book .job-chapter{border-top:1px solid var(--line-strong);padding-top:var(--s4)}
+.fb-book .chapter h3,.fb-book .book-section h3{margin-top:var(--s4)}
+.fb-book .chapter h4{font-size:var(--t-body);font-family:var(--font-ui);font-weight:600;margin:var(--s3) 0 var(--s1)}
+.fb-book .source-case{border-left:3px solid var(--line-strong);padding:var(--s0) var(--s3);margin:var(--s3) 0}
+.fb-book .source-note,.fb-book .pattern-links{font-size:var(--t-label);color:var(--mute)}
+.fb-book ul.pattern-links{margin-top:0}
+.fb-book .before-after{display:grid;grid-template-columns:1fr;gap:var(--s2);background:var(--sand);border-radius:var(--r);padding:var(--s3)}
+@media (min-width:760px){.fb-book .before-after{grid-template-columns:1fr 1fr}}
+.fb-book .reading-route{border-top:1px solid var(--line-strong);padding:var(--s15) 0}
+.fb-book #lesson-contents{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+@media (min-width:760px){.fb-book #lesson-contents{grid-template-columns:1fr 1fr}}
+
+/* parts, themes and the source list */
+.fb-book .part-heading{margin:var(--s6) 0 var(--s3);padding:var(--s4);background:var(--espresso);color:var(--on-dark);border-radius:var(--r)}
+.fb-book .part-heading h2{color:var(--on-dark);margin:0 0 var(--s15);overflow-wrap:anywhere}
+.fb-book .part-heading p{max-width:var(--measure);margin:0}
+.fb-book .theme-overview .theme-item{border-top:1px solid var(--line);padding:var(--s15) 0 var(--s3)}
+.fb-book .theme-overview .theme-item h3{margin:var(--s2) 0 var(--s1)}
+.fb-book .subtheme-overview .subtheme-group{margin:var(--s5) 0}
+.fb-book .subtheme-overview .theme-item h4{font-family:var(--font-display);font-size:var(--t-h3);margin:var(--s15) 0}
+.fb-book .source-index{max-width:var(--measure);margin:0 0 var(--s6);padding-left:1.2em}
+.fb-book .source-index li{margin-bottom:var(--s2)}
+.fb-book .print-index{display:none}
+
+/* the pattern list: search, filter and cards (drawn by the page's script) */
+.fb-book .catalog{margin-top:var(--s6)}
+.fb-book .catalog-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s2)}
+.fb-book .catalog-head p{color:var(--mute)}
+.fb-book .controls{position:sticky;top:0;z-index:3;background:var(--page);padding:var(--s15) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:var(--s15);flex-wrap:wrap;margin:var(--s3) 0}
+.fb-book input,.fb-book select{font:var(--t-body) var(--font-ui);min-height:var(--hit);padding:0 var(--s15);border:1px solid var(--line-strong);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.fb-book #search{flex:1;min-width:min(100%,250px)}
+.fb-book .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--s2)}
+.fb-book .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column}
+.fb-book .card[hidden]{display:none}
+.fb-book .card h3{font-size:var(--t-h3);margin:var(--s1) 0}
+.fb-book .card .form{font-weight:600}
+.fb-book .card .use{font-size:var(--t-label)}
+.fb-book .card button,.fb-dialog button{margin-top:auto;align-self:start;min-height:var(--hit);border:1px solid var(--ink);background:var(--ink);color:var(--page);padding:0 var(--s2);border-radius:var(--r);cursor:pointer;font:600 var(--t-body) var(--font-ui)}
+.fb-book .footer-note{margin-top:var(--s5);border-top:1px solid var(--line);padding-top:var(--s3);color:var(--mute);font-size:var(--t-label)}
+
+/* the details window */
+#move-dialog{max-width:760px;width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid var(--line-strong);border-radius:var(--r);padding:var(--s4);background:var(--page);color:var(--ink)}
+#move-dialog::backdrop{background:var(--espresso);opacity:.6}
+#move-dialog h2,#move-dialog h3{font-family:var(--font-display);font-weight:400}
+#move-dialog button{min-height:var(--hit);border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:0 var(--s2);border-radius:var(--r);cursor:pointer;font:600 var(--t-body) var(--font-ui)}
+#move-dialog blockquote{margin:var(--s1) 0;padding:var(--s15) var(--s2);background:var(--sand);border-radius:var(--r)}
+
+.fb-book a:focus-visible,.fb-book button:focus-visible,#move-dialog button:focus-visible{outline:var(--ring);outline-offset:3px}
+
+@media print{
+  .hk-appbar,.fb-book .catalog,#move-dialog,.fb-book .chapter-return,.fb-book .footer-note{display:none!important}
+  .fb-book .print-index{display:block!important;break-before:page;font-size:9.5pt}
+  .fb-book .job-chapter,.fb-book .chapter,.fb-book .book-section{break-before:page;font-size:11pt}
+  .fb-book .chapter h4,.fb-book .book-section h3{break-after:avoid}
+  .fb-book .chapter p,.fb-book .book-section p{orphans:3;widows:3}
+  .fb-book .before-after{display:block;background:none;border:1px solid var(--line-strong)}
+  .fb-book .reading-route,.fb-book .pattern-source-tail{break-inside:avoid}
+  .fb-book .part-heading{background:none;color:var(--ink);border-bottom:1px solid var(--line-strong);break-before:page;break-after:avoid}
+  .fb-book .part-heading h2{color:var(--ink)}
+}

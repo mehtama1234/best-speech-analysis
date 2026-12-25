@@ -38,6 +38,13 @@ The house kit is the vendored copy in `writeups/kit/` and `writeups/house-kit/`.
 | --- | --- | --- | --- | --- | --- |
 | Fig. 1 · Five of the library's groups, with how many files each holds | Isometric scene, one rust focus | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Measured | the Markdown files the reader site lists |
 
-### Practice book and pattern browser
+### Practice book (`writeups/speaking-patterns-fieldbook.html`)
 
-These two pages are not on the house kit yet. Their drawings come with the pull requests that move them onto it.
+| Drawing | Kind | Origin | Kit source | Label | Data |
+| --- | --- | --- | --- | --- | --- |
+| Fig. 1 · How to use this book | Isometric scene, one rust focus (the last step) | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Illustrative (step names only, no numbers) | the steps of the book's own "How to use this book" note |
+| Icons on the seven problems: nodes, question, lines, shield, badge, open-circle, check | Line icons | Reused | `writeups/kit/glyphs/icons/` through `icon()`; the same icons as the atlas's talk shapes where the job matches | None (no numbers) | None |
+
+### Pattern browser
+
+This page is not on the house kit yet. Its drawing comes with the pull request that moves it onto it.
