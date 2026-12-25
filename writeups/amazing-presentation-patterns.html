@@ -50,6 +50,7 @@ const count = document.querySelector("#count");
 const esc = value => String(value || "").replace(/[&<>"']/g, function(char) {
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
 });
+const many = (n, word) => esc(n) + " " + word + (Number(n) === 1 ? "" : "s");
 function render() {
   const query = document.querySelector("#search").value.toLowerCase().trim();
   const category = document.querySelector("#category").value;
@@ -66,13 +67,14 @@ function render() {
       : "source record";
     return "<article class='card'><span class='tag'>" + esc(item.category) + "</span>" +
       "<h2>" + esc(item.id) + "</h2><p class='form'>" + esc(item.form) + "</p>" +
-      "<p class='stats'>" + esc(item.video_count) + " canonical videos · " + esc(item.source_count) + " canonical records<br>" +
-      esc(item.direct_recovered_video_count) + " direct recovery candidates (" + esc(item.direct_recovered_flagged_video_count) + " flagged) · " +
-      esc(item.alternate_source_video_count) + " alternate-source candidates · " + esc(item.external_transcript_video_count) + " external candidates</p>" +
+      "<p class='stats'>Found in " + many(item.video_count, "main video") + ", in " + many(item.source_count, "record") + " from them.<br>" +
+      "Possible matches nobody has checked: " + many(item.direct_recovered_video_count, "recovered transcript") + " (" +
+      esc(item.direct_recovered_flagged_video_count) + " with a transcript quality warning) · " +
+      many(item.alternate_source_video_count, "transcript") + " from other sources · " + many(item.external_transcript_video_count, "outside transcript") + "</p>" +
       "<p class='use'><strong>How to use:</strong> Turn each stage of this form into one sentence in your own presentation. Add a concrete example, name the condition or limit, then ask a listener to restate the point.</p>" +
-      "<button class='draft' data-pattern='" + esc(item.id) + "'>Download local worksheet</button> " +
-      "<details><summary>Open source anchor</summary><p><strong>Video:</strong> <code>" + esc(item.example_video) +
-      "</code><br><strong>Corpus label:</strong> " + esc(item.example_label) + "<br><strong>Writeup:</strong> " + source +
+      "<button class='draft' data-pattern='" + esc(item.id) + "'>Download a worksheet</button> " +
+      "<details><summary>See where this comes from</summary><p><strong>Video:</strong> <code>" + esc(item.example_video) +
+      "</code><br><strong>Label in the records:</strong> " + esc(item.example_label) + "<br><strong>Write-up:</strong> " + source +
       "<br><strong>Evidence:</strong> <code>" + evidence + "</code></p></details></article>";
   }).join("");
 }
@@ -87,13 +89,13 @@ function downloadWorksheet(id) {
   const text = "# Presentation worksheet: " + topic + "\n\n" +
     "- Audience: " + audience + "\n- Desired outcome: " + outcome + "\n" +
     "- Pattern: `" + item.id + "`\n\n" +
-    "## Candidate form\n\n" + item.form + "\n\n" +
+    "## Possible pattern\n\n" + item.form + "\n\n" +
     "## Draft in your own words\n\n" +
     "1. First move:\n\n2. Next move:\n\n3. Evidence or example:\n\n4. Condition, boundary, or non-fit:\n\n" +
     "## Listener check\n\n- What is the main point?\n- What changed or became clearer?\n- What remains uncertain?\n- Did any part feel pressuring, exclusionary, or hard to access?\n\n" +
     "## Revision\n\n" +
-    "## Source anchor\n\n" + item.writeup + " / " + (item.evidence_ids || []).join(", ") + "\n\n" +
-    "This is a local drafting aid, not evidence that the pattern is universally effective.\n";
+    "## Where this comes from\n\n" + item.writeup + " / " + (item.evidence_ids || []).join(", ") + "\n\n" +
+    "This worksheet helps you draft. It is not evidence that the pattern works for every audience.\n";
   const blob = new Blob([text], {type: "text/markdown"});
   const link = document.createElement("a"); link.href = URL.createObjectURL(blob);
   link.download = "presentation-" + item.id + ".md"; link.click(); URL.revokeObjectURL(link.href);
