@@ -126,3 +126,16 @@
 
 /* the source line under a figure that shows measured counts */
 .rs-figsrc{margin:var(--s1) 0 0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--quiet);overflow-wrap:anywhere}
+/* Talk shapes on the pattern atlas: one card per shape, with its order of steps drawn (shape_trail). */
+.rs-shapes{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s2)}
+.rs-shapes>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--s2) var(--s3);margin:0}
+.rs-shapes h3{display:flex;align-items:center;gap:var(--s1);margin:0 0 var(--s0)}
+.rs-shapes .rs-icon{width:24px;height:24px}
+.rs-shapes p{margin:0 0 var(--s1)}
+.rs-trailfig{margin:0}
+.rs-trail{display:block;width:100%;max-width:340px;height:auto}
+.rs-trail__join{stroke:var(--ink);stroke-width:2;fill:none}
+.rs-trail__disc{fill:var(--art-ink)}
+.rs-trail__start{fill:var(--art-rust)}
+.rs-trail__n{font:600 16px var(--font-label);fill:var(--art-page)}
+.rs-trail__name{font:400 17px var(--font-body);fill:var(--ink)}

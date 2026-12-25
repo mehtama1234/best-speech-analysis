@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from house_style_site import render_markdown  # noqa: E402
+from build_reader_site import SKIP_FILES, SKIP_PREFIXES  # noqa: E402
 
 
 class MarkdownRendererTests(unittest.TestCase):
@@ -37,7 +38,7 @@ class ReaderSiteCoverageTests(unittest.TestCase):
     def test_every_tracked_markdown_file_has_a_page(self):
         report = json.loads((ROOT / "research/reader-site-coverage.json").read_text())
         tracked = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-        tracked = sorted(p for p in tracked if not p.startswith(("writeups/house-kit/", "writeups/kit/", ".github/", ".claude/")))
+        tracked = sorted(p for p in tracked if not p.startswith(SKIP_PREFIXES) and p not in SKIP_FILES)
         self.assertEqual(sorted(r["md"] for r in report["pages"]), tracked)
         for row in report["pages"]:
             page = ROOT / row["page"]

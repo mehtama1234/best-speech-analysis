@@ -1,6 +1,6 @@
 # Artwork
 
-This table lists every drawing, chart and icon that the house style adds to the site. Each row says where the drawing is shown and where it came from.
+This file is a note for maintainers, so the reader library leaves it out. The tables list every drawing, chart and icon that the house style adds to the site. Each row says where the drawing is shown and where it came from.
 
 - **Reused**: taken from the house kit as it is. Only the words or the data are ours.
 - **Adapted**: started from a house kit drawing and changed in shape.
@@ -18,4 +18,26 @@ The house kit is the vendored copy in `writeups/kit/` and `writeups/house-kit/`.
 
 ## Route pages
 
-These rows come in the next pull requests, one page at a time.
+### Pattern atlas (`writeups/presentation-pattern-atlas.html`)
+
+| Drawing | Kind | Origin | Kit source | Label | Data |
+| --- | --- | --- | --- | --- | --- |
+| Fig. 1 · From transcript reviews to six talk shapes | Isometric scene, one rust focus | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Measured | `research/exhaustive-pattern-inventory.json`, `research/presentation-sequence-library.json` and the other files read by `build_presentation_pattern_atlas.py` |
+| Six talk-shape trails: the order of steps of each shape | Vertical trail of numbered discs, the first disc in rust | Adapted | `trail_svg()` in `writeups/kit/components.py`, turned upright through `shape_trail()` in `scripts/house_style_site.py` | Illustrative (only step order, no counts) | `research/presentation-sequence-library.json` (step titles as recorded) |
+| Talk-shape icons: question, stamp, pulse, nodes, shield, lines | Line icons | Reused | `writeups/kit/glyphs/icons/` through `icon()` | None (no numbers) | None |
+
+### Reviewers' guide (`writeups/stakeholder-tutorial.html`)
+
+| Drawing | Kind | Origin | Kit source | Label | Data |
+| --- | --- | --- | --- | --- | --- |
+| Fig. 1 · From reviewed transcripts to lessons | Isometric scene, one rust focus | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Measured | named in the figure's source line |
+
+### Library (`writeups/read/index.html`)
+
+| Drawing | Kind | Origin | Kit source | Label | Data |
+| --- | --- | --- | --- | --- | --- |
+| Fig. 1 · Five of the library's groups, with how many files each holds | Isometric scene, one rust focus | Reused | `drawkit.scene.Scene` through `pipeline_figure()` | Measured | the Markdown files the reader site lists |
+
+### Practice book and pattern browser
+
+These two pages are not on the house kit yet. Their drawings come with the pull requests that move them onto it.
