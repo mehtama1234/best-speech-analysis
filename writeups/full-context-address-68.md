@@ -59,7 +59,7 @@ They are not checked biography.
 
 She calls the yearly family day both the best and the hardest day of the year (52–55).
 That keeps a mixed experience.
-She then tells of a child named Sawyer.
+She then tells of a young girl she met.
 After hearing a word repeated during a recorded appeal, the child asks what cancer is (56–64).
 
 She says she did not feel able to answer (65–70).
@@ -82,7 +82,7 @@ This reading gives no medical advice and no current promise about costs.
 At first, the table marks being shut out: a child's contribution is treated as not worth hearing.
 At the close, she says every child deserves a seat, and every question has value even when adults do not have an answer (80–83).
 This return to the table reverses the earlier judgment.
-It also joins in the story about Sawyer.
+It also joins in the story about the girl.
 Not knowing an answer does not make the question, or the person asking it, worthless.
 
 That link is more specific than a general message about confidence.

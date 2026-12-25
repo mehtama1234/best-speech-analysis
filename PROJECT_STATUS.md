@@ -4085,7 +4085,7 @@ independent validation remain unfinished. Existing source restrictions stay acti
 inspects all 87 captions / 1,028 stored words of `dKe3WbGR7Xs` in one visible
 output, all newly covered. Review 149 records full hash, nine episodes and six
 relations. Table exclusion returns as right to a seat and valued questions;
-Sawyer's question is not answered in retained text, supporting explicit limits
+the girl's question is not answered in retained text, supporting explicit limits
 of adult knowledge. Acting others' words differs from personal voice; viewer
 feedback changes platform perspective without removing reported speaking fear.
 Best/hardest-day pairing and institutional-credit close retained. Age58,25-year

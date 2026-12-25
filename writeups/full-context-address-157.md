@@ -4,8 +4,8 @@
 
 All 97 retained captions / 1,668 stored registry words for rZRLLI-_3ME were
 read in order. This is an award-acceptance speech. Hugh Jackman quotes Fred
-Rogers, thanks several people and tells stories about Kirk Douglas, agent Patrick
-Weitzel and his wife Deb. The event, date, original video, transcript accuracy
+Rogers, thanks several people and tells stories about Kirk Douglas, his agent
+and his wife Deb. The event, date, original video, transcript accuracy
 and delivery were not independently checked. Captions cannot show exact pauses,
 pitch, gesture, laughter, audience response or editing.
 
@@ -86,7 +86,7 @@ reputation should not be treated as proof that every decision was right.
 ## Episode 4: make a career decision carry a moral test
 
 Captions 00050–00083 tell the story of getting X-Men while having promised a
-friend a smaller film. Patrick Weitzel says the promise should be honored and
+friend a smaller film. His agent says the promise should be honored and
 frames the choice through a future moment of being unable to look the first
 employer in the eye. He says the way a person wants to live matters more than
 where they want to arrive.

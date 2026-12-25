@@ -25,7 +25,7 @@ Medical, scientific, causal and biographical claims are not independently verifi
    message gives the audience no human reason to care.
 6. The responsibility grows with status. A role model’s words may be accepted as
    truth, so credibility increases both reach and duty.
-7. A story about Nasser shows the painful side of one sentence. A father’s “I’m
+7. A story about the speaker's friend shows the painful side of one sentence. A father’s “I’m
    busy” lands after years of seeking approval; the speaker presents the resulting
    collapse as a warning about careless words.
 8. The hospital scene uses machine sounds and repeated “clear” to make the room
@@ -104,7 +104,7 @@ what you know, what you think and what you are asking them to do.”
 **Mechanic:** prepare a short line with years of unmet need, then show how the line
 lands differently because of that history.
 
-**In this speech:** “I’m busy” breaks after Nasser’s long attempt to win his father’s
+**In this speech:** “I’m busy” breaks after the friend’s long attempt to win his father’s
 pride.
 
 **Why it works:** the audience hears the sentence and the invisible history at once.
@@ -180,7 +180,7 @@ financial, health or access barriers.
 
 The opening health claims are intentionally invented and must not be reused as facts.
 The diabetes, smoking, lung-cancer and climate examples need current source checking.
-The child, Nasser and hospital stories are personal anecdotes; the speech does not
+The child, friend and hospital stories are personal anecdotes; the speech does not
 prove that wording alone caused the outcomes described. The role-model claim creates
 an important ethical question but should not be used to silence disagreement or make
 speakers responsible for every listener’s action. The post-contest victory remarks
