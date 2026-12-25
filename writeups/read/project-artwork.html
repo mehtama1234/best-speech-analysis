@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artwork</title>
+<meta name="description" content="Artwork: a readable page from the speech-pattern study.">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../site/bridge.css">
+<link rel="stylesheet" href="../house-kit/components.css">
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css">
+<link rel="stylesheet" href="../house-kit/premium.css">
+<link rel="stylesheet" href="../site/site.css">
+<script src="../house-kit/premium.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+<a class="hk-skip" href="#main">Skip to the page</a>
+<header class="hk-appbar">
+  <a class="hk-appbar__brand" href="../index.html"><b>Speech patterns</b><span>Study notes</span></a>
+  <nav class="hk-appbar__nav rs-nav" aria-label="Site"><a href="../index.html">Home</a><a href="start-here.html">Start here</a><a href="index.html" aria-current="page">All write-ups</a><button type="button" class="ck-theme rs-theme">Theme: auto</button></nav>
+</header>
+<main id="main" class="rs-main">
+<section class="rs-opening" aria-labelledby="page-h">
+  <div class="rs-opening__top">
+    <div>
+      <p class="hk-kicker"><span>Project records</span><span>1 min read</span></p>
+      <h1 id="page-h" class="rs-opening__h">Artwork</h1>
+    </div>
+    
+  </div>
+  <div class="rs-opening__open"><p>This page shows the project file <code>artwork.md</code> as a readable page.</p><p>Its words are the file's own words. Numbers and limits are as the file states them.</p></div>
+  
+</section>
+
+<p class="rs-source">From <a href="../../artwork.md">artwork.md</a> · 221 words · in project root</p>
+
+<article class="rs-doc">
+<p>This table lists every drawing, chart and icon that the house style adds to the site. Each row says where the drawing is shown and where it came from.</p>
+<ul><li><strong>Reused</strong>: taken from the house kit as it is. Only the words or the data are ours.</li><li><strong>Adapted</strong>: started from a house kit drawing and changed in shape.</li><li><strong>New</strong>: drawn for this site.</li></ul>
+<p>The house kit is the vendored copy in <code>writeups/kit/</code> and <code>writeups/house-kit/</code>. Its drawing rules are in <code>writeups/kit/DRAWING.md</code>.</p>
+<h2 id="home-page-writeupsindexhtml">Home page (<code>writeups/index.html</code>)</h2>
+<div class="rs-table"><table><thead><tr><th scope="col">Drawing</th><th scope="col">Kind</th><th scope="col">Origin</th><th scope="col">Kit source</th><th scope="col">Label</th><th scope="col">Data</th></tr></thead><tbody><tr><td data-label="Drawing">Fig. 1 · From a list of videos to possible speaking patterns</td><td data-label="Kind">Isometric scene, one rust focus</td><td data-label="Origin">Reused</td><td data-label="Kit source"><code>drawkit.scene.Scene</code> through <code>pipeline_figure()</code> in <code>scripts/house_style_site.py</code></td><td data-label="Label">Measured</td><td data-label="Data"><code>research/corpus-overview.json</code>, <code>research/all-55-pattern-evidence.json</code></td></tr><tr><td data-label="Drawing">Fig. 2 · How many listed videos have a transcript with words</td><td data-label="Kind">Bar chart drawn to scale, bars from a common baseline</td><td data-label="Origin">New</td><td data-label="Kit source">Kit chart classes (<code>cx</code>, <code>f-rust</code>, <code>f-mute</code>, <code>f-sand</code>) through <code>scale_bars()</code> in <code>scripts/house_style_site.py</code></td><td data-label="Label">Measured</td><td data-label="Data"><code>research/corpus-overview.json</code> (<code>video_count</code>, <code>nonempty_transcript_count</code>)</td></tr><tr><td data-label="Drawing">Route card icons: pencil, check, nodes, badge, lines, database</td><td data-label="Kind">Line icons</td><td data-label="Origin">Reused</td><td data-label="Kit source"><code>writeups/kit/glyphs/icons/</code> through <code>icon()</code> in <code>scripts/house_style_site.py</code></td><td data-label="Label">None (no numbers)</td><td data-label="Data">None</td></tr></tbody></table></div>
+<h2 id="route-pages">Route pages</h2>
+<p>These rows come in the next pull requests, one page at a time.</p>
+</article>
+<section class="rs-next" aria-labelledby="next-h">
+  <h2 id="next-h">Your next step</h2>
+  <p>Pick the next write-up from the library, or go back to the start.</p>
+  <p><a class="hk-btn" href="index.html">See all write-ups</a></p>
+  <ul class="rs-next__more"><li><a href="start-here.html">Start here</a></li><li><a href="../index.html">Home</a></li></ul>
+</section>
+</main>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+</body>
+</html>

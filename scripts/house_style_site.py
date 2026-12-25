@@ -194,6 +194,44 @@ def pipeline_figure(stations: list[tuple[str, str]], focus: int, notrun: int | N
     return fig
 
 
+def icon(name: str) -> str:
+    """A house icon from kit/glyphs/icons, inline, so it takes the colour of the text beside it."""
+    svg = (HOUSE_KIT / "glyphs" / "icons" / f"{name}.svg").read_text(encoding="utf-8").strip()
+    return svg.replace('class="kit-glyph kit-glyph-icons"', 'class="kit-glyph kit-glyph-icons rs-icon"', 1)
+
+
+def scale_bars(rows: list[tuple[str, int, bool]], *, title: str, caption: str, unit: str, source: str, n: int | None = None) -> str:
+    """Bars drawn to scale on one axis that starts at zero. ``rows`` holds (label, value, focus) for counts of the
+    same unit, taken from a record named in ``source``. The focus bar is the figure's one rust mark.
+    House rule: a chart of real counts is labelled Measured and names its source."""
+    if not source:
+        raise ValueError(f"{title!r} shows counts, so it must name a source")
+    if sum(1 for *_x, f in rows if f) > 1:
+        raise ValueError(f"{title!r} has more than one bar in rust")
+    top = max(v for _l, v, _f in rows)
+    step = 100 if top > 300 else 50 if top > 120 else 20
+    axis_max = -(-top // step) * step
+    W, x0, x1, row_h = 420, 8, 316, 66
+    X = lambda v: x0 + (x1 - x0) * v / axis_max  # noqa: E731
+    out, y = [], 10
+    for label, value, focus in rows:
+        out.append(f'<text class="ti" x="{x0}" y="{y + 16}">{esc(label)}</text>')
+        out.append(f'<rect class="f-sand" x="{x0}" y="{y + 26}" width="{x1 - x0}" height="22"/>')
+        out.append(f'<rect class="{"f-rust" if focus else "f-mute"}" x="{x0}" y="{y + 26}" width="{X(value) - x0:.1f}" height="22"/>')
+        out.append(f'<text class="tb" x="{X(value) + 8:.1f}" y="{y + 43}">{value:,} {esc(unit)}</text>')
+        y += row_h
+    out.append(f'<path class="ax" d="M{x0} {y + 4}H{x1}"/>')
+    for t in range(0, axis_max + 1, step):
+        out.append(f'<path class="ax" d="M{X(t):.1f} {y + 4}v6"/><text class="ti" x="{X(t):.1f}" y="{y + 26}" text-anchor="middle">{t:,}</text>')
+    h = y + 32
+    svg = (f'<svg class="cx rs-scale" viewBox="0 0 {W} {h}" role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'
+           + "".join(out) + "</svg>")
+    plate = (f'<figcaption class="hk-figplate">' + (f'<b class="hk-figplate__n">FIG. {n}</b>' if n is not None else "")
+             + f'<span class="hk-figplate__t">{esc(caption)}</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption>')
+    return (f'<figure class="hk-figure rs-scalefig"><p class="rs-scalefig__h">{esc(title)} <span class="hk-flag">drawn to scale</span></p>'
+            f'{svg}{plate}<p class="rs-figsrc">Source: {esc(source)}</p></figure>')
+
+
 # --------------------------------------------------------------------------- markdown
 
 TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
