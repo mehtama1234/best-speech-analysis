@@ -232,6 +232,27 @@ def scale_bars(rows: list[tuple[str, int, bool]], *, title: str, caption: str, u
             f'{svg}{plate}<p class="rs-figsrc">Source: {esc(source)}</p></figure>')
 
 
+def shape_trail(name: str, steps: list[str]) -> str:
+    """A talk shape drawn as its order of steps: numbered discs down the side, joined by ink lines, with the step
+    names beside them. Adapted from the kit's trail_svg (components.py): vertical, so the names stay readable on a
+    phone, and only the first disc, where the talk starts, is in rust. It shows no numbers but the step order."""
+    row, r, W = 58, 17, 340
+    out = []
+    for i, step in enumerate(steps):
+        cy = 26 + i * row
+        if i < len(steps) - 1:
+            out.append(f'<path class="rs-trail__join" d="M28 {cy + r + 4}V{cy + row - r - 4}"/>')
+        out.append(f'<circle class="{"rs-trail__start" if i == 0 else "rs-trail__disc"}" cx="28" cy="{cy}" r="{r}"/>')
+        out.append(f'<text class="rs-trail__n" x="28" y="{cy + 6}" text-anchor="middle">{i + 1}</text>')
+        out.append(f'<text class="rs-trail__name" x="58" y="{cy + 6}">{esc(step)}</text>')
+    h = 26 + (len(steps) - 1) * row + 26
+    label = f"{name}: " + "; ".join(f"step {i + 1}, {st}" for i, st in enumerate(steps))
+    svg = f'<svg class="rs-trail" viewBox="0 0 {W} {h}" role="img" aria-label="{esc(label)}">{"".join(out)}</svg>'
+    return (f'<figure class="hk-figure rs-trailfig">{svg}<figcaption class="hk-figplate"><span class="hk-figplate__t">'
+            f'The order of steps, with step names as the sequence library records them</span>'
+            f'<span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>')
+
+
 # --------------------------------------------------------------------------- markdown
 
 TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")

@@ -30,12 +30,14 @@ from house_style_site import (  # noqa: E402
 
 READ = WRITEUPS / "read"
 COVERAGE = ROOT / "research/reader-site-coverage.json"
+# Maintainer notes kept out of the reader library.
+SKIP_FILES = {"artwork.md"}
 SKIP_PREFIXES = ("writeups/house-kit/", "writeups/kit/", ".github/", ".claude/")
 
 
 def md_files() -> list[str]:
     out = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    files = [p for p in out.splitlines() if p and not p.startswith(SKIP_PREFIXES)]
+    files = [p for p in out.splitlines() if p and not p.startswith(SKIP_PREFIXES) and p not in SKIP_FILES]
     return sorted(files)
 
 

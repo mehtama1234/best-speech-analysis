@@ -76,6 +76,16 @@ SEQUENCE_NAMES = {
     "tell_a_story_with_a_point": "Tell a story with a point",
 }
 
+# A house kit icon for each talk shape (writeups/kit/glyphs/icons).
+SHAPE_ICONS = {
+    "explain_an_unfamiliar_idea": "question",
+    "make_a_proposal": "stamp",
+    "report_an_incident": "pulse",
+    "lead_a_room": "nodes",
+    "answer_a_hard_question": "shield",
+    "tell_a_story_with_a_point": "lines",
+}
+
 SURFACE_TEXT = {
     "expanded_pattern_browser": ("Practice cards for single moves", "Pick one move and draft each of its sentences."),
     "compound_pattern_browser": ("Two-move practice", "Rehearse two moves that often appear together."),
@@ -177,7 +187,7 @@ def render(report: dict) -> str:
 
 
 def render_html(report: dict) -> str:
-    from house_style_site import WRITEUPS, counts, esc, hero, labels_key, next_step, numlabel, page, pipeline_figure
+    from house_style_site import WRITEUPS, counts, esc, hero, icon, labels_key, next_step, numlabel, page, pipeline_figure, shape_trail
 
     coverage = report["coverage"]
     layers = report["discovery_layers"]
@@ -225,8 +235,11 @@ def render_html(report: dict) -> str:
             (layers["llm_shortlist_cards"], "cards picked first by a language model on the project's own computer."),
         )
     )
+    steps = {q["sequence_id"]: [st["title"] for st in q["steps"]] for q in read("research/presentation-sequence-library.json")["sequences"]}
     shapes = "".join(
-        f"<li>{esc(SEQUENCE_NAMES.get(sid, sid))} <code>{esc(sid)}</code></li>" for sid in report["sequence_ids"]
+        f'<li><h3>{icon(SHAPE_ICONS.get(sid, "lines"))}<span>{esc(SEQUENCE_NAMES.get(sid, sid))}</span></h3>'
+        f'<p><code>{esc(sid)}</code></p>{shape_trail(SEQUENCE_NAMES.get(sid, sid), steps.get(sid, []))}</li>'
+        for sid in report["sequence_ids"]
     )
     tools = "".join(
         f'<li><a href="{esc(surface_href(s["path"]))}"><b>{esc(SURFACE_TEXT.get(s["id"], (s["id"], ""))[0])}</b>'
@@ -255,9 +268,9 @@ def render_html(report: dict) -> str:
 <li>Use the <a href="compound-pattern-bundles.html">two-move practice page</a> or the <a href="compound-pattern-triads.html">three-move practice page</a> when moves must be rehearsed together.</li>
 <li>Give the talk to a listener. Write down what they say back, what is still unclear, and what you will change.</li>
 </ol>
-<h2 id="shapes">The six talk shapes</h2>
-<ul>{shapes}</ul>
 </div>
+<section class="rs-shapesec" aria-labelledby="shapes"><h2 id="shapes">The six talk shapes</h2>
+<ul class="rs-shapes">{shapes}</ul></section>
 <section class="rs-shelf" aria-labelledby="tools-h"><h2 id="tools-h">Practice tools</h2><ul>{tools}</ul></section>
 <p class="rs-source">The same map as a write-up: <a href="read/presentation-pattern-atlas.html">read it as a page</a> or open the <a href="presentation-pattern-atlas.md">Markdown file</a>. The language model screen only helps decide what to look at first. It does not replace a check by an independent person.</p>
 {next_step("read/presentation-sequence-library.html", "Choose a talk shape", "Pick the shape that matches the job of your talk, then draft its first move.", [("amazing-presentation-patterns.html", "Browse every pattern with examples"), ("index.html", "Back to the home page")])}
