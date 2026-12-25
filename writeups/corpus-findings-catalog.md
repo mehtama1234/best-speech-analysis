@@ -35,7 +35,7 @@ This is the concrete answer to ‘what did the corpus teach us?’ Each job belo
 
 - [dgkxN6RASpg](https://www.youtube.com/watch?v=dgkxN6RASpg&t=13s) — Hi, everybody. You know, I love these ceremonies. I remember as a little kid, I used to look at pictures of Man's Chinese and the premieres they had here in these kinds of events. So, it's a real honor for me to be here today. As today, we're going to celebrate a great artist, B… (`dgkxN6RASpg:00000, dgkxN6RASpg:00001, dgkxN6RASpg:00002`)
 - [DBMYqkuHvew](https://www.youtube.com/watch?v=DBMYqkuHvew&t=14s) — Shabnam Mahmood:Hi everyone. I'm Shabnam Mahmood from BBC News and I'm here with Kangana Ranaut, one of the biggest stars in India today. She shot to fame in 2006 with her debut film Gangster, and in less than a decade, she has established herself (`DBMYqkuHvew:00000, DBMYqkuHvew:00001, DBMYqkuHvew:00002`)
-- [FvcWRYuGSTg](https://www.youtube.com/watch?v=FvcWRYuGSTg&t=121s) — In writing this talk, I decided to take abreak and play chess with my younger daughter, Aria, who is all of eight years old, and perhapsa future Trojan. It may have been the first time that I hadplayed with her. (`FvcWRYuGSTg:00013, FvcWRYuGSTg:00014, FvcWRYuGSTg:00015`)
+- [FvcWRYuGSTg](https://www.youtube.com/watch?v=FvcWRYuGSTg&t=121s) — In writing this talk, I decided to take abreak and play chess with my younger daughter, [name withheld], who is all of eight years old, and perhapsa future Trojan. It may have been the first time that I hadplayed with her. (`FvcWRYuGSTg:00013, FvcWRYuGSTg:00014, FvcWRYuGSTg:00015`)
 
 ### `closing`
 
